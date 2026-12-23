@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -241,6 +241,25 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
   await expect(cards).toHaveCount(4)
+})
+
+test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
+  await page.goto('/sim/electric-fields')
+  const canvas = page.locator('canvas.main')
+  const box = (await canvas.boundingBox())!
+  // The view is ±6 × ±4.5 fitted to the canvas; the + charge of the dipole is at x = −1.5.
+  const s = Math.min(box.width / 12, box.height / 9)
+  const px = box.x + box.width / 2 - 1.5 * s
+  const py = box.y + box.height / 2
+  await page.mouse.click(px, py - 1 * s)
+  await expect(page.locator('.readouts')).toContainText('test charge')
+  await page.mouse.move(px, py)
+  await page.mouse.down()
+  await page.mouse.move(px, py + 2 * s, { steps: 5 })
+  await page.mouse.up()
+  await expect(page.locator('.readouts')).toContainText('field lines')
+  await page.getByLabel('Charges', { exact: true }).selectOption('capacitor')
+  await expect(page).toHaveURL(/preset=capacitor/)
 })
 
 test('the logistic map zooms by dragging and picks r by clicking', async ({ page }) => {

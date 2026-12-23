@@ -60,6 +60,11 @@ export const related: Record<string, Relation[]> = {
     { slug: 'lennard-jones', why: 'The same N-body Verlet update with a short-range force.' },
     { slug: 'lorenz', why: 'Chaotic three-body orbits have positive Lyapunov exponents too.' },
   ],
+  'electric-fields': [
+    { slug: 'heat', why: 'Steady heat flow obeys the same Laplace equation as the potential away from charges.' },
+    { slug: 'orbits', why: 'Gravity is another inverse-square force: the same 1/r potential, always attractive.' },
+    { slug: 'wave', why: 'Fields that change in time travel as waves.' },
+  ],
   'logistic-map': [
     { slug: 'lorenz', why: 'Chaos in a continuous flow, with its own positive Lyapunov exponent.' },
     { slug: 'double-pendulum', why: 'Sensitive dependence on the starting point in a real mechanical system.' },
