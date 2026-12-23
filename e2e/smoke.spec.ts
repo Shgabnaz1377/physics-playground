@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -532,4 +532,16 @@ test('optics: focal length, minimum deviation and the critical angle', async ({ 
   await page.goto('/sim/optics?scene=water&n=1.33')
   await expect(readouts).toContainText('critical angle asin(1/n) = 48.8°')
   await expect(readouts).toContainText('rays escape')
+})
+
+test('spinning: the intermediate axis flips, the others only wobble', async ({ page }) => {
+  await page.goto('/sim/spinning?shape=book&axis=intermediate&spin=8&tilt=1&speed=3')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('unstable: wobbles grow')
+  await expect.poll(async () => Number((await readouts.innerText()).match(/flips: (\d+)/)?.[1] ?? 0), { timeout: 15_000 }).toBeGreaterThan(1)
+  await expect(readouts).toContainText(/every \d+\.\d+ s/)
+  await page.getByLabel('Spin about').selectOption('largest')
+  await expect(readouts).toContainText('stable: wobble period')
+  await page.waitForTimeout(1500)
+  await expect(readouts).toContainText('flips: 0')
 })

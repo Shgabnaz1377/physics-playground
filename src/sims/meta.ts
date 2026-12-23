@@ -198,6 +198,13 @@ export const simMeta: SimMeta[] = [
     topics: ['optics', 'refraction', 'lenses'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'spinning',
+    title: 'Spinning objects: the tennis racket theorem',
+    tagline: 'Spin a T-handle, a book or a racket in free space: steady about two axes, flipping over and over about the third. Euler’s equations and the angular-momentum sphere.',
+    topics: ['rigid bodies', 'Euler equations', 'stability'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

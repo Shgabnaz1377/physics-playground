@@ -29,6 +29,7 @@ const PAGES = [
   '/sim/diffraction',
   '/sim/blackbody',
   '/sim/optics',
+  '/sim/spinning',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

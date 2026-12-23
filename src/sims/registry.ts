@@ -120,6 +120,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./optics/OpticsSim.vue'),
     thumb: () => import('./optics/thumb'),
   },
+  'spinning': {
+    load: () => import('./spinning/SpinningSim.vue'),
+    thumb: () => import('./spinning/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
