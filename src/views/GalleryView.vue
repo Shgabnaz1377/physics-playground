@@ -38,8 +38,8 @@ const shown = computed(() => {
     <section class="hero">
       <h1>Physics Playground</h1>
       <p>
-        Interactive simulations of waves, chaos, phase transitions, diffusion, molecular dynamics,
-        optimisation, quantum tunnelling, orbits and chaos, computed live in your browser. Every parameter is
+        Interactive simulations of waves, coupled oscillators, chaos, phase transitions, diffusion, molecular dynamics,
+        optimisation, quantum tunnelling and orbits, computed live in your browser. Every parameter is
         a slider, every configuration is a shareable link, and every numerical core is unit-tested
         against the physics it claims to model.
       </p>

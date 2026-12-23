@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -241,4 +241,21 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
   await expect(cards).toHaveCount(3)
+})
+
+test('the FPUT chain says so when a bond collapses instead of drawing garbage', async ({ page }) => {
+  await page.goto('/sim/coupled-oscillators?alpha=1&amp=3&k=32')
+  await expect(page.getByRole('alert')).toContainText('broke apart')
+  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible()
+  await page.getByRole('button', { name: 'Reset' }).click()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+})
+
+test('clicking the chain plucks the nearest mass', async ({ page }) => {
+  await page.goto('/sim/coupled-oscillators')
+  const canvas = page.locator('canvas.main')
+  const box = (await canvas.boundingBox())!
+  await canvas.click({ position: { x: box.width / 2, y: box.height * 0.1 } })
+  await expect(page).toHaveURL(/start=pluck/)
+  await expect(page).toHaveURL(/k=1[67]\b/)
 })

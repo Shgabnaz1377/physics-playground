@@ -56,6 +56,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./lorenz/LorenzSim.vue'),
     thumb: () => import('./lorenz/thumb'),
   },
+  'coupled-oscillators': {
+    load: () => import('./chain/ChainSim.vue'),
+    thumb: () => import('./chain/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

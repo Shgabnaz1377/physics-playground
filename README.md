@@ -28,6 +28,7 @@ All images and animations in this README were captured from the running app by
 | 8 | [Quantum tunnelling](#8-quantum-tunnelling) | 1D Schrödinger, Crank–Nicolson | Unitarity, energy, free spreading, closed-form T(E), simulated T vs exact within 1 % |
 | 9 | [Gravity and orbits](#9-gravity-and-orbits) | N-body; Euler, RK4, Verlet, Yoshida | Convergence orders 1/2/4/4, Kepler period, exact L and p, bounded vs drifting energy, figure-eight period, Routh limit |
 | 10 | [Lorenz attractor](#10-lorenz-attractor) | RK4 on a cloud of points, Benettin's method | Fixed points, Hopf ρ = 24.74, volume contraction −(σ+1+β), λ ≈ 0.906, regimes for ρ < 1 and ρ < ρ_H |
+| 11 | [Coupled oscillators and FPUT](#11-coupled-oscillators-and-fput) | Velocity Verlet on a chain of springs, normal-mode projection | ω_k = 2 sin(kπ/2(N+1)), modes keep their energy when α = 0, group velocity cos(q/2), FPUT recurrence: 98 % back in mode 1 at t ≈ 10,170 |
 
 ### 1. Wave interference
 
@@ -182,6 +183,22 @@ C±; below ρ = 1 everything decays to rest.
 
 ![Lorenz attractor with a cloud of points stretched into a filament](docs/media/lorenz.png)
 
+### 11. Coupled oscillators and FPUT
+
+<img src="docs/media/coupled-oscillators.gif" alt="A plucked chain of masses and springs, with bars showing the energy in each normal mode" width="320" align="right" />
+
+A chain of up to 64 masses joined by springs with energy `d²/2 + αd³/3 + βd⁴/4`, between two fixed
+walls. Start it in one normal mode, pluck a mass (or click the chain), or launch a wave packet. Bars
+show the energy in each normal mode. With linear springs the bars never move and packets of short
+waves crawl at the group velocity cos(q/2). Turn on α and you get the 1953 Fermi–Pasta–Ulam–Tsingou
+experiment: energy leaks out of mode 1 into higher modes, and then, instead of spreading evenly,
+comes back. The page tracks the best return (98 % at t ≈ 10,170 for the original settings) and says
+so when a bond is squeezed past the edge of the cubic potential.
+
+<br clear="right" />
+
+![Chain of 32 masses and the energy in its normal modes](docs/media/coupled-oscillators.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -229,6 +246,7 @@ src/
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
     lorenz.ts         Lorenz system, point clouds, fixed points, Hopf value, Lyapunov exponent
+    chain.ts          FPUT chain: velocity Verlet, normal modes, mode energies, wave packets
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -268,7 +286,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **127 unit tests** in 17 files (`tests/`), covering the numerical cores and the shared libraries.
+- **135 unit tests** in 18 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -293,11 +311,15 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - Lorenz: zero velocity at the origin and C±; ρ_H = 24.7368; a tetrahedron's volume shrinks at
     rate σ + 1 + β; decay for ρ < 1 and convergence to C± at ρ = 15; λ between 0.86 and 0.95 on the
     classic attractor and negative at ρ = 15; a 1e-6 ball spreads by more than a factor 1e6.
-- **62 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - coupled oscillators: orthonormal mode shapes; simulated periods match ω_k; with α = 0 every mode
+    keeps its energy over 2000 time units; energy conserved to 1e-3 with α and β on; packets move at
+    cos(q/2) within 3 %; damping decays energy at rate γ; the FPUT recurrence returns more than 95 %
+    of the energy to mode 1 between t = 9,500 and 10,800.
+- **69 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
-  clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags and the 404
-  page are covered too.
+  clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
+  filter and search, and the 404 page are covered too.
 - **CI** (GitHub Actions) runs ESLint, `vue-tsc`, Vitest and a production build on every push and pull
   request, plus the Playwright suite in a parallel job.
 
