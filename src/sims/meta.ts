@@ -289,6 +289,27 @@ export const simMeta: SimMeta[] = [
     topics: ['normal modes', 'Bessel functions', 'acoustics'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'bell',
+    title: "Bell's theorem: entangled spins",
+    tagline: 'Measure entangled pairs at random angles and watch the CHSH value pass 2, the limit for any local hidden-variable theory, towards 2√2.',
+    topics: ['entanglement', 'Bell inequality', 'CHSH'],
+    area: 'Quantum',
+  },
+  {
+    slug: 'projectile',
+    title: 'Projectiles and air drag',
+    tagline: 'Throw a baseball, a golf ball, a shot put or a shuttlecock: quadratic drag, terminal speed, and why the best angle is not 45°.',
+    topics: ['projectile motion', 'air resistance', 'terminal velocity'],
+    area: 'Mechanics & chaos',
+  },
+  {
+    slug: 'kmeans',
+    title: 'k-means clustering',
+    tagline: "Watch Lloyd's algorithm assign points and move centres, get stuck in local minima from random starts, and fix it with k-means++.",
+    topics: ['clustering', 'unsupervised learning', 'k-means++'],
+    area: 'Maths & ML',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

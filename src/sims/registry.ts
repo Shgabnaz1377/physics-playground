@@ -172,6 +172,18 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./drum/DrumSim.vue'),
     thumb: () => import('./drum/thumb'),
   },
+  'bell': {
+    load: () => import('./bell/BellSim.vue'),
+    thumb: () => import('./bell/thumb'),
+  },
+  'projectile': {
+    load: () => import('./projectile/ProjectileSim.vue'),
+    thumb: () => import('./projectile/thumb'),
+  },
+  'kmeans': {
+    load: () => import('./kmeans/KmeansSim.vue'),
+    thumb: () => import('./kmeans/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

@@ -175,6 +175,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'diffraction', why: 'The far field of an aperture in one Fourier transform.' },
   ],
   'spin': [
+    { slug: 'bell', why: 'Two entangled spins measured far apart: correlations no classical model can match.' },
     { slug: 'quantum-states', why: 'Wavefunctions in a well: superpositions of many levels rather than two.' },
     { slug: 'resonance', why: 'A classical driven oscillator: resonance, detuning and damping again.' },
     { slug: 'spinning', why: 'Classical spinning bodies: precession and Euler’s equations.' },
@@ -219,5 +220,20 @@ export const related: Record<string, Relation[]> = {
     { slug: 'coupled-oscillators', why: 'Normal modes in one dimension: a chain whose overtones are close to harmonic.' },
     { slug: 'wave', why: 'The same wave equation, on an open surface instead of a drum skin.' },
     { slug: 'fourier', why: 'Splitting a shape into modes is a Fourier series, with Bessel functions in place of sines.' },
+  ],
+  'bell': [
+    { slug: 'spin', why: 'One spin at a time: rotating it with pulses and reading it out along any axis.' },
+    { slug: 'mcmc', why: 'Random sampling at work: how many runs it takes for an average to settle.' },
+    { slug: 'hydrogen', why: 'Quantum states with no hidden variables: probability clouds for one electron.' },
+  ],
+  'projectile': [
+    { slug: 'orbits', why: 'Throw hard enough and the ground curves away: projectiles become orbits.' },
+    { slug: 'double-pendulum', why: 'Another trajectory integrated step by step, where energy is conserved instead of lost.' },
+    { slug: 'fluid-flow', why: 'Where drag comes from: the wake of vortices behind a body in a flow.' },
+  ],
+  'kmeans': [
+    { slug: 'neural-network', why: 'Supervised learning on the same kind of 2D points: drawing a boundary from labelled examples.' },
+    { slug: 'optimizers', why: 'Another descent that can only go downhill, and so can get stuck in a local minimum.' },
+    { slug: 'mcmc', why: 'Exploring a whole landscape rather than settling in one valley.' },
   ],
 }
