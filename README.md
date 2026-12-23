@@ -50,6 +50,7 @@ All images and animations in this README were captured from the running app by
 | 30 | [Light and radio waves: Maxwell's equations](#30-light-and-radio-waves-maxwells-equations) | 2D FDTD (Yee) for E_z, H_x, H_y with dielectrics, conductors and a matched absorbing frame | Discrete energy conserved to 1e-10, cavity frequency from the Yee dispersion relation, c/n speed, Fresnel and metal reflection, absorbing frame, waveguide cut-off, phased-array steering within 3° |
 | 31 | [Spin resonance: Rabi, Ramsey and the echo](#31-spin-resonance-rabi-ramsey-and-the-echo) | Bloch equations in the rotating frame, exact rotations with exact T1/T2 relaxation (Strang splitting), an ensemble with Gaussian inhomogeneous broadening | Rabi's formula to 1e-10, π and 2π pulses, T1/T2 decay, the driven-damped steady state, Ramsey fringes, Gaussian dephasing, full refocusing and the e^(−2τ/T2) echo |
 | 32 | [Neural network: learning a boundary](#32-neural-network-learning-a-boundary) | A small multilayer perceptron (tanh or ReLU, sigmoid output) trained by backpropagation and Adam on cross-entropy with L2 decay | Every gradient component against finite differences, XOR needs a hidden layer, squared inputs make circles linearly separable, the spiral is learned, weight decay shrinks the weights |
+| 33 | [Black hole orbits: Schwarzschild geodesics](#33-black-hole-orbits-schwarzschild-geodesics) | Timelike and null geodesics of the Schwarzschild metric, RK4 in proper time with steps that shrink near the horizon | Circular orbits, stability on either side of r = 6, E conserved to 1e-8, weak-field precession and light bending, capture on either side of b = 3√3, proper infall time against the exact cycloid |
 
 ### 1. Wave interference
 
@@ -529,6 +530,24 @@ loss are plotted side by side, so overfitting shows up as the two curves separat
 
 ![A two-layer network that has learned the two spirals, with each neuron's output map](docs/media/neural-network.png)
 
+### 33. Black hole orbits: Schwarzschild geodesics
+
+<img src="docs/media/black-hole.gif" alt="An orbit round a black hole precessing into a rosette, beside Newton's closed ellipse" width="320" align="right" />
+
+Particles and light around a non-rotating black hole, from the geodesic equations of the
+Schwarzschild metric:
+
+- **Orbit a black hole:** a launch flies beside the same launch under Newton. The orbit precesses into a
+  rosette, and inside r = 6GM/c² it falls in. The effective potential is plotted with the particle's E².
+- **Bend light:** a fan of rays is bent by about 4GM/(bc²) and swallowed when b < 3√3. Each ray's bending
+  is plotted against the weak-field formula.
+- **Fall in:** a probe falls in, animated by either the distant clock, on which it freezes at the
+  horizon, or its own clock.
+
+<br clear="right" />
+
+![Light rays bending round a black hole; those inside b = 3√3 are captured](docs/media/black-hole.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -601,6 +620,7 @@ src/
     maxwell.ts        2D FDTD (Yee) solver for Maxwell's equations with materials and an absorbing frame
     bloch.ts          Bloch equations with relaxation, pulse sequences and inhomogeneous ensembles
     mlp.ts            a multilayer perceptron with backpropagation, Adam, weight decay and toy datasets
+    schwarzschild.ts  geodesics round a black hole: orbits, light rays and radial infall
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -640,7 +660,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **262 unit tests** in 40 files (`tests/`), covering the numerical cores and the shared libraries.
+- **270 unit tests** in 41 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -736,7 +756,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     ReLU, with and without squared inputs); one hidden layer solves XOR where logistic regression
     stays below 70 %; squared inputs make the circles separable; two layers learn the spiral; L2
     weight decay shrinks the weights.
-- **176 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - black hole: circular orbits stay circular and are stable only outside r = 6; E is conserved to
+    1e-8; the perihelion advance matches 6π/(a(1 − e²)) and light bends by 4/b + 15π/4b² in a weak
+    field; light is captured just inside b = 3√3 and escapes just outside; the proper time to fall in
+    matches the cycloid while the distant clock runs away.
+- **181 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

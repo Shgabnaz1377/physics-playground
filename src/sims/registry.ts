@@ -144,6 +144,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./neural/NeuralSim.vue'),
     thumb: () => import('./neural/thumb'),
   },
+  'black-hole': {
+    load: () => import('./blackhole/BlackHoleSim.vue'),
+    thumb: () => import('./blackhole/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

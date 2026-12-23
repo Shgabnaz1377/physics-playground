@@ -240,6 +240,13 @@ export const simMeta: SimMeta[] = [
     topics: ['neural networks', 'backpropagation', 'overfitting'],
     area: 'Maths & ML',
   },
+  {
+    slug: 'black-hole',
+    title: 'Black hole orbits: Schwarzschild geodesics',
+    tagline: 'Orbits that precess into rosettes, no stable circles inside 6GM/c², light bent and swallowed, and a probe that freezes at the horizon.',
+    topics: ['general relativity', 'black holes', 'gravitational lensing'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
