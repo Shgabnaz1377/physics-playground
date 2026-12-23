@@ -4,7 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Interactive physics and data simulations that run entirely in the browser: waves, chaos, a phase
-transition, diffusion, molecular dynamics, optimisation, Fourier series and quantum tunnelling. Every parameter is a
+transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling and orbital
+mechanics. Every parameter is a
 slider, every configuration is a shareable link, and every numerical core is a plain TypeScript
 module with unit tests that check it against the physics it claims to model.
 
@@ -25,6 +26,7 @@ All images and animations in this README were captured from the running app by
 | 6 | [Optimizer race](#6-optimizer-race) | SGD, momentum, RMSProp, Adam | Hand-computed update steps, gradients, convergence behaviour |
 | 7 | [Fourier epicycles](#7-fourier-epicycles) | DFT of a closed curve | Exact reconstruction, Parseval, truncation error |
 | 8 | [Quantum tunnelling](#8-quantum-tunnelling) | 1D Schrödinger, Crank–Nicolson | Unitarity, energy, free spreading, closed-form T(E), simulated T vs exact within 1 % |
+| 9 | [Gravity and orbits](#9-gravity-and-orbits) | N-body; Euler, RK4, Verlet, Yoshida | Convergence orders 1/2/4/4, Kepler period, exact L and p, bounded vs drifting energy, figure-eight period, Routh limit |
 
 ### 1. Wave interference
 
@@ -146,6 +148,24 @@ Click the plot to choose the packet energy.
 
 ![Packet at a double-barrier resonance, with the transmission curve](docs/media/quantum-tunnelling.png)
 
+### 9. Gravity and orbits
+
+<img src="docs/media/orbits.gif" alt="Three bodies on the figure-eight orbit" width="320" align="right" />
+
+Newtonian gravity (G = 1) for a few point masses, with four integrators to compare on the same
+problem: explicit Euler, RK4, velocity Verlet and Yoshida's fourth-order symplectic composition. The
+plot tracks the relative energy error on a log scale. Euler's planets spiral out, RK4's energy error
+grows slowly but steadily, and the two symplectic methods keep it bounded for as long as you watch.
+
+Scenarios: a Kepler orbit with adjustable eccentricity drawn against the exact ellipse; the
+Chenciner–Montgomery figure-eight, where three equal masses share one curve; and a Trojan asteroid at
+L4, shown in the frame co-rotating with its planet. Raise the planet's mass ratio past Routh's limit
+μ ≈ 0.0385 and the tadpole orbit falls apart.
+
+<br clear="right" />
+
+![Trojan asteroid on a tadpole orbit around L4 in the co-rotating frame](docs/media/orbits.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -182,6 +202,7 @@ src/
     optim.ts          loss surfaces, SGD / momentum / RMSProp / Adam
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
+    orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -221,7 +242,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **105 unit tests** in 14 files (`tests/`), covering the numerical cores and the shared libraries.
+- **116 unit tests** in 15 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -239,7 +260,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     transfer-matrix T(E) equals the closed forms for a barrier and a step, and reaches 1 at resonances;
     simulated packets through a barrier, well, step and double barrier transmit the predicted fraction
     to within 1 %.
-- **44 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - orbits: observed convergence orders 1, 2, 4 and 4; the Kepler orbit closes after 2π√(a³/GM);
+    leapfrog conserves momentum and angular momentum to 1e-12 and keeps its energy error bounded over
+    300 orbits while Euler and RK4 drift; the figure-eight returns to its start after T = 6.3259 and
+    its bodies trade places every T/3; Trojans stay near L4 below Routh's limit and escape above it.
+- **49 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, the theme toggle, per-page meta tags and the 404 page are covered too.

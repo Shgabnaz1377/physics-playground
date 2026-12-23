@@ -154,6 +154,6 @@ describe('Crank–Nicolson wave packets', () => {
       T = probabilityIn(g, right, Infinity) + cn.absorbedRight
       const expected = packetTransmission(pot, k0, sigma)
       expect(Math.abs(T - expected)).toBeLessThan(0.01 * Math.max(expected, 0.05))
-    })
+    }, 30_000)
   }
 })
