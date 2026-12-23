@@ -525,6 +525,10 @@ test('optics: focal length, minimum deviation and the critical angle', async ({ 
   await page.goto('/sim/optics?scene=prism&apex=60&n=1.6')
   await expect(readouts).toContainText('minimum 2 asin(n sin A/2) − A = 46.26°')
   await expect(readouts).toContainText('deviation 46.26°')
+  // Past n sin(A/2) = 1 nothing gets through, and the readout says why instead of printing ∞.
+  await page.goto('/sim/optics?scene=prism&apex=80&n=2.4')
+  await expect(readouts).toContainText('no minimum: n sin(A/2) = 1.54 > 1')
+  await expect(readouts).not.toContainText('∞')
   await page.goto('/sim/optics?scene=water&n=1.33')
   await expect(readouts).toContainText('critical angle asin(1/n) = 48.8°')
   await expect(readouts).toContainText('rays escape')
