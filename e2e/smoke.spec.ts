@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -399,4 +399,21 @@ test('hydrogen: quantum numbers stay legal and the readouts follow them', async 
   await expect(readouts).toContainText('nodes: 0 radial, 0 angular')
   await page.getByLabel('View', { exact: true }).selectOption('slice')
   await expect(page.getByRole('img', { name: /1s orbital .* Slice through the nucleus/ })).toBeVisible()
+})
+
+test('fluid flow: Reynolds number sets τ, the lattice steps, and obstacles switch', async ({ page }) => {
+  await page.goto('/sim/fluid-flow?re=120')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('τ = 0.550')
+  await expect(readouts).toContainText(/steps \d{3,}/, { timeout: 10_000 })
+  await page.getByLabel('Obstacle').selectOption('plate')
+  await expect(page).toHaveURL(/obstacle=plate/)
+  await expect(page.getByRole('img', { name: /past a flat plate at Reynolds number 120/ })).toBeVisible()
+  // Drawing a wall keeps the simulation running.
+  const box = (await page.locator('canvas.main').boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.5, { steps: 5 })
+  await page.mouse.up()
+  await expect(readouts).toContainText(/steps \d{3,}/)
 })

@@ -149,6 +149,13 @@ export const simMeta: SimMeta[] = [
     topics: ['atomic orbitals', 'spherical harmonics', 'quantum numbers'],
     area: 'Quantum',
   },
+  {
+    slug: 'fluid-flow',
+    title: 'Fluid flow and vortex streets',
+    tagline: 'A lattice Boltzmann wind tunnel: flow past a cylinder sheds a Kármán vortex street. Measure the Strouhal number and draw your own walls.',
+    topics: ['fluid dynamics', 'lattice Boltzmann', 'Reynolds number'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
