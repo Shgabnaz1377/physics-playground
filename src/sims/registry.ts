@@ -148,6 +148,14 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./blackhole/BlackHoleSim.vue'),
     thumb: () => import('./blackhole/thumb'),
   },
+  'sandpile': {
+    load: () => import('./sandpile/SandpileSim.vue'),
+    thumb: () => import('./sandpile/thumb'),
+  },
+  'traffic': {
+    load: () => import('./traffic/TrafficSim.vue'),
+    thumb: () => import('./traffic/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

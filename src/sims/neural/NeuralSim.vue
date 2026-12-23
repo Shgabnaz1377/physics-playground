@@ -103,7 +103,9 @@ function measure() {
 }
 
 function step() {
-  for (let k = 0; k < p.speed; k++) {
+  // Large networks on many points can't do 30 steps in a frame: stop after a 10 ms budget.
+  const t0 = performance.now()
+  for (let k = 0; k < p.speed && (k === 0 || performance.now() - t0 < 10); k++) {
     grad.fill(0)
     lossAndGrad(net, train.value, idx, p.lambda, grad, ws)
     adamStep(net.params, grad, adam, p.lr)

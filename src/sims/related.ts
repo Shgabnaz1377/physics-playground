@@ -132,6 +132,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'logistic-map', why: 'Another simple rule with a sharp qualitative change as one parameter grows.' },
   ],
   'percolation': [
+    { slug: 'sandpile', why: 'Criticality without tuning: a pile that finds its own critical point.' },
     { slug: 'ising', why: 'Another lattice with a critical point, where clusters of aligned spins become fractal.' },
     { slug: 'random-walks', why: 'Randomness on a lattice again, this time moving rather than filling.' },
     { slug: 'logistic-map', why: 'A sharp threshold in a simple random-free rule, and its own universal numbers.' },
@@ -186,5 +187,15 @@ export const related: Record<string, Relation[]> = {
     { slug: 'orbits', why: 'Newton’s orbits, with the integrators that keep them closed for thousands of turns.' },
     { slug: 'relativity', why: 'Special relativity: time dilation and length contraction without gravity.' },
     { slug: 'optics', why: 'Lenses made of glass, rather than of curved spacetime.' },
+  ],
+  'sandpile': [
+    { slug: 'percolation', why: 'Another critical point with power laws and fractals, reached by tuning a probability.' },
+    { slug: 'ising', why: 'Criticality the usual way: tune the temperature to exactly the right value.' },
+    { slug: 'random-walks', why: 'Diffusion: the other simple rule for spreading grains around a lattice.' },
+  ],
+  'traffic': [
+    { slug: 'sandpile', why: 'Another simple local rule whose avalanches have no typical size.' },
+    { slug: 'synchronisation', why: 'Many interacting agents falling into step, rather than into jams.' },
+    { slug: 'percolation', why: 'A sharp change in behaviour as a density crosses a critical value.' },
   ],
 }

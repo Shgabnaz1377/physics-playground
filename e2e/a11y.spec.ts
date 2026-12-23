@@ -36,6 +36,8 @@ const PAGES = [
   '/sim/spin',
   '/sim/neural-network',
   '/sim/black-hole',
+  '/sim/sandpile',
+  '/sim/traffic',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
