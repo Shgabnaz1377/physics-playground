@@ -23,7 +23,7 @@ function phaseLut(dark: boolean): string[] {
   return Array.from({ length: 256 }, (_, i) => `hsl(${(i / 256) * 360} 80% ${l}%)`)
 }
 let lutCache: { dark: boolean; lut: string[] } | null = null
-function lut(dark: boolean): string[] {
+export function lut(dark: boolean): string[] {
   if (!lutCache || lutCache.dark !== dark) lutCache = { dark, lut: phaseLut(dark) }
   return lutCache.lut
 }

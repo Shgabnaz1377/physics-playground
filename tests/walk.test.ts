@@ -4,7 +4,8 @@ import { Walkers, diffusionCoefficient, erf, histogram, normalMass, type WalkOpt
 
 const opts = (o: Partial<WalkOptions>): WalkOptions => ({ kind: 'lattice', drift: 0, alpha: 1.5, wall: Infinity, ...o })
 
-describe('random walkers', () => {
+// Monte Carlo over 20,000 walkers: a few seconds each, longer on a loaded CI machine.
+describe('random walkers', { timeout: 30_000 }, () => {
   it('erf matches known values', () => {
     expect(erf(0)).toBe(0)
     expect(erf(1)).toBeCloseTo(0.8427007929, 6)

@@ -39,7 +39,13 @@ export const related: Record<string, Relation[]> = {
     { slug: 'coupled-oscillators', why: 'Normal modes of a chain are a discrete sine series.' },
     { slug: 'wave', why: 'Any wave pattern is a sum of sinusoidal modes.' },
   ],
+  'quantum-states': [
+    { slug: 'quantum-tunnelling', why: 'The same Schrödinger equation, solved on a grid, with barriers to tunnel through.' },
+    { slug: 'coupled-oscillators', why: 'Classical normal modes: the same idea of independent frequencies adding up.' },
+    { slug: 'fourier', why: 'Expanding a state in eigenstates is a Fourier series with phases that turn.' },
+  ],
   'quantum-tunnelling': [
+    { slug: 'quantum-states', why: 'Bound states instead of scattering: exact evolution, coherent states and revivals.' },
     { slug: 'wave', why: 'Classical waves for comparison: interference without probability.' },
     { slug: 'heat', why: 'The Schrödinger equation is a diffusion equation in imaginary time.' },
   ],

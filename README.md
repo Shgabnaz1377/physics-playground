@@ -30,6 +30,7 @@ All images and animations in this README were captured from the running app by
 | 10 | [Lorenz attractor](#10-lorenz-attractor) | RK4 on a cloud of points, Benettin's method | Fixed points, Hopf ρ = 24.74, volume contraction −(σ+1+β), λ ≈ 0.906, regimes for ρ < 1 and ρ < ρ_H |
 | 11 | [Coupled oscillators and FPUT](#11-coupled-oscillators-and-fput) | Velocity Verlet on a chain of springs, normal-mode projection | ω_k = 2 sin(kπ/2(N+1)), modes keep their energy when α = 0, group velocity cos(q/2), FPUT recurrence: 98 % back in mode 1 at t ≈ 10,170 |
 | 12 | [Random walks and diffusion](#12-random-walks-and-diffusion) | Thousands of independent walkers: lattice, Gaussian and Lévy steps | ⟨r²⟩ = 4Dt within 3 %, Gaussian histogram (central limit theorem), drift, box limit 2L²/3, Lévy spread ∝ t^(1/α) |
+| 13 | [Quantum states and revivals](#13-quantum-states-and-revivals) | Exact evolution by summing energy eigenstates (Hermite functions, sine modes) | Orthonormality, coherent state follows x₀ cos t with Δx = 1/√2, squeezed breathing, two-level frequency, exact revival at 4π and mirror image at 2π |
 
 ### 1. Wave interference
 
@@ -214,6 +215,21 @@ the central limit theorem fails, and the median distance grows like t^(1/α) ins
 
 ![Random walkers spreading, with the histogram of x on its Gaussian](docs/media/random-walks.png)
 
+### 13. Quantum states and revivals
+
+<img src="docs/media/quantum-states.gif" alt="A coherent state swinging in a harmonic well, coloured by phase" width="320" align="right" />
+
+Exact time evolution in the harmonic oscillator and the infinite square well, by expanding the
+state in energy eigenstates and turning their phases. Bars beside the levels show |cₙ|². In the
+harmonic well a displaced ground state (a coherent state) swings like a classical mass without
+spreading, and a squeezed state breathes at twice the frequency. In the box a wave packet dissolves
+into interference and then reassembles exactly at t = 4π, a quantum revival, which the return
+probability plot shows climbing back to 1.
+
+<br clear="right" />
+
+![A wave packet in an infinite square well, coloured by phase, with its level populations](docs/media/quantum-states.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -266,6 +282,7 @@ src/
     lorenz.ts         Lorenz system, point clouds, fixed points, Hopf value, Lyapunov exponent
     chain.ts          FPUT chain: velocity Verlet, normal modes, mode energies, wave packets
     walk.ts           random walkers: lattice, Gaussian and Lévy steps, drift, walls, histograms
+    eigen.ts          eigenstate expansions for the harmonic oscillator and the infinite well
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -305,7 +322,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **144 unit tests** in 20 files (`tests/`), covering the numerical cores and the shared libraries.
+- **151 unit tests** in 21 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -337,6 +354,9 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - random walks: ⟨r²⟩ = 4Dt within 3 % for lattice and Gaussian steps; the lattice histogram is
     within 0.02 total variation of the Gaussian; drift velocity; walls give ⟨r²⟩ = 2L²/3; the Lévy
     median distance grows with exponent 1/α ± 0.05.
+  - quantum states: orthonormal eigenfunctions in both wells; a coherent state's ⟨x⟩ = x₀ cos t to
+    1e-6 with constant Δx = 1/√2; squeezed-state Δx(t) matches its formula; a two-level mix
+    oscillates at E₁ − E₀; a box packet returns exactly at 4π and is mirrored at 2π.
 - **75 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,

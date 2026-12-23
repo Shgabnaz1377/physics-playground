@@ -64,6 +64,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./walk/WalkSim.vue'),
     thumb: () => import('./walk/thumb'),
   },
+  'quantum-states': {
+    load: () => import('./eigen/EigenSim.vue'),
+    thumb: () => import('./eigen/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
