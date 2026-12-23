@@ -16,6 +16,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'heat', why: 'Another PDE on a grid, with its own stability limit for the time step.' },
   ],
   'double-pendulum': [
+    { slug: 'spinning', why: 'A free rigid body that turns itself over: the tennis racket theorem.' },
     { slug: 'resonance', why: 'One oscillator, driven: resonance, phase lag and nonlinear jumps.' },
     { slug: 'lorenz', why: 'The same sensitive dependence on initial conditions, measured by a Lyapunov exponent.' },
     { slug: 'orbits', why: 'Why symplectic integrators keep energy bounded where RK4 slowly drifts.' },
@@ -144,5 +145,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'diffraction', why: 'What rays leave out: light bending round edges, and the limit it sets on focusing.' },
     { slug: 'wave', why: 'Waves slowing in a denser medium are why rays bend at all.' },
     { slug: 'blackbody', why: 'Where white light comes from, and why its colours spread out in glass.' },
+  ],
+  'spinning': [
+    { slug: 'double-pendulum', why: 'Another simple mechanical system whose free motion surprises: here chaos rather than a flip.' },
+    { slug: 'orbits', why: 'Conserved energy and angular momentum again, shaping the paths of planets.' },
+    { slug: 'lorenz', why: 'Three coupled equations like Euler’s, but with friction and forcing they become chaotic.' },
   ],
 }

@@ -44,6 +44,7 @@ All images and animations in this README were captured from the running app by
 | 24 | [Diffraction and interference](#24-diffraction-and-interference) | 2D FFT of the aperture, rescaled per wavelength; laser or white light | FFT against a direct DFT and Parseval, sinc² to 1e-3, missing orders, grating zeros at λ/Nd, Airy ring at 1.22 λ/D |
 | 25 | [Black-body radiation](#25-black-body-radiation) | Planck spectrum with an exact photon sampler (ζ(3) mixture of gamma draws) and CIE colour | σ and b against CODATA, ∫B_λ = σT⁴/π, tabulated band fractions, Rayleigh–Jeans and Wien limits, ⟨hν⟩ = 2.701 kT, energy histograms, the Planckian locus |
 | 26 | [Lenses and refraction](#26-lenses-and-refraction) | Exact 2D ray tracing through arcs and lines with vector Snell's law, total internal reflection and Cauchy dispersion | Snell and the critical angle, thick-lens back focus to 2e-5, spherical aberration ∝ y², virtual focus, chromatic focal shift f/V, prism minimum deviation, Snell's window |
+| 27 | [Spinning objects: the tennis racket theorem](#27-spinning-objects-the-tennis-racket-theorem) | Euler's equations with a unit quaternion, RK4; bodies built from cuboids | Cuboid and parallel-axis moments, vanishing products of inertia, E and L conserved to 1e-8, growth rate λ about the intermediate axis and the full flip, wobble frequency about the others |
 
 ### 1. Wave interference
 
@@ -436,6 +437,22 @@ rays escape the water.
 
 ![White light through a strongly curved lens: marginal rays and blue light focus first](docs/media/optics.png)
 
+### 27. Spinning objects: the tennis racket theorem
+
+<img src="docs/media/spinning.gif" alt="A T-handle spinning in free space and turning itself over" width="320" align="right" />
+
+A T-handle, a book or a tennis racket spinning with no torque on it. Euler's equations for the angular
+velocity and a quaternion for the orientation are advanced together with RK4, so energy and the
+direction of L hold to about 1e-8. About the axes of largest and smallest moment the body wobbles;
+about the intermediate axis it flips over and back, again and again (the Dzhanibekov effect). Beside
+the body, the angular momentum seen from the body traces its path on the |L| sphere, and a plot shows
+ω in the body frame. Readouts give the predicted growth rate or wobble period, the number of flips and
+how often they come.
+
+<br clear="right" />
+
+![The T-handle mid-flip, with the path of L on the angular-momentum sphere](docs/media/spinning.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -502,6 +519,7 @@ src/
     diffraction.ts    apertures on a grid, far field by 2D FFT, sinc², grating and Airy formulas
     blackbody.ts      Planck's law and its limits, band fractions, exact photon sampling, CIE colour
     optics.ts         2D ray tracing: vector Snell's law, lenses, prisms, water, lensmaker and Cauchy
+    rigid.ts          free rigid bodies: Euler's equations, quaternions, inertia of cuboids, stability
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -541,7 +559,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **226 unit tests** in 34 files (`tests/`), covering the numerical cores and the shared libraries.
+- **230 unit tests** in 35 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -617,7 +635,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - optics: Snell's law and the critical angle; paraxial rays meet at the thick-lens back focus to
     2e-5 for three lenses; spherical aberration grows as y²; a diverging lens's virtual focus; blue
     focuses before red by about f/V; prism minimum deviation to 1e-4 rad; Snell's window under water.
-- **146 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - spinning: cuboid moments and the parallel-axis theorem; E, |L| and L's direction conserved to 1e-8
+    over 100 s; growth of wobbles about the intermediate axis at λ = ω√((I₂ − I₁)(I₃ − I₂)/I₁I₃) and the
+    full flip; the wobble frequency about the largest and smallest axes within 3 %.
+- **151 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
