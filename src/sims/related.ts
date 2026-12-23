@@ -75,6 +75,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'fourier', why: 'A pitch is one frequency; Fourier series build any periodic sound from them.' },
   ],
   'magnetic-fields': [
+    { slug: 'induction', why: 'A moving magnet makes a voltage, and the current it drives pushes back: Lenz’s law.' },
     { slug: 'electric-fields', why: 'The electric half of the Lorentz force, from fixed charges.' },
     { slug: 'orbits', why: 'Another force that bends paths into closed orbits, with its own conserved quantities.' },
     { slug: 'resonance', why: 'Gyration is uniform circular motion: an oscillator in each direction at ω_c.' },
@@ -156,5 +157,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'lennard-jones', why: 'Particles that attract as well as collide: a real gas that can condense.' },
     { slug: 'random-walks', why: 'One particle of the gas, followed alone: diffusion.' },
     { slug: 'blackbody', why: 'Thermal radiation: the photon gas, with its own σT⁴ law.' },
+  ],
+  'induction': [
+    { slug: 'magnetic-fields', why: 'The other half of the story: how magnetic fields push on moving charges.' },
+    { slug: 'electric-fields', why: 'Fields from charges at rest, and the field lines that picture them.' },
+    { slug: 'resonance', why: 'A damped, driven oscillator: the same kind of drag, now in an oscillation.' },
   ],
 }

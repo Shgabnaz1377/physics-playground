@@ -46,6 +46,7 @@ All images and animations in this README were captured from the running app by
 | 26 | [Lenses and refraction](#26-lenses-and-refraction) | Exact 2D ray tracing through arcs and lines with vector Snell's law, total internal reflection and Cauchy dispersion | Snell and the critical angle, thick-lens back focus to 2e-5, spherical aberration ∝ y², virtual focus, chromatic focal shift f/V, prism minimum deviation, Snell's window |
 | 27 | [Spinning objects: the tennis racket theorem](#27-spinning-objects-the-tennis-racket-theorem) | Euler's equations with a unit quaternion, RK4; bodies built from cuboids | Cuboid and parallel-axis moments, vanishing products of inertia, E and L conserved to 1e-8, growth rate λ about the intermediate axis and the full flip, wobble frequency about the others |
 | 28 | [Heat engine: the Carnot cycle](#28-heat-engine-the-carnot-cycle) | 2D ideal gas with random binary collisions, a moving elastic piston and re-emitting heat baths | Energy conservation and isotropy, bath temperature and P A = N T, T A constant on slow adiabats with work equal to the energy gain, cycle efficiency within 6 points of 1 − Tc/Th and not above it |
+| 29 | [Electromagnetic induction: a falling magnet](#29-electromagnetic-induction-a-falling-magnet) | Dipole flux through coaxial loops, Faraday EMF, Lenz drag on the magnet integrated with RK4; a tube as a stack of rings | Flux equals the integrated dipole field, mechanical energy lost equals Joule heat to 1e-6, the two EMF pulses' areas equal the flux linked, free fall with an open circuit, copper-tube terminal speed Mg/K within 0.2 % |
 
 ### 1. Wave interference
 
@@ -470,6 +471,20 @@ faster piston loses efficiency.
 
 ![The measured pressure–area loop over the ideal Carnot cycle](docs/media/heat-engine.png)
 
+### 29. Electromagnetic induction: a falling magnet
+
+<img src="docs/media/induction.gif" alt="A magnet sinking slowly down a copper tube, with the eddy currents above and below it coloured" width="320" align="right" />
+
+A neodymium magnet falls through a coil or down a metal tube. Through the coil, Faraday's law gives a
+voltage pulse as it enters and an opposite one as it leaves; close the circuit and the current brakes
+the magnet (Lenz's law), with the lost mechanical energy shown next to the heat in the wire. Down a
+copper or aluminium tube the eddy currents slow it to a terminal speed of a few centimetres a second,
+which matches Mg/K for the long-tube drag K = 45σwμ0²m²/(1024a⁴); a plastic tube does nothing.
+
+<br clear="right" />
+
+![The two voltage pulses as the magnet falls through a coil](docs/media/induction.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -538,6 +553,7 @@ src/
     optics.ts         2D ray tracing: vector Snell's law, lenses, prisms, water, lensmaker and Cauchy
     rigid.ts          free rigid bodies: Euler's equations, quaternions, inertia of cuboids, stability
     engine.ts         2D ideal gas, moving piston, heat baths and the Carnot cycle
+    induction.ts      dipole flux, Faraday EMF, Lenz drag and a magnet falling through coils and tubes
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -577,7 +593,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **235 unit tests** in 36 files (`tests/`), covering the numerical cores and the shared libraries.
+- **240 unit tests** in 37 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -659,7 +675,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - heat engine: energy conserved and velocities isotropised in a closed box; the bath sets T and
     P A = N T holds to 4 %; T A constant to 3 % under slow adiabatic compression, with the work equal to
     the energy gained; a slow Carnot cycle reaches within 6 points of 1 − Tc/Th without exceeding it.
-- **156 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - induction: the flux equals the dipole field integrated over the loop; mechanical energy lost
+    equals Joule heat to 1e-6; the two EMF pulses have areas equal to the flux linked; an open circuit
+    gives free fall; a magnet in a copper tube reaches Mg/K within 0.2 %.
+- **161 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
