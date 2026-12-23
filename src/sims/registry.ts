@@ -184,6 +184,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./kmeans/KmeansSim.vue'),
     thumb: () => import('./kmeans/thumb'),
   },
+  'turing': {
+    load: () => import('./turing/TuringSim.vue'),
+    thumb: () => import('./turing/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

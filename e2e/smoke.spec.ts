@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -741,4 +741,20 @@ test('kmeans: iterations lower the inertia until a run converges', async ({ page
   await expect(readouts).toContainText(/found the best in \d+ of [1-9]\d* starts/, { timeout: 15_000 })
   const m = (await readouts.innerText()).match(/found the best in (\d+) of (\d+)/)!
   expect(Number(m[1])).toBeGreaterThan(0)
+})
+
+test('turing: spots divide, and clicking the parameter map picks F and k', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/turing?speed=60')
+  await expect(readouts).toContainText(/in (\d{2,}|9) pieces/, { timeout: 25_000 })
+  const map = page.getByRole('img', { name: /Map of feed rate F/ })
+  const box = (await map.boundingBox())!
+  // Top-left of the map: high feed, low kill.
+  await map.click({ position: { x: box.width * 0.1, y: box.height * 0.1 } })
+  const text = await readouts.innerText()
+  const f = Number(text.match(/F ([\d.]+)/)![1])
+  const k = Number(text.match(/k ([\d.]+)/)![1])
+  expect(f).toBeGreaterThan(0.068)
+  expect(k).toBeLessThan(0.046)
+  await expect(page.getByRole('combobox', { name: 'Pattern', exact: true })).toHaveValue('custom')
 })

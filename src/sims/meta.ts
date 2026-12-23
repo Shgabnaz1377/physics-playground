@@ -310,6 +310,13 @@ export const simMeta: SimMeta[] = [
     topics: ['clustering', 'unsupervised learning', 'k-means++'],
     area: 'Maths & ML',
   },
+  {
+    slug: 'turing',
+    title: 'Turing patterns: reaction and diffusion',
+    tagline: 'Two chemicals, one feeding on the other and spreading more slowly: spots that divide, mazes and coral grow from a few drops, as Turing proposed for animal coats.',
+    topics: ['pattern formation', 'reaction–diffusion', 'instability'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

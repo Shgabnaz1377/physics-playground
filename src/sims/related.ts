@@ -236,4 +236,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'optimizers', why: 'Another descent that can only go downhill, and so can get stuck in a local minimum.' },
     { slug: 'mcmc', why: 'Exploring a whole landscape rather than settling in one valley.' },
   ],
+  'turing': [
+    { slug: 'heat', why: 'Diffusion on its own, which only ever smooths things out.' },
+    { slug: 'sandpile', why: 'Another pattern with a size nobody chose, grown by a simple local rule.' },
+    { slug: 'ising', why: 'Order appearing out of a uniform state, here from competing energy and entropy.' },
+  ],
 }
