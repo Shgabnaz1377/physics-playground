@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { escapeHtml, renderPage, robotsTxt, sitemapXml } from '../build/pages'
+import { escapeHtml, jsonLdScript, renderPage, robotsTxt, sitemapXml } from '../build/pages'
 import { allPages } from '../build/vite-plugin-pages'
 import { simMeta } from '@/sims/meta'
 import { sims } from '@/sims/registry'
@@ -30,6 +30,24 @@ describe('static page generation', () => {
     expect(html).not.toContain('<title>x</title>')
     expect(html.startsWith('<html><head>')).toBe(true)
     expect(html.endsWith('</head><body></body></html>')).toBe(true)
+  })
+
+  it('writes structured data that cannot close its script element early', () => {
+    const tag = jsonLdScript({ name: 'a </script><b> \u2028' })
+    expect(tag.match(/<\/script>/g)).toHaveLength(1)
+    const json = tag.slice(tag.indexOf('>') + 1, tag.lastIndexOf('<'))
+    expect(JSON.parse(json)).toEqual({ name: 'a </script><b> \u2028' })
+  })
+
+  it('describes every simulation page as a free interactive learning resource', () => {
+    for (const page of allPages().slice(1)) {
+      const ld = page.jsonLd as Record<string, unknown>
+      expect(ld['@type']).toBe('LearningResource')
+      expect(ld.url).toBe(`https://physics-playground-shabnaz.vercel.app${page.path}`)
+      expect(ld.isAccessibleForFree).toBe(true)
+      expect(renderPage(template, 'https://e.org', 'S', page)).toContain('application/ld+json')
+    }
+    expect(allPages()[0]!.jsonLd!['@type']).toBe('WebSite')
   })
 
   it('refuses a template without the seo block', () => {
