@@ -32,6 +32,8 @@ const trailB = new Trail(500)
 const sepSeries = new RollingSeries(600)
 const driftSeries = new RollingSeries(600)
 const plotVersion = ref(0)
+/** Set when the time step is too long for the motion and RK4 runs away to infinity. */
+const unstable = ref(false)
 const readout = ref({ t: 0, energy: e0, drift: 0, sep: 10 ** p.delta, lyap: Number.NaN })
 
 /** Energy scale used to normalise the drift, so it is meaningful even when E0 is near zero. */
@@ -44,6 +46,7 @@ function restart() {
   a = new DoublePendulum(q, p.theta1 * DEG, p.theta2 * DEG)
   b = new DoublePendulum(q, p.theta1 * DEG + 10 ** p.delta, p.theta2 * DEG)
   e0 = a.energy()
+  unstable.value = false
   trailA.clear()
   trailB.clear()
   sepSeries.clear()
@@ -72,6 +75,11 @@ let pending = 0
 function step(dt: number) {
   // Accumulate wall time so playback speed is independent of the integration step.
   pending = Math.min(pending + dt * p.speed, 0.25)
+  if (unstable.value) return
+  // Keep the last good state: if this batch of steps blows up, show that instead of NaN.
+  const savedA = a.y.slice()
+  const savedB = b.y.slice()
+  const savedT = [a.t, b.t] as const
   let n = 0
   while (pending >= p.dt && n < 4000) {
     a.step(p.dt)
@@ -79,11 +87,25 @@ function step(dt: number) {
     pending -= p.dt
     n++
   }
+  if (!finite(a.y) || !finite(b.y) || !Number.isFinite(a.energy())) {
+    a.y.set(savedA)
+    b.y.set(savedB)
+    a.t = savedT[0]
+    b.t = savedT[1]
+    unstable.value = true
+    pending = 0
+    return
+  }
   const [, , ax, ay] = bobPositions(a.params, a.y)
   const [, , bx, by] = bobPositions(b.params, b.y)
   trailA.push(ax, ay)
   trailB.push(bx, by)
   sample()
+}
+
+function finite(y: Float64Array): boolean {
+  for (const v of y) if (!Number.isFinite(v)) return false
+  return true
 }
 
 function geometry() {
@@ -121,6 +143,9 @@ function draw() {
 const { fps, invalidate } = useAnimationLoop(running, { step, draw })
 
 watch(() => [p.theta1, p.theta2, p.mass, p.length, p.g, p.delta], restart)
+watch(() => p.dt, () => {
+  if (unstable.value) restart()
+})
 watch(() => [p.trail], () => invalidate())
 
 function reset() {
@@ -200,6 +225,10 @@ function sci(x: number): string {
       <LinePlot :series="sepPlot" :version="plotVersion" title="Divergence" log-y :y-min="p.delta - 1" :y-max="1" />
       <LinePlot :series="driftPlot" :version="plotVersion" title="Energy error" log-y :y-min="-16" />
     </div>
+    <p v-if="unstable" class="unstable" role="alert">
+      The integration became unstable: a time step of {{ p.dt }} s is too long for how fast this pendulum
+      swings, so the numbers ran off to infinity. Lower the time step, then press Reset.
+    </p>
 
     <template #readouts>
       <span>t = <b>{{ readout.t.toFixed(2) }} s</b></span>
@@ -270,6 +299,10 @@ function sci(x: number): string {
 </template>
 
 <style scoped>
+.unstable {
+  margin: 0.5rem 0 0;
+  color: var(--danger);
+}
 .pend {
   aspect-ratio: 4 / 3;
   max-height: 560px;

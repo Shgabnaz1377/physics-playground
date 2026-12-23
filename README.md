@@ -395,7 +395,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - logistic map: the fixed point 1 − 1/r with λ = ln|2 − r|; doublings at 3 and 1 + √6 and the exact
     period-2 cycle; ten superstable parameters converging to r∞ with δ within 2·10⁻⁴ of 4.66920;
     λ = ln 2 and the arcsine density at r = 4; the period-3 window; exponential separation in chaos.
-- **89 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **90 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

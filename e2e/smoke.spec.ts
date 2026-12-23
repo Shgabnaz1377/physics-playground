@@ -301,3 +301,14 @@ test('the resonance sweep traces the curve up and back down', async ({ page }) =
   await expect(page.getByRole('button', { name: /^Sweep ω/ })).toBeEnabled({ timeout: 15_000 })
   await expect(page.locator('.readouts')).not.toContainText('sweeping')
 })
+
+test('the double pendulum says when its time step is too long instead of showing NaN', async ({ page }) => {
+  await page.goto('/sim/double-pendulum?g=25&dt=0.05&length=0.3&mass=5')
+  await expect(page.getByRole('alert')).toContainText('too long', { timeout: 15_000 })
+  await expect(page.locator('.readouts')).not.toContainText('NaN')
+  const slider = page.getByLabel('RK4 time step Δt')
+  await slider.focus()
+  await slider.press('Home')
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await expect(page.locator('.readouts')).not.toContainText('NaN')
+})

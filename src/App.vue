@@ -84,10 +84,14 @@ const embed = useEmbed()
 main {
   padding: 1rem 0 3rem;
   outline: none;
+  /* Keep the footer below the fold while a simulation's code is still loading, so it doesn't
+     jump down when the page fills in (that jump was a layout shift of about 0.1). */
+  min-height: calc(100vh - 57px);
 }
 main.embed {
   width: calc(100% - 1rem);
   padding: 0.5rem 0;
+  min-height: 0;
 }
 .foot {
   padding: 1.5rem 0 2rem;
