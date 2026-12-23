@@ -140,3 +140,20 @@ test('Save image downloads a PNG of the simulation', async ({ page }) => {
   const file = await download
   expect(file.suggestedFilename()).toBe('ising.png')
 })
+
+test('a Try this link loads its configuration, and Back restores the previous one', async ({ page }) => {
+  await page.goto('/sim/ising')
+  await page.getByRole('link', { name: 'Above Tc: disorder' }).click()
+  await expect(page).toHaveURL(/[?&]T=4(&|$)/)
+  await expect(page.getByLabel('Temperature T')).toHaveValue('4')
+  await page.goBack()
+  await expect(page.getByLabel('Temperature T')).toHaveValue('2.27')
+})
+
+test('every simulation offers at least three experiments', async ({ page }) => {
+  for (const slug of SIMS) {
+    await page.goto(`/sim/${slug}`)
+    const items = page.getByRole('region', { name: 'Try this' }).getByRole('link')
+    expect(await items.count()).toBeGreaterThanOrEqual(3)
+  }
+})

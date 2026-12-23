@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
 import ToggleControl from '@/components/ToggleControl.vue'
@@ -247,6 +248,7 @@ const status = computed(() => {
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Optimizer race"
     lede="SGD, momentum, RMSProp and Adam descend the same loss surface from the same start. Click the surface to choose a new starting point."
     :fps="fps"

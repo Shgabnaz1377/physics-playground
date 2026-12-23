@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
 import LinePlot, { type PlotSeries } from '@/components/LinePlot.vue'
@@ -156,6 +157,7 @@ const fringe = computed(() => {
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Wave interference"
     lede="The 2D wave equation on a 360 × 240 grid. Send a plane wave through one or two slits, or drive two point sources, and watch the interference pattern form."
     :fps="fps"

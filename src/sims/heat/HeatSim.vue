@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, shallowRef, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
 import LinePlot, { type PlotSeries } from '@/components/LinePlot.vue'
@@ -187,6 +188,7 @@ const toolLabels = {
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Heat diffusion"
     lede="The 2D heat equation with drawable walls, hot and cold reservoirs. With only insulating boundaries the total heat stays fixed to machine precision."
     :fps="fps"
