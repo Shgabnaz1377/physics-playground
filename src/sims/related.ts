@@ -50,6 +50,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-states', why: 'A quantum harmonic oscillator: the same ω₀, with discrete energy levels.' },
   ],
   'quantum-states': [
+    { slug: 'blackbody', why: 'Planck’s quantised oscillators, the idea that started quantum theory.' },
     { slug: 'hydrogen', why: 'Stationary states in three dimensions: the 1/r potential gives the atomic orbitals.' },
     { slug: 'quantum-tunnelling', why: 'The same Schrödinger equation, solved on a grid, with barriers to tunnel through.' },
     { slug: 'coupled-oscillators', why: 'Classical normal modes: the same idea of independent frequencies adding up.' },
@@ -132,5 +133,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'wave', why: 'The same interference computed in time on a grid, with the waves spreading from the slits.' },
     { slug: 'fourier', why: 'Fourier series in one dimension: the maths behind every pattern here.' },
     { slug: 'quantum-tunnelling', why: 'Matter waves diffract too: the same mathematics for electrons.' },
+  ],
+  'blackbody': [
+    { slug: 'quantum-states', why: 'Energy in steps again: the quantised levels of a particle in a well.' },
+    { slug: 'hydrogen', why: 'Where discrete photon energies come from: the levels of the hydrogen atom.' },
+    { slug: 'diffraction', why: 'The colours of light by wavelength, separated by a grating.' },
   ],
 }

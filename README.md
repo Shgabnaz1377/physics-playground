@@ -42,6 +42,7 @@ All images and animations in this README were captured from the running app by
 | 22 | [Synchronisation: the Kuramoto model](#22-synchronisation-the-kuramoto-model) | Mean-field RK4 for N phase oscillators, quantile-placed frequencies, self-consistency solved by bisection | K_c = 2/πg(0), r = √(1 − 2γ/K) for a Lorentzian, the Gaussian self-consistent r, which oscillators lock, full sync of identical oscillators |
 | 23 | [Percolation](#23-percolation) | Union–find cluster labelling on square and triangular lattices, Newman–Ziff threshold sampling | Agreement with a flood fill, monotone spanning, p_c within 0.01 of 0.5927 (square) and ½ (triangular), χ peaking near p_c |
 | 24 | [Diffraction and interference](#24-diffraction-and-interference) | 2D FFT of the aperture, rescaled per wavelength; laser or white light | FFT against a direct DFT and Parseval, sinc² to 1e-3, missing orders, grating zeros at λ/Nd, Airy ring at 1.22 λ/D |
+| 25 | [Black-body radiation](#25-black-body-radiation) | Planck spectrum with an exact photon sampler (ζ(3) mixture of gamma draws) and CIE colour | σ and b against CODATA, ∫B_λ = σT⁴/π, tabulated band fractions, Rayleigh–Jeans and Wien limits, ⟨hν⟩ = 2.701 kT, energy histograms, the Planckian locus |
 
 ### 1. Wave interference
 
@@ -404,6 +405,20 @@ pattern), and the readouts give where the zeros and orders land on a screen 1 m 
 
 ![White light through an 8-slit grating: a white central peak and spectra on either side](docs/media/diffraction.png)
 
+### 25. Black-body radiation
+
+<img src="docs/media/blackbody.gif" alt="Photons streaming from a glowing cavity while their histogram builds the Planck curve" width="320" align="right" />
+
+A cavity from 300 K to 30 000 K, with its glow coloured through the CIE colour-matching functions.
+Photons leave through a small hole, each drawn exactly from the quantum distribution x²/(eˣ − 1)
+(pick a term n with probability 1/n³ζ(3), then a gamma variate), and their energy-weighted histogram
+builds Planck's curve. Readouts give Wien's peak, σT⁴, the visible, infrared and ultraviolet shares
+and the mean photon energy, and you can overlay the classical Rayleigh–Jeans law or the Sun's spectrum.
+
+<br clear="right" />
+
+![The Sun's spectrum against the classical prediction, with the visible band in colour](docs/media/blackbody.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -468,6 +483,7 @@ src/
     kuramoto.ts       Kuramoto oscillators: mean-field RK4, quantile frequencies, critical coupling, steady r
     percolation.ts    union–find clusters on square and triangular lattices, Newman–Ziff thresholds
     diffraction.ts    apertures on a grid, far field by 2D FFT, sinc², grating and Airy formulas
+    blackbody.ts      Planck's law and its limits, band fractions, exact photon sampling, CIE colour
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -507,7 +523,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **211 unit tests** in 32 files (`tests/`), covering the numerical cores and the shared libraries.
+- **219 unit tests** in 33 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -577,7 +593,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - diffraction: the FFT matches a direct DFT, keeps Parseval's theorem and inverts; a single slit
     follows sinc² to 1e-3 with a first side lobe of 4.7 %; double-slit dark fringes and missing orders;
     a grating's first order and its zero at λ/Nd; the Airy dark ring within 2 % of 1.22 λ/D.
-- **136 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - black body: σ and Wien's b from the constants; ∫B_λ dλ = σT⁴/π to 1e-5; the tabulated fractions
+    below λT; the Rayleigh–Jeans and Wien limits; sampled photons with ⟨x⟩ = 2.701 and energy
+    histograms matching band integrals; colours on the Planckian locus within 0.006.
+- **141 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

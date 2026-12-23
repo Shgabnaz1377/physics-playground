@@ -184,6 +184,13 @@ export const simMeta: SimMeta[] = [
     topics: ['diffraction', 'interference', 'Fourier optics'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'blackbody',
+    title: 'Black-body radiation',
+    tagline: 'Heat a cavity from 300 K to 30 000 K: Planck’s law, Wien’s peak, σT⁴, the ultraviolet catastrophe, and photons drawn one by one.',
+    topics: ['Planck', 'thermal radiation', 'photons'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
