@@ -282,6 +282,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Biot–Savart law', "Ampère's law", 'Helmholtz coils'],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'drum',
+    title: 'The sound of a drum',
+    tagline: 'Strike a circular drum and hear it: Bessel-function modes with nodal circles and diameters, overtones that are not harmonics, and why where you hit matters.',
+    topics: ['normal modes', 'Bessel functions', 'acoustics'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

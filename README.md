@@ -56,6 +56,7 @@ All images and animations in this README were captured from the running app by
 | 36 | [Electrons in a crystal: energy bands](#36-electrons-in-a-crystal-energy-bands) | The Kronig–Penney model solved with 2 × 2 transfer matrices: bands and gaps, Bloch waves that travel or die out, and metals versus insulators | det M = 1, the free-electron limit, weak-barrier gaps of 2\|V_n\|, narrowing to a single well's bound state, the Bloch phase per cell, the decay in a gap, the metal–insulator rule |
 | 37 | [Markov chain Monte Carlo](#37-markov-chain-monte-carlo) | Metropolis random walks and Hamiltonian Monte Carlo on a banana, a ring, a narrow ridge and two separate modes, with acceptance rate, trace and effective sample size | Gradients against finite differences, correct means and variances from both samplers, reversible leapfrog with ε² energy error, HMC mixing at least 5× better on the ridge, effective sample size of i.i.d. and AR(1) series |
 | 38 | [Magnetic fields of currents](#38-magnetic-fields-of-currents) | Biot–Savart fields of straight wires, a loop (exact elliptic integrals), Helmholtz and anti-Helmholtz coils and a solenoid, with field lines, a probe and a draggable Ampère loop | Elliptic integrals, wire and on-axis loop formulas, the loop against a 4000-piece Biot–Savart sum, zero divergence, Helmholtz flatness, the solenoid inside, at its ends and outside, Ampère's law, circular field lines |
+| 39 | [The sound of a drum](#39-the-sound-of-a-drum) | Bessel-function modes of a circular membrane, struck anywhere with a mallet of any width, with the spectrum and a synthesised sound | Bessel values and zeros against tables, each mode solving the wave equation and vanishing on the rim, orthogonality, projection, the centre-strike selection rule, inharmonic overtone ratios |
 
 ### 1. Wave interference
 
@@ -626,6 +627,21 @@ line integral ∮B·dl always equals the current it encloses.
 
 ![Field lines through Helmholtz coils, with the field along the axis plotted below](docs/media/currents.png)
 
+### 39. The sound of a drum
+
+<img src="docs/media/drum.gif" alt="A struck circular drum skin ringing, beside the spectrum of its modes" width="320" align="right" />
+
+A circular drum skin's normal modes are Bessel functions, with nodal diameters and circles. Click
+anywhere on the drum to strike it: the velocity bump from the mallet is projected onto 65 modes,
+the skin rings as their sum, and the sound is synthesised from the same modes. The spectrum shows
+why a drum has no clear note: its overtones sit at 1.59, 2.14, 2.30… times the fundamental, not at
+whole numbers. Hit the centre and only the round modes sound; use a soft, wide mallet and the high
+overtones disappear.
+
+<br clear="right" />
+
+![A struck drum skin and the loudness of each of its modes](docs/media/drum.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -674,6 +690,7 @@ src/
     optim.ts          loss surfaces, SGD / momentum / RMSProp / Adam
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
+    drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
     biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
     mcmc.ts           Metropolis and Hamiltonian Monte Carlo, leapfrog, effective sample size
     bands.ts          Kronig–Penney bands, Bloch waves, gaps and the Fermi level
@@ -743,7 +760,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **303 unit tests** in 46 files (`tests/`), covering the numerical cores and the shared libraries.
+- **311 unit tests** in 47 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -863,7 +880,12 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     ten times less flat at other spacings; a long solenoid gives μ0nI inside, half at its ends and
     under 1 % outside; ∮B·dl equals the enclosed current for six circles; field lines around a wire
     are circles.
-- **206 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - drum: Bessel functions and their zeros match tables to 1e-10; every mode satisfies ∇²φ = −j²φ
+    and vanishes on the rim; modes are orthogonal with the closed-form norm; projection recovers a
+    known mix of modes; a centre strike excites only m = 0 and an on-axis strike no sin(mθ) modes;
+    the overtone ratios are 1.593 and 2.136, not whole numbers; fast tabulated strikes match the
+    direct projection.
+- **211 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
