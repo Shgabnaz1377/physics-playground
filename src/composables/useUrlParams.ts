@@ -24,7 +24,9 @@ export function useUrlParams<S extends ParamSpecs>(specs: S) {
     () => {
       clearTimeout(timer)
       timer = setTimeout(() => {
-        router.replace({ query: serializeParams(specs, values) }).catch(() => undefined)
+        // Keep query keys that are not simulation parameters (such as embed=1).
+        const extra = Object.fromEntries(Object.entries(route.query).filter(([k]) => !(k in specs)))
+        router.replace({ query: { ...extra, ...serializeParams(specs, values) } }).catch(() => undefined)
       }, 150)
     },
   )

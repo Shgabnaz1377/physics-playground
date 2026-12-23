@@ -12,6 +12,7 @@ const PAGES = [
   '/sim/fourier',
   '/sim/quantum-tunnelling',
   '/sim/orbits',
+  '/sim/quantum-tunnelling?embed=1',
 ]
 
 // Automated WCAG 2.1 AA checks (axe-core) on every page, in both themes.

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useTheme } from '@/composables/useTheme'
+import { useEmbed } from '@/composables/useEmbed'
 
 const { theme, toggle } = useTheme()
+const embed = useEmbed()
 </script>
 
 <template>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="top">
+  <a v-if="!embed" class="skip-link" href="#main">Skip to content</a>
+  <header v-if="!embed" class="top">
     <div class="wrap bar">
       <RouterLink to="/" class="brand" aria-label="Physics Playground home">
         <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
@@ -29,10 +31,10 @@ const { theme, toggle } = useTheme()
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap" tabindex="-1">
+  <main id="main" class="wrap" :class="{ embed }" tabindex="-1">
     <RouterView />
   </main>
-  <footer class="wrap foot">
+  <footer v-if="!embed" class="wrap foot">
     <p>MIT licensed · numerical cores are plain TypeScript, tested with Vitest.</p>
   </footer>
 </template>
@@ -82,6 +84,10 @@ const { theme, toggle } = useTheme()
 main {
   padding: 1rem 0 3rem;
   outline: none;
+}
+main.embed {
+  width: calc(100% - 1rem);
+  padding: 0.5rem 0;
 }
 .foot {
   padding: 1.5rem 0 2rem;

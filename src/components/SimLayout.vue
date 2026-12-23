@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import TryThis, { type Experiment } from './TryThis.vue'
+import EmbedCode from './EmbedCode.vue'
+import { useEmbed } from '@/composables/useEmbed'
 
 defineProps<{
   title: string
@@ -13,6 +15,7 @@ defineProps<{
 const running = defineModel<boolean>('running', { required: true })
 const emit = defineEmits<{ reset: [] }>()
 
+const embed = useEmbed()
 const copied = ref(false)
 let copiedTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -53,6 +56,13 @@ function saveImage() {
   a.click()
 }
 
+/** This page without embed=1, for the "Open full page" link shown inside iframes. */
+function fullPageUrl(): string {
+  const url = new URL(window.location.href)
+  url.searchParams.delete('embed')
+  return url.toString()
+}
+
 function isTypingTarget(t: EventTarget | null): boolean {
   if (!(t instanceof HTMLElement)) return false
   return (
@@ -84,7 +94,7 @@ onBeforeUnmount(() => {
     <header class="sim-head">
       <div>
         <h1>{{ title }}</h1>
-        <p class="lede">{{ lede }}</p>
+        <p v-if="!embed" class="lede">{{ lede }}</p>
       </div>
       <div class="transport" role="toolbar" aria-label="Simulation controls">
         <button
@@ -98,8 +108,13 @@ onBeforeUnmount(() => {
           {{ running ? 'Pause' : 'Play' }}
         </button>
         <button type="button" class="btn" aria-keyshortcuts="R" @click="emit('reset')">Reset</button>
-        <button type="button" class="btn" @click="copyLink">{{ copied ? 'Link copied' : 'Copy link' }}</button>
-        <button type="button" class="btn" @click="saveImage">Save image</button>
+        <template v-if="embed">
+          <a class="btn" :href="fullPageUrl()" target="_blank" rel="noopener">Open full page<span class="sr-only"> (opens in a new tab)</span></a>
+        </template>
+        <template v-else>
+          <button type="button" class="btn" @click="copyLink">{{ copied ? 'Link copied' : 'Copy link' }}</button>
+          <button type="button" class="btn" @click="saveImage">Save image</button>
+        </template>
         <span class="fps mono" aria-hidden="true">{{ running && fps ? `${fps} fps` : 'paused' }}</span>
       </div>
     </header>
@@ -120,12 +135,16 @@ onBeforeUnmount(() => {
       </aside>
     </div>
 
-    <TryThis v-if="experiments?.length" :items="experiments" />
+    <template v-if="!embed">
+      <TryThis v-if="experiments?.length" :items="experiments" />
+    </template>
 
-    <section v-if="$slots.explainer" class="explainer" aria-labelledby="physics-heading">
+    <section v-if="$slots.explainer && !embed" class="explainer" aria-labelledby="physics-heading">
       <h2 id="physics-heading">The physics</h2>
       <slot name="explainer" />
     </section>
+
+    <EmbedCode v-if="!embed" />
   </article>
 </template>
 
