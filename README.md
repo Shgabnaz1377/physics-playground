@@ -31,6 +31,7 @@ All images and animations in this README were captured from the running app by
 | 11 | [Coupled oscillators and FPUT](#11-coupled-oscillators-and-fput) | Velocity Verlet on a chain of springs, normal-mode projection | ω_k = 2 sin(kπ/2(N+1)), modes keep their energy when α = 0, group velocity cos(q/2), FPUT recurrence: 98 % back in mode 1 at t ≈ 10,170 |
 | 12 | [Random walks and diffusion](#12-random-walks-and-diffusion) | Thousands of independent walkers: lattice, Gaussian and Lévy steps | ⟨r²⟩ = 4Dt within 3 %, Gaussian histogram (central limit theorem), drift, box limit 2L²/3, Lévy spread ∝ t^(1/α) |
 | 13 | [Quantum states and revivals](#13-quantum-states-and-revivals) | Exact evolution by summing energy eigenstates (Hermite functions, sine modes) | Orthonormality, coherent state follows x₀ cos t with Δx = 1/√2, squeezed breathing, two-level frequency, exact revival at 4π and mirror image at 2π |
+| 14 | [Driven oscillator and resonance](#14-driven-oscillator-and-resonance) | RK4, amplitude and phase measured by projecting each drive period | A(ω) to 0.01 %, phase lag, free decay at rate γ, half-power width γ, Duffing peak bending and hysteresis |
 
 ### 1. Wave interference
 
@@ -230,6 +231,20 @@ probability plot shows climbing back to 1.
 
 ![A wave packet in an infinite square well, coloured by phase, with its level populations](docs/media/quantum-states.png)
 
+### 14. Driven oscillator and resonance
+
+<img src="docs/media/resonance.gif" alt="A mass on a spring driven near resonance, beside its resonance curve" width="320" align="right" />
+
+A mass on a spring pushed by a force at frequency ω, with damping γ. The page measures the steady
+amplitude and phase lag each drive period and puts the point on the resonance curve
+A(ω) = F/√((ω₀² − ω²)² + γ²ω²): 3.000 at resonance for the defaults, lagging by exactly 90°. Change ω
+and the start-up transient beats before settling. Add a stiffening x³ spring (the Duffing oscillator)
+and press Sweep: the peak leans to the right, and the up and down sweeps jump at different frequencies.
+
+<br clear="right" />
+
+![Resonance curve with up and down sweeps of a Duffing oscillator showing hysteresis](docs/media/resonance.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -283,6 +298,7 @@ src/
     chain.ts          FPUT chain: velocity Verlet, normal modes, mode energies, wave packets
     walk.ts           random walkers: lattice, Gaussian and Lévy steps, drift, walls, histograms
     eigen.ts          eigenstate expansions for the harmonic oscillator and the infinite well
+    driven.ts         driven damped (Duffing) oscillator, steady-state measurement, sweeps
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -322,7 +338,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **151 unit tests** in 21 files (`tests/`), covering the numerical cores and the shared libraries.
+- **155 unit tests** in 22 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -357,7 +373,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - quantum states: orthonormal eigenfunctions in both wells; a coherent state's ⟨x⟩ = x₀ cos t to
     1e-6 with constant Δx = 1/√2; squeezed-state Δx(t) matches its formula; a two-level mix
     oscillates at E₁ − E₀; a box packet returns exactly at 4π and is mirrored at 2π.
-- **75 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - resonance: steady amplitude within 0.01 % of A(ω) and the phase lag at five frequencies; free
+    energy decay at rate γ; half-power width γ; a Duffing sweep peaks above ω₀ and its up and down
+    branches differ by more than 0.8.
+- **84 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

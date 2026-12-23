@@ -107,9 +107,16 @@ export const simMeta: SimMeta[] = [
     topics: ['eigenstates', 'coherent state', 'quantum revival'],
     area: 'Quantum',
   },
+  {
+    slug: 'resonance',
+    title: 'Driven oscillator and resonance',
+    tagline: 'Sweep the drive through ω₀: amplitude, phase lag and Q, then a stiffening spring that jumps and shows hysteresis.',
+    topics: ['resonance', 'damping', 'Duffing oscillator'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks and quantum revivals. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals and resonance. Every numerical core is unit-tested against theory.'

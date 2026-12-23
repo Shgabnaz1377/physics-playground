@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(3)
+  await expect(cards).toHaveCount(4)
 })
 
 test('the FPUT chain says so when a bond collapses instead of drawing garbage', async ({ page }) => {
@@ -277,4 +277,11 @@ test('full screen shows the simulation with its controls, and F toggles it', asy
   await expect.poll(() => page.evaluate('document.fullscreenElement === null')).toBe(true)
   await page.keyboard.press('f')
   await expect.poll(() => page.evaluate('document.fullscreenElement !== null')).toBe(true)
+})
+
+test('the resonance sweep traces the curve up and back down', async ({ page }) => {
+  await page.goto('/sim/resonance?beta=0.2')
+  await page.getByRole('button', { name: /^Sweep/ }).click()
+  await expect(page.getByRole('button', { name: /^Sweep ω/ })).toBeEnabled({ timeout: 15_000 })
+  await expect(page.locator('.readouts')).not.toContainText('sweeping')
 })
