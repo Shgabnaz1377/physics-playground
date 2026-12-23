@@ -150,6 +150,13 @@ export const simMeta: SimMeta[] = [
     area: 'Quantum',
   },
   {
+    slug: 'fluid-flow',
+    title: 'Fluid flow and vortex streets',
+    tagline: 'A lattice Boltzmann wind tunnel: flow past a cylinder sheds a Kármán vortex street. Measure the Strouhal number and draw your own walls.',
+    topics: ['fluid dynamics', 'lattice Boltzmann', 'Reynolds number'],
+    area: 'Waves & diffusion',
+  },
+  {
     slug: 'relativity',
     title: 'Special relativity: spacetime diagrams',
     tagline: 'Boost the observer and watch spacetime shear: the twin paradox, lightning on a train and a pole in a barn, with invariant intervals.',

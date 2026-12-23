@@ -37,7 +37,8 @@ All images and animations in this README were captured from the running app by
 | 17 | [Charged particles in magnetic fields](#17-charged-particles-in-magnetic-fields) | Boris pusher, periodic box, guiding-centre tracking | Larmor circle closes after 2π/ω_c, exact speed conservation at any step, E × B drift for three q/m, energy with both fields, grad-B drift to 5 % with opposite signs |
 | 18 | [Doppler effect and sonic booms](#18-doppler-effect-and-sonic-booms) | Exact wavefront geometry, retarded time by bisection, arrival counting | f/(1 ∓ M) by counting arrivals, the formula at the retarded time off-axis, falling pitch, Mach cone sin α = 1/M, boom where cos θ = 1/M |
 | 19 | [Hydrogen atom orbitals](#19-hydrogen-atom-orbitals) | Laguerre radial functions, real spherical harmonics, inverse-CDF and rejection sampling of \|ψ\|² | Normalisation, ⟨r⟩ = (3n² − l(l+1))/2, n − l − 1 radial nodes, orthonormal harmonics, chemistry orientation of p and d orbitals |
-| 20 | [Special relativity: spacetime diagrams](#20-special-relativity-spacetime-diagrams) | Exact Lorentz boosts of worldlines and events, proper time along paths, light signals found by bisection | Invariant interval, rapidity addition, time dilation, length contraction, simultaneity frames, the twin paradox's ages and Doppler-shifted flash rates |
+| 20 | [Fluid flow and vortex streets](#20-fluid-flow-and-vortex-streets) | Lattice Boltzmann D2Q9 (BGK), halfway bounce-back, mirror walls, Guo forcing, momentum-exchange forces | Equilibrium moments, exact mass conservation, shear-wave decay ν k², the Poiseuille parabola, wall force balance, vortex shedding above Re ≈ 47 at the measured Strouhal number |
+| 21 | [Special relativity: spacetime diagrams](#21-special-relativity-spacetime-diagrams) | Exact Lorentz boosts of worldlines and events, proper time along paths, light signals found by bisection | Invariant interval, rapidity addition, time dilation, length contraction, simultaneity frames, the twin paradox's ages and Doppler-shifted flash rates |
 
 ### 1. Wave interference
 
@@ -322,7 +323,24 @@ changes.
 
 ![The 3d xz orbital as a point cloud with its radial probability](docs/media/hydrogen.png)
 
-### 20. Special relativity: spacetime diagrams
+### 20. Fluid flow and vortex streets
+
+<img src="docs/media/fluid-flow.gif" alt="A Kármán vortex street behind a cylinder, coloured by vorticity" width="320" align="right" />
+
+A 300 × 100 wind tunnel solved with the lattice Boltzmann method: nine populations per cell stream
+to their neighbours and relax towards equilibrium, which reproduces viscous flow with ν = (τ − ½)/3.
+Pick a cylinder, a flat plate, a tilted wing or two cylinders, set the Reynolds number, and drag on the
+tunnel to draw your own walls. A probe in the wake measures the shedding frequency as a Strouhal
+number. In the app at Re = 120 it reads 0.20, against 0.17 for an unconfined cylinder; the walls block a
+fifth of the tunnel, which raises it. Drag and lift coefficients come from momentum exchange at the
+solid. The step is a single fused stream-and-collide pass over a precomputed gather table, about
+1 ms for the whole tunnel.
+
+<br clear="right" />
+
+![Vortices shed from a cylinder at Re = 150](docs/media/fluid-flow.png)
+
+### 21. Special relativity: spacetime diagrams
 
 <img src="docs/media/relativity.gif" alt="The twin paradox on a spacetime diagram with light signals" width="320" align="right" />
 
@@ -397,6 +415,7 @@ src/
     lorentz.ts        Boris pusher for the Lorentz force, Larmor radius, cyclotron period, E × B and grad-B drifts
     doppler.ts        moving-source wavefronts, arrival times, retarded time, Doppler formula, Mach angle
     hydrogen.ts       hydrogen eigenstates: Laguerre radial functions, real spherical harmonics, |ψ|² sampling
+    lbm.ts            lattice Boltzmann D2Q9: fused stream and collide, bounce-back and mirror walls, wall forces
     relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
@@ -437,7 +456,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **188 unit tests** in 28 files (`tests/`), covering the numerical cores and the shared libraries.
+- **196 unit tests** in 29 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -490,11 +509,15 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - hydrogen: every R_nl normalised with ⟨r⟩ = (3n² − l(l+1))/2 and n − l − 1 nodes, matching the
     closed forms for 1s and 2p; orthogonal radial functions; orthonormal real harmonics; p_x points
     along +x; the sampled cloud has the right ⟨r⟩ and ⟨cos²θ⟩ = 3/5 for 3p_z.
+  - fluid flow: the equilibrium's density, momentum and momentum flux; mass conserved to 1e-12 with
+    walls, an obstacle and a body force; shear waves decay at ν k² within 0.5 % for three τ; the exact
+    Poiseuille parabola; plug flow along mirror walls; the wall force balances the driving force; a
+    cylinder sheds at Re = 100 with St 5–30 % above experiment (channel blockage) and not at Re = 30.
   - relativity: the interval is invariant under boosts; two boosts compose by adding rapidities; γ =
     5/3 at 0.8c for time dilation and length contraction; the frame that makes events simultaneous;
     timelike order never flips; twins age 10 and 8 at 0.6c, with flashes arriving every 2 years and
     then every half year.
-- **116 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **121 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

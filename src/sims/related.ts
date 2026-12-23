@@ -25,6 +25,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'random-walks', why: 'Random steps again, here without interactions, giving diffusion.' },
   ],
   'heat': [
+    { slug: 'fluid-flow', why: 'Diffusion of momentum: viscous flow in a wind tunnel, solved with lattice Boltzmann.' },
     { slug: 'random-walks', why: 'Diffusion seen from the inside: many random walkers obey the heat equation.' },
     { slug: 'wave', why: 'A second-order PDE in time instead of first, with waves instead of smoothing.' },
   ],
@@ -103,6 +104,11 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-states', why: 'Stationary states in one dimension, and what happens when you superpose them.' },
     { slug: 'electric-fields', why: 'The Coulomb field that binds the electron, as field lines and equipotentials.' },
     { slug: 'orbits', why: 'The classical 1/r problem: Kepler ellipses, with their own hidden symmetry.' },
+  ],
+  'fluid-flow': [
+    { slug: 'heat', why: 'Diffusion on a grid: viscosity spreads momentum the way conduction spreads heat.' },
+    { slug: 'lennard-jones', why: 'The molecules underneath: hydrodynamics emerges from many collisions, as here from hopping populations.' },
+    { slug: 'wave', why: 'Another field stepped on a grid, with walls that reflect.' },
   ],
   'relativity': [
     { slug: 'doppler', why: 'The classical Doppler effect and the Mach cone, for sound instead of light.' },
