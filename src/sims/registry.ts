@@ -52,6 +52,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./orbits/OrbitsSim.vue'),
     thumb: () => import('./orbits/thumb'),
   },
+  'lorenz': {
+    load: () => import('./lorenz/LorenzSim.vue'),
+    thumb: () => import('./lorenz/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
