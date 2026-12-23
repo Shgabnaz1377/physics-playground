@@ -223,6 +223,9 @@ the central limit theorem fails, and the median distance grows like t^(1/α) ins
 - **Guided experiments.** Every simulation has a "Try this" list of three or four configurations
   worth seeing (a resonance, a stability limit, a phase transition), each with one line on what to
   look for. They are ordinary links, so the browser's Back button returns to where you were.
+- **Related simulations.** Each page ends with hand-picked links to two or three others that share
+  physics or numerics (the heat equation and random walkers, the double pendulum and the Lorenz
+  attractor), each with one line on what connects them.
 - **Embeddable.** Every page has an "Embed this simulation" box with an `<iframe>` snippet for the
   current settings. With `?embed=1` the page drops the site header, explanations and experiments and
   keeps the simulation, its controls and an "Open full page" link.
@@ -302,7 +305,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **142 unit tests** in 19 files (`tests/`), covering the numerical cores and the shared libraries.
+- **144 unit tests** in 20 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -334,7 +337,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - random walks: ⟨r²⟩ = 4Dt within 3 % for lattice and Gaussian steps; the lattice histogram is
     within 0.02 total variation of the Gaussian; drift velocity; walls give ⟨r²⟩ = 2L²/3; the Lévy
     median distance grows with exponent 1/α ± 0.05.
-- **73 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **74 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

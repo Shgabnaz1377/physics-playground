@@ -1,0 +1,65 @@
+/**
+ * Hand-picked links between simulations that share physics or numerics, each
+ * with one line on what connects them. Shown at the end of every simulation.
+ */
+export interface Relation {
+  slug: string
+  why: string
+}
+
+export const related: Record<string, Relation[]> = {
+  'wave': [
+    { slug: 'coupled-oscillators', why: 'The wave equation is the long-wavelength limit of a chain of masses and springs.' },
+    { slug: 'quantum-tunnelling', why: 'Matter waves interfere and diffract too, but obey the Schrödinger equation.' },
+    { slug: 'heat', why: 'Another PDE on a grid, with its own stability limit for the time step.' },
+  ],
+  'double-pendulum': [
+    { slug: 'lorenz', why: 'The same sensitive dependence on initial conditions, measured by a Lyapunov exponent.' },
+    { slug: 'orbits', why: 'Why symplectic integrators keep energy bounded where RK4 slowly drifts.' },
+    { slug: 'coupled-oscillators', why: 'Small swings split into normal modes; large ones mix them.' },
+  ],
+  'ising': [
+    { slug: 'lennard-jones', why: 'Another route to thermal equilibrium: molecular dynamics instead of Monte Carlo.' },
+    { slug: 'random-walks', why: 'Random steps again, here without interactions, giving diffusion.' },
+  ],
+  'heat': [
+    { slug: 'random-walks', why: 'Diffusion seen from the inside: many random walkers obey the heat equation.' },
+    { slug: 'wave', why: 'A second-order PDE in time instead of first, with waves instead of smoothing.' },
+  ],
+  'lennard-jones': [
+    { slug: 'random-walks', why: 'Collisions make each molecule a random walker over long times.' },
+    { slug: 'ising', why: 'Equilibrium statistical mechanics by Monte Carlo sampling instead of dynamics.' },
+    { slug: 'orbits', why: 'The same velocity Verlet integrator, applied to gravity.' },
+  ],
+  'optimizers': [
+    { slug: 'random-walks', why: 'Stochastic gradient descent adds a random walk to the downhill drift.' },
+    { slug: 'fourier', why: 'More applied mathematics: approximating a curve with a few terms.' },
+  ],
+  'fourier': [
+    { slug: 'coupled-oscillators', why: 'Normal modes of a chain are a discrete sine series.' },
+    { slug: 'wave', why: 'Any wave pattern is a sum of sinusoidal modes.' },
+  ],
+  'quantum-tunnelling': [
+    { slug: 'wave', why: 'Classical waves for comparison: interference without probability.' },
+    { slug: 'heat', why: 'The Schrödinger equation is a diffusion equation in imaginary time.' },
+  ],
+  'orbits': [
+    { slug: 'double-pendulum', why: 'Chaos in a two-body mechanical system you can hold.' },
+    { slug: 'lennard-jones', why: 'The same N-body Verlet update with a short-range force.' },
+    { slug: 'lorenz', why: 'Chaotic three-body orbits have positive Lyapunov exponents too.' },
+  ],
+  'lorenz': [
+    { slug: 'double-pendulum', why: 'Sensitive dependence in a mechanical system.' },
+    { slug: 'coupled-oscillators', why: 'Nonlinear dynamics that, surprisingly, does not become chaotic.' },
+  ],
+  'coupled-oscillators': [
+    { slug: 'wave', why: 'Many masses and short springs become a continuous string.' },
+    { slug: 'lennard-jones', why: 'A real solid: nonlinear springs between atoms, which do reach equilibrium.' },
+    { slug: 'fourier', why: 'Mode energies are the squared Fourier coefficients of the displacement.' },
+  ],
+  'random-walks': [
+    { slug: 'heat', why: 'The heat equation solved directly, the continuum limit of these walkers.' },
+    { slug: 'lennard-jones', why: 'Brownian motion emerges from molecules colliding.' },
+    { slug: 'ising', why: 'More statistical physics, with interactions that cause a phase transition.' },
+  ],
+}
