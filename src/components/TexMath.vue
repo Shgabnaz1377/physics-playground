@@ -1,20 +1,17 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import katex from 'katex'
-// Loaded with the first simulation page instead of on the gallery, which shows no maths.
+// The maths is rendered to HTML at build time (build/katex-prerender.ts), so KaTeX's
+// JavaScript never reaches the browser; only its stylesheet does.
 import 'katex/dist/katex.min.css'
 
-const props = withDefaults(defineProps<{ expr: string; display?: boolean }>(), {
-  display: false,
-})
-
-// Expressions are static strings authored in this repo, never user input.
-const html = computed(() =>
-  katex.renderToString(props.expr, {
-    displayMode: props.display,
-    throwOnError: false,
-    output: 'htmlAndMathml',
-  }),
+withDefaults(
+  defineProps<{
+    /** TeX source, as written in templates. */
+    expr: string
+    /** Rendered HTML, filled in by the build plugin from `expr`. */
+    html?: string
+    display?: boolean
+  }>(),
+  { html: '', display: false },
 )
 </script>
 
