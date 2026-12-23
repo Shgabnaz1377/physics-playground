@@ -236,8 +236,9 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     transfer-matrix T(E) equals the closed forms for a barrier and a step, and reaches 1 at resonances;
     simulated packets through a barrier, well, step and double barrier transmit the predicted fraction
     to within 1 %.
-- **26 end-to-end tests** (`e2e/`): every page renders, animates and logs **nothing** to the browser
-  console, and no page scrolls sideways on a 390 px phone screen. Keyboard shortcuts, URL round-trips,
+- **44 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
+  phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, the theme toggle, per-page meta tags and the 404 page are covered too.
 - **CI** (GitHub Actions) runs ESLint, `vue-tsc`, Vitest and a production build on every push and pull
   request, plus the Playwright suite in a parallel job.

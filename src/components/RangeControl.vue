@@ -65,7 +65,8 @@ output {
   font-size: 0.82rem;
 }
 .unit {
-  opacity: 0.8;
+  /* Muted, but still 4.5:1 against the panel in both themes (opacity made it 3.9:1). */
+  color: var(--fg-muted);
 }
 input[type='range'] {
   width: 100%;
