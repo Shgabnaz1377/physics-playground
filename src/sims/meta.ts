@@ -163,6 +163,13 @@ export const simMeta: SimMeta[] = [
     topics: ['special relativity', 'Lorentz transformation', 'twin paradox'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'synchronisation',
+    title: 'Synchronisation: the Kuramoto model',
+    tagline: 'Oscillators with different natural frequencies, coupled to the crowd: past a critical coupling a synchronised cluster forms, as the theory predicts.',
+    topics: ['synchronisation', 'phase transitions', 'coupled oscillators'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

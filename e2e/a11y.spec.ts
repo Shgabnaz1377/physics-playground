@@ -24,6 +24,7 @@ const PAGES = [
   '/sim/hydrogen',
   '/sim/fluid-flow',
   '/sim/relativity',
+  '/sim/synchronisation',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

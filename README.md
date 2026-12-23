@@ -39,6 +39,7 @@ All images and animations in this README were captured from the running app by
 | 19 | [Hydrogen atom orbitals](#19-hydrogen-atom-orbitals) | Laguerre radial functions, real spherical harmonics, inverse-CDF and rejection sampling of \|ψ\|² | Normalisation, ⟨r⟩ = (3n² − l(l+1))/2, n − l − 1 radial nodes, orthonormal harmonics, chemistry orientation of p and d orbitals |
 | 20 | [Fluid flow and vortex streets](#20-fluid-flow-and-vortex-streets) | Lattice Boltzmann D2Q9 (BGK), halfway bounce-back, mirror walls, Guo forcing, momentum-exchange forces | Equilibrium moments, exact mass conservation, shear-wave decay ν k², the Poiseuille parabola, wall force balance, vortex shedding above Re ≈ 47 at the measured Strouhal number |
 | 21 | [Special relativity: spacetime diagrams](#21-special-relativity-spacetime-diagrams) | Exact Lorentz boosts of worldlines and events, proper time along paths, light signals found by bisection | Invariant interval, rapidity addition, time dilation, length contraction, simultaneity frames, the twin paradox's ages and Doppler-shifted flash rates |
+| 22 | [Synchronisation: the Kuramoto model](#22-synchronisation-the-kuramoto-model) | Mean-field RK4 for N phase oscillators, quantile-placed frequencies, self-consistency solved by bisection | K_c = 2/πg(0), r = √(1 − 2γ/K) for a Lorentzian, the Gaussian self-consistent r, which oscillators lock, full sync of identical oscillators |
 
 ### 1. Wave interference
 
@@ -356,6 +357,21 @@ same place.
 
 ![The twin paradox seen from a frame moving at 0.3c](docs/media/relativity.png)
 
+### 22. Synchronisation: the Kuramoto model
+
+<img src="docs/media/synchronisation.gif" alt="Oscillators on a circle bunching into a synchronised cluster" width="320" align="right" />
+
+Up to 2000 phase oscillators with Lorentzian, Gaussian or uniform natural frequencies, each pulled
+towards the mean phase. The circle shows every oscillator, coloured by its natural frequency. Those
+that have locked to the crowd sit on the inner ring and the drifting ones on the outer ring, and an
+arrow shows the order parameter r e^{iψ}. Beside it, a plot of r against K shows the infinite-N theory
+and where the simulation is. With "sweep" on, K rises slowly and falls again, so you can watch the
+continuous transition at K_c = 2γ for a Lorentzian or the abrupt jump for a uniform spread.
+
+<br clear="right" />
+
+![A synchronised cluster at K = 2 with the theory curve r = √(1 − 2γ/K)](docs/media/synchronisation.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -417,6 +433,7 @@ src/
     hydrogen.ts       hydrogen eigenstates: Laguerre radial functions, real spherical harmonics, |ψ|² sampling
     lbm.ts            lattice Boltzmann D2Q9: fused stream and collide, bounce-back and mirror walls, wall forces
     relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
+    kuramoto.ts       Kuramoto oscillators: mean-field RK4, quantile frequencies, critical coupling, steady r
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -456,7 +473,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **196 unit tests** in 29 files (`tests/`), covering the numerical cores and the shared libraries.
+- **201 unit tests** in 30 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -517,7 +534,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     5/3 at 0.8c for time dilation and length contraction; the frame that makes events simultaneous;
     timelike order never flips; twins age 10 and 8 at 0.6c, with flashes arriving every 2 years and
     then every half year.
-- **121 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - synchronisation: the Gaussian quantiles (and erf to 1e-9); r below 0.08 under K_c and within 0.03
+    of √(1 − 2γ/K) for K = 1.5, 2 and 3; the Gaussian self-consistent r; exactly the oscillators with
+    |ω| ≤ K r lock; identical oscillators reach r > 0.9999.
+- **126 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

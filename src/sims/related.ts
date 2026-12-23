@@ -21,6 +21,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'coupled-oscillators', why: 'Small swings split into normal modes; large ones mix them.' },
   ],
   'ising': [
+    { slug: 'synchronisation', why: 'A phase transition in time instead of space: oscillators falling into step.' },
     { slug: 'lennard-jones', why: 'Another route to thermal equilibrium: molecular dynamics instead of Monte Carlo.' },
     { slug: 'random-walks', why: 'Random steps again, here without interactions, giving diffusion.' },
   ],
@@ -114,5 +115,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'doppler', why: 'The classical Doppler effect and the Mach cone, for sound instead of light.' },
     { slug: 'magnetic-fields', why: 'E × B drift: in the frame moving with it the electric field disappears, a Lorentz boost of the fields.' },
     { slug: 'orbits', why: 'Newtonian mechanics, the limit where all speeds are much less than c.' },
+  ],
+  'synchronisation': [
+    { slug: 'ising', why: 'Another phase transition driven by feedback: aligned spins make alignment more favourable.' },
+    { slug: 'coupled-oscillators', why: 'Linear coupling between a few oscillators, solved exactly by normal modes.' },
+    { slug: 'logistic-map', why: 'Another simple rule with a sharp qualitative change as one parameter grows.' },
   ],
 }

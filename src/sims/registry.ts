@@ -100,6 +100,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./relativity/RelativitySim.vue'),
     thumb: () => import('./relativity/thumb'),
   },
+  'synchronisation': {
+    load: () => import('./sync/SyncSim.vue'),
+    thumb: () => import('./sync/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
