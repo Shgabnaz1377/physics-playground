@@ -200,6 +200,19 @@ function onClick(e: MouseEvent) {
   p.sy = Math.round((1 - (py - oy) / s) * 1000) / 1000
 }
 
+/** Arrow keys move the start point by 2 % of the view (Shift: 10 %), for keyboard users. */
+function onKey(e: KeyboardEvent) {
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]
+  if (!d) return
+  e.preventDefault()
+  const [x0, x1, y0, y1] = surface.value.domain
+  const [sx, sy] = startPoint()
+  const step = e.shiftKey ? 0.1 : 0.02
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+  p.sx = Math.round(clamp01((sx - x0) / (x1 - x0) + d[0]! * step) * 1000) / 1000
+  p.sy = Math.round(clamp01((sy - y0) / (y1 - y0) + d[1]! * step) * 1000) / 1000
+}
+
 watch(
   () => p.surface,
   () => {
@@ -258,8 +271,10 @@ const status = computed(() => {
       ref="canvas"
       class="main surface"
       role="img"
-      :aria-label="`${surface.name} with optimizer trajectories`"
+      tabindex="0"
+      :aria-label="`${surface.name} with optimizer trajectories. Click, or focus and use the arrow keys, to move the start point.`"
       @click="onClick"
+      @keydown="onKey"
     />
     <LinePlot :series="lossSeries" :version="plotVersion" title="f(x) − f*" log-y :y-min="-12" :height="150" />
 

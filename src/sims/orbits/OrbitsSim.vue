@@ -329,4 +329,9 @@ const trojanStable = computed(() => mu.value < ROUTH_LIMIT)
   aspect-ratio: 16 / 10;
   max-height: 600px;
 }
+@media (max-width: 600px) {
+  .orbits {
+    aspect-ratio: 1 / 1;
+  }
+}
 </style>
