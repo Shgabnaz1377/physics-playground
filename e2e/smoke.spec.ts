@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -550,7 +550,8 @@ test('heat engine: cycles complete with an efficiency below the Carnot limit', a
   await page.goto('/sim/heat-engine?Th=2&Tc=1&ratio=1.5&speed=0.05&rate=80&n=400')
   const readouts = page.locator('.readouts')
   await expect(readouts).toContainText('Carnot limit 1 − Tc/Th = 50.0 %')
-  await expect(readouts).toContainText('isothermal expansion (hot bath)')
+  // The cycle may already be past its first stroke by the time the page is checked.
+  await expect(readouts).toContainText(/stage: (isothermal|adiabatic) (expansion|compression)/)
   const eff = async () => Number((await readouts.innerText()).match(/efficiency (-?[\d.]+) %/)?.[1] ?? NaN)
   await expect.poll(eff, { timeout: 20_000 }).not.toBeNaN()
   expect(await eff()).toBeLessThan(50)
@@ -644,4 +645,15 @@ test('sandpile: fills to the critical height, and a single-site pile keeps every
   await expect(readouts).toContainText('stable', { timeout: 10_000 })
   await expect(readouts).toContainText('grains 4,096')
   await expect(readouts).not.toContainText('fell off')
+})
+
+test('traffic: perfect drivers flow freely, dawdling ones jam', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/traffic?p=0&density=0.15&speed=60')
+  await expect(readouts).toContainText('mean speed 5.00 of 5', { timeout: 15_000 })
+  await expect(readouts).toContainText('stopped 0%')
+  await page.goto('/sim/traffic?p=0.3&density=0.3&speed=60')
+  await expect
+    .poll(async () => Number((await readouts.innerText()).match(/stopped (\d+)%/)?.[1] ?? 0), { timeout: 15_000 })
+    .toBeGreaterThan(10)
 })

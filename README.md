@@ -52,6 +52,7 @@ All images and animations in this README were captured from the running app by
 | 32 | [Neural network: learning a boundary](#32-neural-network-learning-a-boundary) | A small multilayer perceptron (tanh or ReLU, sigmoid output) trained by backpropagation and Adam on cross-entropy with L2 decay | Every gradient component against finite differences, XOR needs a hidden layer, squared inputs make circles linearly separable, the spiral is learned, weight decay shrinks the weights |
 | 33 | [Black hole orbits: Schwarzschild geodesics](#33-black-hole-orbits-schwarzschild-geodesics) | Timelike and null geodesics of the Schwarzschild metric, RK4 in proper time with steps that shrink near the horizon | Circular orbits, stability on either side of r = 6, E conserved to 1e-8, weak-field precession and light bending, capture on either side of b = 3√3, proper infall time against the exact cycloid |
 | 34 | [Sandpile: self-organised criticality](#34-sandpile-self-organised-criticality) | The Bak–Tang–Wiesenfeld sandpile with a stack-based (and resumable) toppling, the parallel rule for comparison, and the sandpile group | Grain conservation, sequential and parallel toppling agree exactly (Dhar's abelian property), D4 symmetry of a single-site pile, e + e = e for the identity, mean height near 17/8 and an avalanche exponent between 1.0 and 1.4 |
+| 35 | [Traffic jams from nowhere](#35-traffic-jams-from-nowhere) | The Nagel–Schreckenberg cellular automaton on a ring road, with a space–time diagram and a simulated flow–density curve | No car lost or overlapping, the exact flow min(ρ·vmax, 1 − ρ) without dawdling, lower and earlier-peaking flow with it, jams moving backwards |
 
 ### 1. Wave interference
 
@@ -567,6 +568,19 @@ page has three experiments:
 
 ![2¹⁶ grains dropped on one cell, fully toppled](docs/media/sandpile.png)
 
+### 35. Traffic jams from nowhere
+
+<img src="docs/media/traffic.gif" alt="A space–time diagram of a ring road with jams drifting backwards" width="320" align="right" />
+
+The Nagel–Schreckenberg model: cars on a ring road speed up, keep their distance, sometimes dawdle,
+and move. Jams appear with no cause and roll backwards through the traffic, as leaning stripes in the
+space–time diagram beside the ring. The flow–density curve for the chosen dawdling probability is
+simulated live and drawn against the exact result for perfect drivers. One slow truck can be added.
+
+<br clear="right" />
+
+![The ring road and its space–time diagram, with a jam drifting backwards](docs/media/traffic.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -641,6 +655,7 @@ src/
     mlp.ts            a multilayer perceptron with backpropagation, Adam, weight decay and toy datasets
     schwarzschild.ts  geodesics round a black hole: orbits, light rays and radial infall
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
+    traffic.ts        the Nagel–Schreckenberg traffic model and its flow–density curve
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -680,7 +695,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **278 unit tests** in 42 files (`tests/`), covering the numerical cores and the shared libraries.
+- **282 unit tests** in 43 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -784,7 +799,9 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     number of topplings; a single-site pile has the square's symmetry; the identity satisfies
     e + e = e and e + 3 = 3; the critical mean height is within 0.13 of 17/8 and the avalanche
     exponent τ lies between 1.0 and 1.4; resumable relaxation matches relaxing in one go.
-- **186 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - traffic: no car is lost or overlaps and order is kept; without dawdling the flow is exactly
+    min(ρ·vmax, 1 − ρ); with it the flow is lower and peaks below ρ = 1/6; jams move backwards.
+- **191 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

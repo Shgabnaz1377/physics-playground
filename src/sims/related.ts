@@ -193,4 +193,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'ising', why: 'Criticality the usual way: tune the temperature to exactly the right value.' },
     { slug: 'random-walks', why: 'Diffusion: the other simple rule for spreading grains around a lattice.' },
   ],
+  'traffic': [
+    { slug: 'sandpile', why: 'Another simple local rule whose avalanches have no typical size.' },
+    { slug: 'synchronisation', why: 'Many interacting agents falling into step, rather than into jams.' },
+    { slug: 'percolation', why: 'A sharp change in behaviour as a density crosses a critical value.' },
+  ],
 }
