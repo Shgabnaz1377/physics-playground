@@ -104,6 +104,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./sync/SyncSim.vue'),
     thumb: () => import('./sync/thumb'),
   },
+  'percolation': {
+    load: () => import('./percolation/PercolationSim.vue'),
+    thumb: () => import('./percolation/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

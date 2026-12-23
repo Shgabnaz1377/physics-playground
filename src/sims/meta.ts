@@ -170,6 +170,13 @@ export const simMeta: SimMeta[] = [
     topics: ['synchronisation', 'phase transitions', 'coupled oscillators'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'percolation',
+    title: 'Percolation',
+    tagline: 'Fill a lattice at random and watch a spanning cluster appear at the threshold. Measure p_c on square and triangular lattices.',
+    topics: ['percolation', 'critical phenomena', 'fractals'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
