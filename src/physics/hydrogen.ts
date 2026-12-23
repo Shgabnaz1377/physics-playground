@@ -95,6 +95,23 @@ export function orbitalName(n: number, l: number, m: number): [string, string] {
   return [`${n}${letter}`, l === 0 ? '' : (sub[`${l},${m}`] ?? `m=${m}`)]
 }
 
+/**
+ * Radius of the sphere that holds the fraction `frac` of the probability, ∫₀^r (r R)² dr = frac,
+ * found by integrating the radial density outwards (Bohr radii).
+ */
+export function radiusContaining(n: number, l: number, frac: number): number {
+  const dr = 0.01 * n
+  const rMax = 8 * n * n + 20
+  let total = 0
+  for (let r = dr / 2; r < rMax; r += dr) total += (r * radial(n, l, r)) ** 2
+  let acc = 0
+  for (let r = dr / 2; r < rMax; r += dr) {
+    acc += (r * radial(n, l, r)) ** 2
+    if (acc >= frac * total) return r + dr / 2
+  }
+  return rMax
+}
+
 /** Radius beyond which a state has almost no probability: used to frame the pictures. */
 export function extent(n: number, l: number): number {
   return meanRadius(n, l) * 1.6 + 4
