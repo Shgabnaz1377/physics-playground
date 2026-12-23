@@ -289,6 +289,13 @@ export const simMeta: SimMeta[] = [
     topics: ['normal modes', 'Bessel functions', 'acoustics'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'bell',
+    title: "Bell's theorem: entangled spins",
+    tagline: 'Measure entangled pairs at random angles and watch the CHSH value pass 2, the limit for any local hidden-variable theory, towards 2√2.',
+    topics: ['entanglement', 'Bell inequality', 'CHSH'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

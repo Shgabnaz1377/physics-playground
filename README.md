@@ -57,6 +57,7 @@ All images and animations in this README were captured from the running app by
 | 37 | [Markov chain Monte Carlo](#37-markov-chain-monte-carlo) | Metropolis random walks and Hamiltonian Monte Carlo on a banana, a ring, a narrow ridge and two separate modes, with acceptance rate, trace and effective sample size | Gradients against finite differences, correct means and variances from both samplers, reversible leapfrog with ε² energy error, HMC mixing at least 5× better on the ridge, effective sample size of i.i.d. and AR(1) series |
 | 38 | [Magnetic fields of currents](#38-magnetic-fields-of-currents) | Biot–Savart fields of straight wires, a loop (exact elliptic integrals), Helmholtz and anti-Helmholtz coils and a solenoid, with field lines, a probe and a draggable Ampère loop | Elliptic integrals, wire and on-axis loop formulas, the loop against a 4000-piece Biot–Savart sum, zero divergence, Helmholtz flatness, the solenoid inside, at its ends and outside, Ampère's law, circular field lines |
 | 39 | [The sound of a drum](#39-the-sound-of-a-drum) | Bessel-function modes of a circular membrane, struck anywhere with a mallet of any width, with the spectrum and a synthesised sound | Bessel values and zeros against tables, each mode solving the wave equation and vanishing on the rim, orthogonality, projection, the centre-strike selection rule, inharmonic overtone ratios |
+| 40 | [Bell's theorem: entangled spins](#40-bells-theorem-entangled-spins) | A CHSH Bell test with random settings per pair, run on entangled singlet pairs or on a local hidden-variable model, with the correlation curve and S with its error | Both correlations by sampling, 2√2 against 2 at the CHSH angles, hidden variables never above 2 over 20 000 random settings, no signalling |
 
 ### 1. Wave interference
 
@@ -642,6 +643,20 @@ overtones disappear.
 
 ![A struck drum skin and the loudness of each of its modes](docs/media/drum.png)
 
+### 40. Bell's theorem: entangled spins
+
+<img src="docs/media/bell.gif" alt="Entangled pairs flying to two detectors that flash plus or minus one" width="320" align="right" />
+
+A Bell test you can run. Pairs fly from a source to Alice and Bob, who each pick one of two
+measurement angles at random for every pair and get +1 or −1. With entangled singlet pairs the
+correlation follows −cos(a − b) and the CHSH value S settles near −2.83, tens of standard errors
+beyond the limit of 2 that holds for any local hidden-variable theory. Switch to the hidden-variable
+source and the correlation becomes straight lines, with S stuck at 2 for any angles.
+
+<br clear="right" />
+
+![The two detectors and the measured correlations on the quantum and classical curves](docs/media/bell.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -691,6 +706,7 @@ src/
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
+    bell.ts           Bell/CHSH tests: singlet pairs, a local hidden-variable model, tallies
     biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
     mcmc.ts           Metropolis and Hamiltonian Monte Carlo, leapfrog, effective sample size
     bands.ts          Kronig–Penney bands, Bloch waves, gaps and the Fermi level
@@ -760,7 +776,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **311 unit tests** in 47 files (`tests/`), covering the numerical cores and the shared libraries.
+- **316 unit tests** in 48 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -885,7 +901,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     known mix of modes; a centre strike excites only m = 0 and an on-axis strike no sin(mθ) modes;
     the overtone ratios are 1.593 and 2.136, not whole numbers; fast tabulated strikes match the
     direct projection.
-- **211 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - bell: sampled correlations match −cos(a − b) and the hidden-variable straight lines within
+    4/√n; |S| = 2√2 exactly and from 400 000 sampled pairs, against exactly 2 for hidden variables;
+    20 000 random settings never take hidden variables past 2; Alice's statistics are 50/50 and do not
+    depend on Bob's setting.
+- **216 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

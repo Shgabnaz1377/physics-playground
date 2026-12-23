@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -225,7 +225,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(6)
+  await expect(cards).toHaveCount(7)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -709,4 +709,16 @@ test('drum: a centre strike excites only round modes; single modes report their 
   await expect(readouts).not.toContainText('only round modes')
   await page.goto('/sim/drum?view=mode&m=1&n=1&sound=0')
   await expect(readouts).toContainText('1.593 × the fundamental')
+})
+
+test('bell: entangled pairs break the classical bound, hidden variables do not', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  const S = async () => Number((await readouts.innerText()).match(/S = (-?[\d.]+)/)?.[1] ?? NaN)
+  await page.goto('/sim/bell?source=quantum&rate=5000')
+  await expect(readouts).toContainText('no local hidden-variable theory', { timeout: 15_000 })
+  expect(Math.abs(await S())).toBeGreaterThan(2.5)
+  await page.goto('/sim/bell?source=hidden&rate=5000')
+  await expect(readouts).toContainText(/pairs \d{5,}/, { timeout: 15_000 })
+  expect(Math.abs(await S())).toBeLessThan(2.1)
+  await expect(readouts).not.toContainText('no local hidden-variable theory')
 })
