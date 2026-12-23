@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fft } from '@/lib/fft'
 import { mulberry32 } from '@/lib/random'
-import { AIRY_FIRST_ZERO, DX, N, aperture, besselJ1, farField, frequencyAt, sample, theory, type ApertureParams } from '@/physics/diffraction'
+import { AIRY_FIRST_ZERO, DX, N, aperture, besselJ1, farField, frequencyAt, sample, sampleGrid, theory, type ApertureParams } from '@/physics/diffraction'
 
 /** Intensity along the horizontal axis through the centre, with its spatial frequencies. */
 function axis(I: Float64Array): { s: number; v: number }[] {
@@ -100,5 +100,17 @@ describe('Fraunhofer diffraction', () => {
 
   it('uses cells of DX µm across the grid', () => {
     expect(frequencyAt(N / 2 + 1)).toBeCloseTo(1 / (N * DX), 15)
+  })
+
+  it('samples a whole grid exactly as point by point', () => {
+    const I = farField(aperture({ shape: 'circle', a: 200, d: 300, slits: 2 }))
+    const fx = Array.from({ length: 37 }, (_, k) => (k - 18) * 0.0031 - 0.0004)
+    // Include frequencies beyond the grid on both sides.
+    fx.push(0.2, -0.2)
+    const fy = Array.from({ length: 23 }, (_, k) => (k - 11) * 0.0047 + 0.0002)
+    fy.push(0.3)
+    const out = sampleGrid(I, fx, fy, new Float64Array(fx.length * fy.length))
+    for (let y = 0; y < fy.length; y++)
+      for (let x = 0; x < fx.length; x++) expect(out[y * fx.length + x]).toBe(sample(I, fx[x]!, fy[y]!))
   })
 })

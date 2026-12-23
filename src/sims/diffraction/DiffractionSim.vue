@@ -9,7 +9,7 @@ import { useUrlParams } from '@/composables/useUrlParams'
 import { useAnimationLoop } from '@/composables/useAnimationLoop'
 import { useCanvas2D } from '@/composables/useCanvas2D'
 import { useCanvasColors } from '@/composables/useTheme'
-import { AIRY_FIRST_ZERO, DX, N, aperture, farField, sample, theory, wavelengthRGB, type ApertureParams } from '@/physics/diffraction'
+import { AIRY_FIRST_ZERO, DX, N, aperture, farField, sample, sampleGrid, theory, wavelengthRGB, type ApertureParams } from '@/physics/diffraction'
 import { diffractionSpecs } from './params'
 import { experiments } from './experiments'
 
@@ -75,6 +75,9 @@ function tone(v: number): number {
   return Math.sqrt(Math.max(0, v))
 }
 
+let scratch = new Float64Array(0)
+let acc = new Float64Array(0)
+
 function renderScreen(w: number, h: number) {
   const W = Math.max(2, Math.round(w / 2))
   const H = Math.max(2, Math.round(h / 2))
@@ -85,37 +88,52 @@ function renderScreen(w: number, h: number) {
   const data = img.data
   const I = intensity.value
   const range = p.range / 1000
-  const lam = p.lambda / 1000
-  const [lr, lg, lb] = wavelengthRGB(p.lambda)
-  for (let y = 0; y < H; y++) {
-    const sy = ((H / 2 - y - 0.5) / (H / 2)) * range * (H / W)
-    for (let x = 0; x < W; x++) {
-      const sx = ((x + 0.5 - W / 2) / (W / 2)) * range
-      let r = 0
-      let gg = 0
-      let b = 0
-      if (p.light === 'laser') {
-        const v = tone(sample(I, sx / lam, sy / lam))
-        r = lr * v
-        gg = lg * v
-        b = lb * v
-      } else {
-        for (const wl of WHITE) {
-          const l = wl.nm / 1000
-          const v = sample(I, sx / l, sy / l)
-          r += wl.rgb[0] * v
-          gg += wl.rgb[1] * v
-          b += wl.rgb[2] * v
-        }
-        r = tone(r / WHITE_NORM[0]!)
-        gg = tone(gg / WHITE_NORM[1]!)
-        b = tone(b / WHITE_NORM[2]!)
+  // Screen angles (sin θ) of the pixel centres along each axis.
+  const sx = new Float64Array(W)
+  const sy = new Float64Array(H)
+  for (let x = 0; x < W; x++) sx[x] = ((x + 0.5 - W / 2) / (W / 2)) * range
+  for (let y = 0; y < H; y++) sy[y] = ((H / 2 - y - 0.5) / (H / 2)) * range * (H / W)
+  const n = W * H
+  if (scratch.length !== n) {
+    scratch = new Float64Array(n)
+    acc = new Float64Array(3 * n)
+  }
+  const fx = new Float64Array(W)
+  const fy = new Float64Array(H)
+  const grid = (nm: number) => {
+    const l = nm / 1000
+    for (let x = 0; x < W; x++) fx[x] = sx[x]! / l
+    for (let y = 0; y < H; y++) fy[y] = sy[y]! / l
+    return sampleGrid(I, fx, fy, scratch)
+  }
+  if (p.light === 'laser') {
+    const [lr, lg, lb] = wavelengthRGB(p.lambda)
+    const v = grid(p.lambda)
+    for (let k = 0; k < n; k++) {
+      const t = tone(v[k]!) * 255
+      data[4 * k] = Math.min(255, lr * t)
+      data[4 * k + 1] = Math.min(255, lg * t)
+      data[4 * k + 2] = Math.min(255, lb * t)
+      data[4 * k + 3] = 255
+    }
+  } else {
+    acc.fill(0)
+    for (const wl of WHITE) {
+      const v = grid(wl.nm)
+      const [r, g2, b] = wl.rgb
+      for (let k = 0; k < n; k++) {
+        const s = v[k]!
+        if (s === 0) continue
+        acc[3 * k] += r * s
+        acc[3 * k + 1] += g2 * s
+        acc[3 * k + 2] += b * s
       }
-      const k = 4 * (y * W + x)
-      data[k] = Math.min(255, r * 255)
-      data[k + 1] = Math.min(255, gg * 255)
-      data[k + 2] = Math.min(255, b * 255)
-      data[k + 3] = 255
+    }
+    for (let k = 0; k < n; k++) {
+      data[4 * k] = Math.min(255, tone(acc[3 * k]! / WHITE_NORM[0]!) * 255)
+      data[4 * k + 1] = Math.min(255, tone(acc[3 * k + 1]! / WHITE_NORM[1]!) * 255)
+      data[4 * k + 2] = Math.min(255, tone(acc[3 * k + 2]! / WHITE_NORM[2]!) * 255)
+      data[4 * k + 3] = 255
     }
   }
   g.putImageData(img, 0, 0)
