@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -341,6 +341,9 @@ test('full screen shows the simulation with its controls, and F toggles it', asy
   await expect(page.getByRole('slider').first()).toBeVisible()
   await page.getByRole('complementary', { name: 'Parameters' }).getByRole('button', { name: 'Exit full screen' }).click()
   await expect.poll(() => page.evaluate('document.fullscreenElement === null')).toBe(true)
+  // The exit button disappears with full screen, so focus moves to the toolbar's button, and the
+  // F shortcut still works from there.
+  await expect(page.getByRole('button', { name: 'Full screen', exact: true })).toBeFocused()
   await page.keyboard.press('f')
   await expect.poll(() => page.evaluate('document.fullscreenElement !== null')).toBe(true)
 })
@@ -440,4 +443,19 @@ test('relativity: twin ages, frame-dependent order of events, and picking events
   await page.locator('canvas.main').focus()
   await page.keyboard.press('ArrowRight')
   await expect(page).toHaveURL(/frame=0\.05/)
+})
+
+test('synchronisation: critical coupling, theory and a synchronised cluster', async ({ page }) => {
+  await page.goto('/sim/synchronisation?k=2&dist=lorentzian&width=0.5&speed=5')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('K = 2.00, Kc = 2/πg(0) = 1.000')
+  await expect(readouts).toContainText('theory for N → ∞ 0.707')
+  // r climbs from the scrambled start to the theory value.
+  await expect
+    .poll(async () => Number((await readouts.innerText()).match(/r = (\d\.\d{3}) \(averaged\)/)?.[1]), { timeout: 20_000 })
+    .toBeGreaterThan(0.6)
+  await page.getByLabel('Spread of natural frequencies').selectOption('uniform')
+  await expect(readouts).toContainText('Kc = 2/πg(0) = 0.637')
+  await page.getByRole('button', { name: 'Scramble phases' }).click()
+  await expect(page).toHaveURL(/dist=uniform/)
 })

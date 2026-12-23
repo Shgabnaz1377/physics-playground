@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import TryThis, { type Experiment } from './TryThis.vue'
 import EmbedCode from './EmbedCode.vue'
 import RelatedSims from './RelatedSims.vue'
@@ -39,8 +39,15 @@ const body = ref<HTMLElement | null>(null)
 // Full screen shows the simulation and its controls, for projectors and classrooms.
 const canFullscreen = typeof document !== 'undefined' && !!document.fullscreenEnabled
 const isFullscreen = ref(false)
+const fsButton = ref<HTMLButtonElement | null>(null)
 function onFullscreenChange() {
+  const wasInside = !!body.value?.contains(document.activeElement)
   isFullscreen.value = document.fullscreenElement === body.value && !!body.value
+  // Leaving full screen from its own button removes that button: keep keyboard focus on the
+  // toolbar's full-screen button instead of letting it fall back to the page.
+  if (!isFullscreen.value && wasInside && document.activeElement?.closest('.fs-transport')) {
+    void nextTick(() => fsButton.value?.focus())
+  }
 }
 async function toggleFullscreen() {
   try {
@@ -80,16 +87,15 @@ function fullPageUrl(): string {
   return url.toString()
 }
 
-function isTypingTarget(t: EventTarget | null): boolean {
+/** Whether the key belongs to the focused element: text entry, or Space and Enter on a button. */
+function isTypingTarget(t: EventTarget | null, e: KeyboardEvent): boolean {
   if (!(t instanceof HTMLElement)) return false
-  return (
-    t.isContentEditable ||
-    ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(t.tagName)
-  )
+  if (t.tagName === 'BUTTON') return e.code === 'Space' || e.key === 'Enter'
+  return t.isContentEditable || ['INPUT', 'SELECT', 'TEXTAREA'].includes(t.tagName)
 }
 
 function onKey(e: KeyboardEvent) {
-  if (e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return
+  if (e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target, e)) return
   if (e.code === 'Space' || e.key === 'k') {
     e.preventDefault()
     running.value = !running.value
@@ -142,6 +148,7 @@ onBeforeUnmount(() => {
         </template>
         <button
           v-if="canFullscreen"
+          ref="fsButton"
           type="button"
           class="btn"
           aria-keyshortcuts="F"
