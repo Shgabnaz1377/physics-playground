@@ -261,6 +261,13 @@ export const simMeta: SimMeta[] = [
     topics: ['cellular automata', 'traffic flow', 'emergence'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'bands',
+    title: 'Electrons in a crystal: energy bands',
+    tagline: 'A row of barriers splits the free-electron parabola into bands and gaps. Drag through the energies, watch Bloch waves travel or die out, and see why some crystals are metals.',
+    topics: ['band structure', 'Bloch waves', 'metals and insulators'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

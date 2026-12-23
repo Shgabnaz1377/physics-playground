@@ -62,6 +62,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'fourier', why: 'Expanding a state in eigenstates is a Fourier series with phases that turn.' },
   ],
   'quantum-tunnelling': [
+    { slug: 'bands', why: 'Many barriers in a row: tunnelling from well to well makes energy bands.' },
     { slug: 'quantum-states', why: 'Bound states instead of scattering: exact evolution, coherent states and revivals.' },
     { slug: 'wave', why: 'Classical waves for comparison: interference without probability.' },
     { slug: 'heat', why: 'The Schrödinger equation is a diffusion equation in imaginary time.' },
@@ -197,5 +198,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'sandpile', why: 'Another simple local rule whose avalanches have no typical size.' },
     { slug: 'synchronisation', why: 'Many interacting agents falling into step, rather than into jams.' },
     { slug: 'percolation', why: 'A sharp change in behaviour as a density crosses a critical value.' },
+  ],
+  'bands': [
+    { slug: 'quantum-tunnelling', why: 'One barrier instead of a row of them: a wave packet tunnelling and reflecting.' },
+    { slug: 'quantum-states', why: 'Bound states of a single well, which the bands narrow towards when barriers are tall.' },
+    { slug: 'fourier', why: 'The gaps are set by the Fourier components of the periodic potential.' },
   ],
 }

@@ -156,6 +156,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./traffic/TrafficSim.vue'),
     thumb: () => import('./traffic/thumb'),
   },
+  'bands': {
+    load: () => import('./bands/BandsSim.vue'),
+    thumb: () => import('./bands/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
