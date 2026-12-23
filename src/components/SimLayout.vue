@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import TryThis, { type Experiment } from './TryThis.vue'
 import EmbedCode from './EmbedCode.vue'
+import RelatedSims from './RelatedSims.vue'
 import { useEmbed } from '@/composables/useEmbed'
 
 defineProps<{
@@ -144,6 +145,7 @@ onBeforeUnmount(() => {
       <slot name="explainer" />
     </section>
 
+    <RelatedSims v-if="!embed" />
     <EmbedCode v-if="!embed" />
   </article>
 </template>

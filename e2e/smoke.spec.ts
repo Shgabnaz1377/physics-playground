@@ -259,3 +259,11 @@ test('clicking the chain plucks the nearest mass', async ({ page }) => {
   await expect(page).toHaveURL(/start=pluck/)
   await expect(page).toHaveURL(/k=1[67]\b/)
 })
+
+test('each simulation links to related ones', async ({ page }) => {
+  await page.goto('/sim/random-walks')
+  const section = page.getByRole('region', { name: 'Related simulations' })
+  await section.getByRole('link', { name: 'Heat diffusion' }).click()
+  await expect(page).toHaveURL(/\/sim\/heat$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})
