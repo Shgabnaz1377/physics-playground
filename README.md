@@ -152,7 +152,7 @@ Click the plot to choose the packet energy.
   boolean, enum). The query string is parsed and clamped against the spec, and only non-default values
   are written back. The address bar is always a link to what you are looking at, and a hand-edited link
   cannot push a solver outside its stable range.
-- **Play, pause, reset, copy link** on every page, with `Space` and `R` shortcuts that are ignored while
+- **Play, pause, reset, copy link, save image** on every page, with `Space` and `R` shortcuts that are ignored while
   you are typing in a control.
 - **60 fps**: grid fields are written straight into `ImageData` through packed RGBA lookup tables, the
   animation loop only steps while running, paused pages cost nothing, and gallery thumbnails only animate

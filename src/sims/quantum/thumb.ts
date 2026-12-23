@@ -23,15 +23,15 @@ export const createThumb: ThumbFactory = () => {
   const cn = new CrankNicolson(g, 0.05)
   let peak = 1
   function launch() {
-    setGaussian(g, xc - 30, sigma, k0)
+    setGaussian(g, xc - 28, sigma, k0)
     cn.resetCounters()
     peak = 0
     for (let i = 0; i < g.n; i++) peak = Math.max(peak, g.re[i]! ** 2 + g.im[i]! ** 2)
   }
   launch()
   const view: WaveView = {
-    x0: 18,
-    x1: L - 18,
+    x0: xc - 48,
+    x1: xc + 48,
     eMin: -0.1,
     eMax: 1.6,
     E: (k0 * k0) / 2,

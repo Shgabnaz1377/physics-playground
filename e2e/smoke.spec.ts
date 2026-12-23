@@ -132,3 +132,11 @@ test('in-app navigation keeps the title and canonical link in step', async ({ pa
     'https://physics-playground-shabnaz.vercel.app/sim/heat',
   )
 })
+
+test('Save image downloads a PNG of the simulation', async ({ page }) => {
+  await page.goto('/sim/ising')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Save image' }).click()
+  const file = await download
+  expect(file.suggestedFilename()).toBe('ising.png')
+})
