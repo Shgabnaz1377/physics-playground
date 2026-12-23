@@ -13,6 +13,8 @@ export interface PageMeta {
   /** Path of the 1200×630 preview image under public/, starting with '/'. */
   image: string
   imageAlt: string
+  /** Search-engine structured data (schema.org) for this page, written as JSON-LD. */
+  jsonLd?: Record<string, unknown>
 }
 
 const SEO_BLOCK = /<!-- seo:start -->[\s\S]*?<!-- seo:end -->/
@@ -28,6 +30,19 @@ export function escapeHtml(s: string): string {
 
 export function absoluteUrl(siteUrl: string, path: string): string {
   return siteUrl.replace(/\/+$/, '') + path
+}
+
+/**
+ * JSON for an inline <script type="application/ld+json">. JSON.stringify leaves `<` alone, so a
+ * value containing `</script>` could end the element early; escaping it (and the line separators
+ * that old parsers trip on) keeps the block inert.
+ */
+export function jsonLdScript(data: Record<string, unknown>): string {
+  const json = JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+  return `<script type="application/ld+json">${json}</script>`
 }
 
 /** The <head> tags for one page. */
@@ -55,6 +70,7 @@ export function seoTags(siteUrl: string, siteName: string, page: PageMeta): stri
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    ...(page.jsonLd ? [jsonLdScript(page.jsonLd)] : []),
     '<!-- seo:end -->',
   ].join('\n    ')
 }

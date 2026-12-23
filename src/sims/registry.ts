@@ -72,6 +72,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./resonance/ResonanceSim.vue'),
     thumb: () => import('./resonance/thumb'),
   },
+  'logistic-map': {
+    load: () => import('./logistic/LogisticSim.vue'),
+    thumb: () => import('./logistic/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

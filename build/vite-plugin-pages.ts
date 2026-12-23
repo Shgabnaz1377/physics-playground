@@ -2,10 +2,11 @@ import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Plugin } from 'vite'
 import { simMeta, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '../src/sims/meta.ts'
-import { renderPage, robotsTxt, sitemapXml, type PageMeta } from './pages.ts'
+import { absoluteUrl, renderPage, robotsTxt, sitemapXml, type PageMeta } from './pages.ts'
 import { precacheList, serviceWorkerSource } from './service-worker.ts'
 
 export function allPages(): PageMeta[] {
+  const site = { '@type': 'WebSite', name: SITE_TITLE, url: absoluteUrl(SITE_URL, '/') }
   return [
     {
       path: '/',
@@ -13,6 +14,12 @@ export function allPages(): PageMeta[] {
       description: SITE_DESCRIPTION,
       image: '/og/home.jpg',
       imageAlt: 'Gallery of live physics simulations',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        ...site,
+        description: SITE_DESCRIPTION,
+        inLanguage: 'en',
+      },
     },
     ...simMeta.map((s) => ({
       path: `/sim/${s.slug}`,
@@ -20,6 +27,20 @@ export function allPages(): PageMeta[] {
       description: s.tagline,
       image: `/og/${s.slug}.jpg`,
       imageAlt: `${s.title} simulation`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'LearningResource',
+        name: s.title,
+        description: s.tagline,
+        url: absoluteUrl(SITE_URL, `/sim/${s.slug}`),
+        image: absoluteUrl(SITE_URL, `/og/${s.slug}.jpg`),
+        learningResourceType: 'Interactive simulation',
+        interactivityType: 'active',
+        isAccessibleForFree: true,
+        inLanguage: 'en',
+        about: [s.area, ...s.topics],
+        isPartOf: site,
+      },
     })),
   ]
 }
