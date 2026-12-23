@@ -160,6 +160,8 @@ Click the plot to choose the packet energy.
 - **Keyboard and screen-reader friendly**: native range/select/checkbox controls with labels and value
   text, visible focus rings, a skip link, and `prefers-reduced-motion` support (simulations start paused
   and thumbnails show a still).
+- **Small downloads**: every equation is rendered to HTML by KaTeX at build time, so the 260 kB KaTeX
+  library is never sent to the browser. A simulation page loads about 55 kB of gzipped JavaScript.
 - **Light and dark themes** (OS default, persisted toggle). Canvases read their palette from CSS
   custom properties.
 - **Responsive** layout: the parameter panel moves below the canvas on narrow screens.
@@ -185,7 +187,8 @@ src/
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
   sims/meta.ts        Gallery order, titles and taglines (plain data, also read by the build)
   sims/registry.ts    Lazy-loaded components and thumbnails for each entry in meta.ts
-build/                Vite plugin: per-page HTML with social-preview tags, sitemap.xml, robots.txt
+build/                Vite plugins: per-page HTML with social-preview tags, sitemap.xml and
+                      robots.txt; KaTeX rendered at build time so its JavaScript never ships
   components/         SimLayout, LinePlot, controls, KaTeX renderer, thumbnails
   composables/        animation loop, URL-backed params, canvas sizing, theme
   lib/                param parsing, colormaps, seeded PRNG, rolling series
@@ -218,7 +221,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **101 unit tests** in 13 files (`tests/`), covering the numerical cores and the shared libraries.
+- **105 unit tests** in 14 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
