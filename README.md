@@ -45,6 +45,7 @@ All images and animations in this README were captured from the running app by
 | 25 | [Black-body radiation](#25-black-body-radiation) | Planck spectrum with an exact photon sampler (ζ(3) mixture of gamma draws) and CIE colour | σ and b against CODATA, ∫B_λ = σT⁴/π, tabulated band fractions, Rayleigh–Jeans and Wien limits, ⟨hν⟩ = 2.701 kT, energy histograms, the Planckian locus |
 | 26 | [Lenses and refraction](#26-lenses-and-refraction) | Exact 2D ray tracing through arcs and lines with vector Snell's law, total internal reflection and Cauchy dispersion | Snell and the critical angle, thick-lens back focus to 2e-5, spherical aberration ∝ y², virtual focus, chromatic focal shift f/V, prism minimum deviation, Snell's window |
 | 27 | [Spinning objects: the tennis racket theorem](#27-spinning-objects-the-tennis-racket-theorem) | Euler's equations with a unit quaternion, RK4; bodies built from cuboids | Cuboid and parallel-axis moments, vanishing products of inertia, E and L conserved to 1e-8, growth rate λ about the intermediate axis and the full flip, wobble frequency about the others |
+| 28 | [Heat engine: the Carnot cycle](#28-heat-engine-the-carnot-cycle) | 2D ideal gas with random binary collisions, a moving elastic piston and re-emitting heat baths | Energy conservation and isotropy, bath temperature and P A = N T, T A constant on slow adiabats with work equal to the energy gain, cycle efficiency within 6 points of 1 − Tc/Th and not above it |
 
 ### 1. Wave interference
 
@@ -453,6 +454,22 @@ how often they come.
 
 ![The T-handle mid-flip, with the path of L on the angular-momentum sphere](docs/media/spinning.png)
 
+### 28. Heat engine: the Carnot cycle
+
+<img src="docs/media/heat-engine.gif" alt="Gas particles in a cylinder while the piston moves through a Carnot cycle" width="320" align="right" />
+
+A few hundred particles in a cylinder with a piston. They bounce off the walls, collide with each other
+at random (conserving energy and momentum), and pick up or lose heat when they hit a floor that touches
+a hot or a cold bath. The piston runs the four strokes of Carnot's cycle: isothermal and adiabatic
+expansion, then isothermal and adiabatic compression. Measured pressure is plotted on log–log axes,
+where the ideal cycle is a parallelogram of isotherms (slope −1) and adiabats (slope −2). Each cycle
+reports the work done, the heat taken in and the efficiency, against the Carnot limit 1 − Tc/Th; a
+faster piston loses efficiency.
+
+<br clear="right" />
+
+![The measured pressure–area loop over the ideal Carnot cycle](docs/media/heat-engine.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -520,6 +537,7 @@ src/
     blackbody.ts      Planck's law and its limits, band fractions, exact photon sampling, CIE colour
     optics.ts         2D ray tracing: vector Snell's law, lenses, prisms, water, lensmaker and Cauchy
     rigid.ts          free rigid bodies: Euler's equations, quaternions, inertia of cuboids, stability
+    engine.ts         2D ideal gas, moving piston, heat baths and the Carnot cycle
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -559,7 +577,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **230 unit tests** in 35 files (`tests/`), covering the numerical cores and the shared libraries.
+- **235 unit tests** in 36 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -638,7 +656,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - spinning: cuboid moments and the parallel-axis theorem; E, |L| and L's direction conserved to 1e-8
     over 100 s; growth of wobbles about the intermediate axis at λ = ω√((I₂ − I₁)(I₃ − I₂)/I₁I₃) and the
     full flip; the wobble frequency about the largest and smallest axes within 3 %.
-- **151 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - heat engine: energy conserved and velocities isotropised in a closed box; the bath sets T and
+    P A = N T holds to 4 %; T A constant to 3 % under slow adiabatic compression, with the work equal to
+    the energy gained; a slow Carnot cycle reaches within 6 points of 1 − Tc/Th without exceeding it.
+- **156 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

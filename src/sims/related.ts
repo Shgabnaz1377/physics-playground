@@ -33,6 +33,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'wave', why: 'A second-order PDE in time instead of first, with waves instead of smoothing.' },
   ],
   'lennard-jones': [
+    { slug: 'heat-engine', why: 'An ideal gas put to work: a piston, two heat baths and the Carnot limit.' },
     { slug: 'random-walks', why: 'Collisions make each molecule a random walker over long times.' },
     { slug: 'ising', why: 'Equilibrium statistical mechanics by Monte Carlo sampling instead of dynamics.' },
     { slug: 'orbits', why: 'The same velocity Verlet integrator, applied to gravity.' },
@@ -150,5 +151,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'double-pendulum', why: 'Another simple mechanical system whose free motion surprises: here chaos rather than a flip.' },
     { slug: 'orbits', why: 'Conserved energy and angular momentum again, shaping the paths of planets.' },
     { slug: 'lorenz', why: 'Three coupled equations like Euler’s, but with friction and forcing they become chaotic.' },
+  ],
+  'heat-engine': [
+    { slug: 'lennard-jones', why: 'Particles that attract as well as collide: a real gas that can condense.' },
+    { slug: 'random-walks', why: 'One particle of the gas, followed alone: diffusion.' },
+    { slug: 'blackbody', why: 'Thermal radiation: the photon gas, with its own σT⁴ law.' },
   ],
 }

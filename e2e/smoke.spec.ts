@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -544,4 +544,17 @@ test('spinning: the intermediate axis flips, the others only wobble', async ({ p
   await expect(readouts).toContainText('stable: wobble period')
   await page.waitForTimeout(1500)
   await expect(readouts).toContainText('flips: 0')
+})
+
+test('heat engine: cycles complete with an efficiency below the Carnot limit', async ({ page }) => {
+  await page.goto('/sim/heat-engine?Th=2&Tc=1&ratio=1.5&speed=0.05&rate=80&n=400')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('Carnot limit 1 − Tc/Th = 50.0 %')
+  await expect(readouts).toContainText('isothermal expansion (hot bath)')
+  const eff = async () => Number((await readouts.innerText()).match(/efficiency (-?[\d.]+) %/)?.[1] ?? NaN)
+  await expect.poll(eff, { timeout: 20_000 }).not.toBeNaN()
+  expect(await eff()).toBeLessThan(50)
+  // The cold bath is kept below the hot one.
+  await page.getByLabel('Cold bath Tc').fill('3')
+  await expect(page).toHaveURL(/Tc=1\.8/)
 })

@@ -30,6 +30,7 @@ const PAGES = [
   '/sim/blackbody',
   '/sim/optics',
   '/sim/spinning',
+  '/sim/heat-engine',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
