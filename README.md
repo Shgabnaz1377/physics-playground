@@ -47,6 +47,7 @@ All images and animations in this README were captured from the running app by
 | 27 | [Spinning objects: the tennis racket theorem](#27-spinning-objects-the-tennis-racket-theorem) | Euler's equations with a unit quaternion, RK4; bodies built from cuboids | Cuboid and parallel-axis moments, vanishing products of inertia, E and L conserved to 1e-8, growth rate λ about the intermediate axis and the full flip, wobble frequency about the others |
 | 28 | [Heat engine: the Carnot cycle](#28-heat-engine-the-carnot-cycle) | 2D ideal gas with random binary collisions, a moving elastic piston and re-emitting heat baths | Energy conservation and isotropy, bath temperature and P A = N T, T A constant on slow adiabats with work equal to the energy gain, cycle efficiency within 6 points of 1 − Tc/Th and not above it |
 | 29 | [Electromagnetic induction: a falling magnet](#29-electromagnetic-induction-a-falling-magnet) | Dipole flux through coaxial loops, Faraday EMF, Lenz drag on the magnet integrated with RK4; a tube as a stack of rings | Flux equals the integrated dipole field, mechanical energy lost equals Joule heat to 1e-6, the two EMF pulses' areas equal the flux linked, free fall with an open circuit, copper-tube terminal speed Mg/K within 0.2 % |
+| 30 | [Light and radio waves: Maxwell's equations](#30-light-and-radio-waves-maxwells-equations) | 2D FDTD (Yee) for E_z, H_x, H_y with dielectrics, conductors and a matched absorbing frame | Discrete energy conserved to 1e-10, cavity frequency from the Yee dispersion relation, c/n speed, Fresnel and metal reflection, absorbing frame, waveguide cut-off, phased-array steering within 3° |
 
 ### 1. Wave interference
 
@@ -485,6 +486,20 @@ which matches Mg/K for the long-tube drag K = 45σwμ0²m²/(1024a⁴); a plasti
 
 ![The two voltage pulses as the magnet falls through a coil](docs/media/induction.png)
 
+### 30. Light and radio waves: Maxwell's equations
+
+<img src="docs/media/em-waves.gif" alt="A plane wave passing through a glass lens and converging to a focus" width="320" align="right" />
+
+Maxwell's equations on a 320 × 240 Yee grid, with glass, metal and an absorbing frame. Five set-ups: one
+antenna, whose 2D wave falls off as 1/r; a phased array whose beam you steer with the phase step,
+compared with the array factor; a parallel-plate waveguide that stops carrying the wave once it is
+narrower than half a wavelength; a glass lens with its thick-lens focus marked; and a Faraday cage of
+bars that blocks waves when the gaps are small.
+
+<br clear="right" />
+
+![A ten-antenna phased array steering its beam 30° upwards](docs/media/em-waves.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -554,6 +569,7 @@ src/
     rigid.ts          free rigid bodies: Euler's equations, quaternions, inertia of cuboids, stability
     engine.ts         2D ideal gas, moving piston, heat baths and the Carnot cycle
     induction.ts      dipole flux, Faraday EMF, Lenz drag and a magnet falling through coils and tubes
+    maxwell.ts        2D FDTD (Yee) solver for Maxwell's equations with materials and an absorbing frame
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -593,7 +609,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **240 unit tests** in 37 files (`tests/`), covering the numerical cores and the shared libraries.
+- **248 unit tests** in 38 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -678,7 +694,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - induction: the flux equals the dipole field integrated over the loop; mechanical energy lost
     equals Joule heat to 1e-6; the two EMF pulses have areas equal to the flux linked; an open circuit
     gives free fall; a magnet in a copper tube reaches Mg/K within 0.2 %.
-- **161 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - Maxwell: the Yee energy is conserved to 1e-10 in a closed box; a cavity rings at the frequency
+    of the discrete dispersion relation; plane waves travel at c/n, reflect from glass with
+    (1 − n)/(1 + n) and from metal with −1, and leave through the absorbing frame; a guide below
+    cut-off blocks the wave; a phased array's beam points within 3° of arcsin(Δφ/kd).
+- **166 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

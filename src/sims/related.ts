@@ -9,6 +9,7 @@ export interface Relation {
 
 export const related: Record<string, Relation[]> = {
   'wave': [
+    { slug: 'em-waves', why: 'Full Maxwell’s equations on a grid: antennas, waveguides and a lens.' },
     { slug: 'diffraction', why: 'The far-field pattern of slits and holes, straight from a Fourier transform.' },
     { slug: 'doppler', why: 'Circular wavefronts again, now from a moving source: pitch shifts and the Mach cone.' },
     { slug: 'coupled-oscillators', why: 'The wave equation is the long-wavelength limit of a chain of masses and springs.' },
@@ -162,5 +163,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'magnetic-fields', why: 'The other half of the story: how magnetic fields push on moving charges.' },
     { slug: 'electric-fields', why: 'Fields from charges at rest, and the field lines that picture them.' },
     { slug: 'resonance', why: 'A damped, driven oscillator: the same kind of drag, now in an oscillation.' },
+  ],
+  'em-waves': [
+    { slug: 'wave', why: 'The same leapfrog idea for a simpler scalar wave, with slits and interference.' },
+    { slug: 'optics', why: 'Light as rays: lenses and prisms traced with Snell’s law.' },
+    { slug: 'diffraction', why: 'The far field of an aperture in one Fourier transform.' },
   ],
 }
