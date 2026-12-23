@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
@@ -69,6 +69,8 @@ function scheduleLyapunov() {
   // Computed off the frame loop, after the sliders settle.
   lyapTimer = setTimeout(() => (lambda.value = lyapunov(params(), { time: 150 })), 250)
 }
+
+onBeforeUnmount(() => clearTimeout(lyapTimer))
 
 function sample() {
   const s = cloud.spread()
