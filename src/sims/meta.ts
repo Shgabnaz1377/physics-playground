@@ -247,6 +247,13 @@ export const simMeta: SimMeta[] = [
     topics: ['general relativity', 'black holes', 'gravitational lensing'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'sandpile',
+    title: 'Sandpile: self-organised criticality',
+    tagline: 'Drop grains until cells topple: avalanches of every size, a power law nobody tuned, and the fractal identity of the sandpile group.',
+    topics: ['self-organised criticality', 'power laws', 'fractals'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

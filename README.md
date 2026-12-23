@@ -51,6 +51,7 @@ All images and animations in this README were captured from the running app by
 | 31 | [Spin resonance: Rabi, Ramsey and the echo](#31-spin-resonance-rabi-ramsey-and-the-echo) | Bloch equations in the rotating frame, exact rotations with exact T1/T2 relaxation (Strang splitting), an ensemble with Gaussian inhomogeneous broadening | Rabi's formula to 1e-10, π and 2π pulses, T1/T2 decay, the driven-damped steady state, Ramsey fringes, Gaussian dephasing, full refocusing and the e^(−2τ/T2) echo |
 | 32 | [Neural network: learning a boundary](#32-neural-network-learning-a-boundary) | A small multilayer perceptron (tanh or ReLU, sigmoid output) trained by backpropagation and Adam on cross-entropy with L2 decay | Every gradient component against finite differences, XOR needs a hidden layer, squared inputs make circles linearly separable, the spiral is learned, weight decay shrinks the weights |
 | 33 | [Black hole orbits: Schwarzschild geodesics](#33-black-hole-orbits-schwarzschild-geodesics) | Timelike and null geodesics of the Schwarzschild metric, RK4 in proper time with steps that shrink near the horizon | Circular orbits, stability on either side of r = 6, E conserved to 1e-8, weak-field precession and light bending, capture on either side of b = 3√3, proper infall time against the exact cycloid |
+| 34 | [Sandpile: self-organised criticality](#34-sandpile-self-organised-criticality) | The Bak–Tang–Wiesenfeld sandpile with a stack-based (and resumable) toppling, the parallel rule for comparison, and the sandpile group | Grain conservation, sequential and parallel toppling agree exactly (Dhar's abelian property), D4 symmetry of a single-site pile, e + e = e for the identity, mean height near 17/8 and an avalanche exponent between 1.0 and 1.4 |
 
 ### 1. Wave interference
 
@@ -548,6 +549,24 @@ Schwarzschild metric:
 
 ![Light rays bending round a black hole; those inside b = 3√3 are captured](docs/media/black-hole.png)
 
+### 34. Sandpile: self-organised criticality
+
+<img src="docs/media/sandpile.gif" alt="Avalanches flashing across a critical sandpile as grains are dropped" width="320" align="right" />
+
+The Bak–Tang–Wiesenfeld model: a cell holding four grains topples, giving one to each neighbour. The
+page has three experiments:
+
+- **Drop grains:** the pile fills itself to the critical state, with mean height near 17/8. After that,
+  each grain's avalanche flashes on the grid, and the log–log histogram of avalanche sizes is a power law
+  with a fitted exponent.
+- **One big pile:** up to 2¹⁸ grains are dropped on the centre and topple, frame by frame, into the
+  familiar fractal.
+- **The identity:** the zero element of the sandpile group.
+
+<br clear="right" />
+
+![2¹⁶ grains dropped on one cell, fully toppled](docs/media/sandpile.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -621,6 +640,7 @@ src/
     bloch.ts          Bloch equations with relaxation, pulse sequences and inhomogeneous ensembles
     mlp.ts            a multilayer perceptron with backpropagation, Adam, weight decay and toy datasets
     schwarzschild.ts  geodesics round a black hole: orbits, light rays and radial infall
+    sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -660,7 +680,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **270 unit tests** in 41 files (`tests/`), covering the numerical cores and the shared libraries.
+- **278 unit tests** in 42 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -760,7 +780,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     1e-8; the perihelion advance matches 6π/(a(1 − e²)) and light bends by 4/b + 15π/4b² in a weak
     field; light is captured just inside b = 3√3 and escapes just outside; the proper time to fall in
     matches the cycloid while the distant clock runs away.
-- **181 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - sandpile: grains are conserved; sequential and parallel toppling give the same pile and the same
+    number of topplings; a single-site pile has the square's symmetry; the identity satisfies
+    e + e = e and e + 3 = 3; the critical mean height is within 0.13 of 17/8 and the avalanche
+    exponent τ lies between 1.0 and 1.4; resumable relaxation matches relaxing in one go.
+- **186 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

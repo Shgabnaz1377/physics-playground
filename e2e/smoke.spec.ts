@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -629,4 +629,19 @@ test('black-hole: light inside 3√3 is captured, an orbit inside r = 6 falls in
   await page.goto('/sim/black-hole?scene=orbit&r0=20&speed=0.2&angle=90&rate=600')
   await expect(readouts).toContainText(/perihelion advance [\d.]+° per orbit/, { timeout: 15_000 })
   await expect(readouts).toContainText('bound orbit')
+})
+
+test('sandpile: fills to the critical height, and a single-site pile keeps every grain', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/sandpile?size=64&rate=50')
+  await expect(readouts).not.toContainText('filling', { timeout: 15_000 })
+  const mean = Number((await readouts.innerText()).match(/mean height ([\d.]+)/)![1])
+  expect(mean).toBeGreaterThan(2.0)
+  expect(mean).toBeLessThan(2.2)
+  await expect(readouts).toContainText(/power law P\(s\) ∝ s−1\.\d\d/, { timeout: 10_000 })
+
+  await page.goto('/sim/sandpile?mode=pile&grains=12&size=96&speed=400000')
+  await expect(readouts).toContainText('stable', { timeout: 10_000 })
+  await expect(readouts).toContainText('grains 4,096')
+  await expect(readouts).not.toContainText('fell off')
 })
