@@ -38,6 +38,7 @@ All images and animations in this README were captured from the running app by
 | 18 | [Doppler effect and sonic booms](#18-doppler-effect-and-sonic-booms) | Exact wavefront geometry, retarded time by bisection, arrival counting | f/(1 ∓ M) by counting arrivals, the formula at the retarded time off-axis, falling pitch, Mach cone sin α = 1/M, boom where cos θ = 1/M |
 | 19 | [Hydrogen atom orbitals](#19-hydrogen-atom-orbitals) | Laguerre radial functions, real spherical harmonics, inverse-CDF and rejection sampling of \|ψ\|² | Normalisation, ⟨r⟩ = (3n² − l(l+1))/2, n − l − 1 radial nodes, orthonormal harmonics, chemistry orientation of p and d orbitals |
 | 20 | [Fluid flow and vortex streets](#20-fluid-flow-and-vortex-streets) | Lattice Boltzmann D2Q9 (BGK), halfway bounce-back, mirror walls, Guo forcing, momentum-exchange forces | Equilibrium moments, exact mass conservation, shear-wave decay ν k², the Poiseuille parabola, wall force balance, vortex shedding above Re ≈ 47 at the measured Strouhal number |
+| 21 | [Special relativity: spacetime diagrams](#21-special-relativity-spacetime-diagrams) | Exact Lorentz boosts of worldlines and events, proper time along paths, light signals found by bisection | Invariant interval, rapidity addition, time dilation, length contraction, simultaneity frames, the twin paradox's ages and Doppler-shifted flash rates |
 
 ### 1. Wave interference
 
@@ -339,6 +340,22 @@ solid. The step is a single fused stream-and-collide pass over a precomputed gat
 
 ![Vortices shed from a cylinder at Re = 150](docs/media/fluid-flow.png)
 
+### 21. Special relativity: spacetime diagrams
+
+<img src="docs/media/relativity.gif" alt="The twin paradox on a spacetime diagram with light signals" width="320" align="right" />
+
+A spacetime diagram with time up and light at 45°. A slider sets the observer's velocity, and the
+whole diagram glides into that frame by an exact Lorentz boost. The hyperbolas of constant interval and
+the light cone stay put. There are three scenes. In the twin paradox both twins send yearly flashes and
+clocks run along a "now" line. A train is hit by lightning at both ends. A pole goes through a barn
+that is shorter than it. In any scene you can click to place two events: the readout gives their
+interval, whether it is timelike or spacelike, and the frame in which they are simultaneous or at the
+same place.
+
+<br clear="right" />
+
+![The twin paradox seen from a frame moving at 0.3c](docs/media/relativity.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -399,6 +416,7 @@ src/
     doppler.ts        moving-source wavefronts, arrival times, retarded time, Doppler formula, Mach angle
     hydrogen.ts       hydrogen eigenstates: Laguerre radial functions, real spherical harmonics, |ψ|² sampling
     lbm.ts            lattice Boltzmann D2Q9: fused stream and collide, bounce-back and mirror walls, wall forces
+    relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -438,7 +456,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **191 unit tests** in 28 files (`tests/`), covering the numerical cores and the shared libraries.
+- **196 unit tests** in 29 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -495,7 +513,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     walls, an obstacle and a body force; shear waves decay at ν k² within 0.5 % for three τ; the exact
     Poiseuille parabola; plug flow along mirror walls; the wall force balances the driving force; a
     cylinder sheds at Re = 100 with St 5–30 % above experiment (channel blockage) and not at Re = 30.
-- **116 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - relativity: the interval is invariant under boosts; two boosts compose by adding rapidities; γ =
+    5/3 at 0.8c for time dilation and length contraction; the frame that makes events simultaneous;
+    timelike order never flips; twins age 10 and 8 at 0.6c, with flashes arriving every 2 years and
+    then every half year.
+- **121 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

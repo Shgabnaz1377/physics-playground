@@ -96,6 +96,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./flow/FlowSim.vue'),
     thumb: () => import('./flow/thumb'),
   },
+  'relativity': {
+    load: () => import('./relativity/RelativitySim.vue'),
+    thumb: () => import('./relativity/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

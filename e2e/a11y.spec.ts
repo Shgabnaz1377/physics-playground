@@ -23,6 +23,7 @@ const PAGES = [
   '/sim/doppler',
   '/sim/hydrogen',
   '/sim/fluid-flow',
+  '/sim/relativity',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

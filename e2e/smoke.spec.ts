@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(4)
+  await expect(cards).toHaveCount(5)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -416,4 +416,28 @@ test('fluid flow: Reynolds number sets τ, the lattice steps, and obstacles swit
   await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.5, { steps: 5 })
   await page.mouse.up()
   await expect(readouts).toContainText(/steps \d{3,}/)
+})
+
+test('relativity: twin ages, frame-dependent order of events, and picking events', async ({ page }) => {
+  await page.goto('/sim/relativity?scene=twins&v=0.6')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('home aged 10.00 y, traveller 8.00 y')
+  await page.goto('/sim/relativity?scene=simultaneity&v=0.6&frame=0')
+  await expect(readouts).toContainText('front strike comes at the same time as the back one')
+  await page.getByLabel('Observer velocity β (in c)').fill('0.6')
+  await expect(readouts).toContainText(/front strike comes 2\.40 y before/)
+  await page.goto('/sim/relativity?scene=ladder&v=0.8&frame=0')
+  await expect(readouts).toContainText('pole 2.40, barn 3.00; the pole is entirely inside for a moment')
+  await page.goto('/sim/relativity?scene=ladder&v=0.8&frame=0.8')
+  await expect(readouts).toContainText('pole 4.00, barn 1.80; the pole never fits')
+  // Clicking places events A and B and reports their interval.
+  await page.goto('/sim/relativity?scene=twins')
+  const box = (await page.locator('canvas.main').boundingBox())!
+  await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.5)
+  await page.mouse.click(box.x + box.width * 0.7, box.y + box.height * 0.45)
+  await expect(readouts).toContainText(/A→B: s² = Δt² − Δx² = −?\d+\.\d\d \((spacelike|timelike|lightlike)\)/)
+  // Arrow keys change the observer's frame.
+  await page.locator('canvas.main').focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page).toHaveURL(/frame=0\.05/)
 })
