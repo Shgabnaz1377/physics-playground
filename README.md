@@ -232,8 +232,8 @@ the central limit theorem fails, and the median distance grows like t^(1/α) ins
 - **Works offline and installs as an app.** A service worker generated at build time precaches every
   page and asset (about 1 MB), so after one visit the whole site runs without a network. Pages are
   fetched network-first, so a new deploy shows up as soon as you are back online.
-- **Play, pause, reset, copy link, save image** on every page, with `Space` and `R` shortcuts that are ignored while
-  you are typing in a control.
+- **Play, pause, reset, copy link, save image, full screen** on every page, with `Space`, `R` and `F` shortcuts
+  that are ignored while you are typing in a control. Full screen keeps the parameter panel, for projectors.
 - **60 fps**: grid fields are written straight into `ImageData` through packed RGBA lookup tables, the
   animation loop only steps while running, paused pages cost nothing, and gallery thumbnails only animate
   while visible.
@@ -337,7 +337,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - random walks: ⟨r²⟩ = 4Dt within 3 % for lattice and Gaussian steps; the lattice histogram is
     within 0.02 total variation of the Gaussian; drift velocity; walls give ⟨r²⟩ = 2L²/3; the Lévy
     median distance grows with exponent 1/α ± 0.05.
-- **74 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **75 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
