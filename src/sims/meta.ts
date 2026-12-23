@@ -64,4 +64,4 @@ export const simMeta: SimMeta[] = [
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation and Fourier series. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series and quantum tunnelling. Every numerical core is unit-tested against theory.'

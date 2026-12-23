@@ -8,8 +8,8 @@ import { sims } from '@/sims/registry'
     <section class="hero">
       <h1>Physics Playground</h1>
       <p>
-        Interactive simulations of waves, chaos, phase transitions, diffusion, molecular dynamics
-        and optimisation, computed live in your browser. Every parameter is a slider, every
+        Interactive simulations of waves, chaos, phase transitions, diffusion, molecular dynamics,
+        optimisation and quantum tunnelling, computed live in your browser. Every parameter is a slider, every
         configuration is a shareable link, and every numerical core is unit-tested against the
         physics it claims to model.
       </p>

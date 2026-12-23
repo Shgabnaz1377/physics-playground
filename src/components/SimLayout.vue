@@ -26,6 +26,30 @@ async function copyLink() {
   copiedTimer = setTimeout(() => (copied.value = false), 1800)
 }
 
+const stage = ref<HTMLElement | null>(null)
+
+/**
+ * Download the main canvas as a PNG. Low-resolution canvases (the Ising lattice is drawn at one
+ * pixel per spin) are scaled up without smoothing so the saved image stays sharp.
+ */
+function saveImage() {
+  const src = stage.value?.querySelector<HTMLCanvasElement>('canvas.main')
+  if (!src) return
+  const scale = Math.max(1, Math.ceil(1200 / src.width))
+  const out = document.createElement('canvas')
+  out.width = src.width * scale
+  out.height = src.height * scale
+  const c = out.getContext('2d')
+  if (!c) return
+  c.imageSmoothingEnabled = false
+  c.drawImage(src, 0, 0, out.width, out.height)
+  const slug = window.location.pathname.split('/').filter(Boolean).pop() ?? 'simulation'
+  const a = document.createElement('a')
+  a.download = `${slug}.png`
+  a.href = out.toDataURL('image/png')
+  a.click()
+}
+
 function isTypingTarget(t: EventTarget | null): boolean {
   if (!(t instanceof HTMLElement)) return false
   return (
@@ -72,12 +96,13 @@ onBeforeUnmount(() => {
         </button>
         <button type="button" class="btn" aria-keyshortcuts="R" @click="emit('reset')">Reset</button>
         <button type="button" class="btn" @click="copyLink">{{ copied ? 'Link copied' : 'Copy link' }}</button>
+        <button type="button" class="btn" @click="saveImage">Save image</button>
         <span class="fps mono" aria-hidden="true">{{ running && fps ? `${fps} fps` : 'paused' }}</span>
       </div>
     </header>
 
     <div class="body">
-      <section class="stage" aria-label="Simulation view">
+      <section ref="stage" class="stage" aria-label="Simulation view">
         <slot />
         <div v-if="$slots.readouts" class="readouts" aria-live="off">
           <slot name="readouts" />
