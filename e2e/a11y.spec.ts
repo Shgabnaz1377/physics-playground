@@ -26,6 +26,7 @@ const PAGES = [
   '/sim/relativity',
   '/sim/synchronisation',
   '/sim/percolation',
+  '/sim/diffraction',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

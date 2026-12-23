@@ -177,6 +177,13 @@ export const simMeta: SimMeta[] = [
     topics: ['percolation', 'critical phenomena', 'fractals'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'diffraction',
+    title: 'Diffraction and interference',
+    tagline: 'Slits, gratings and round holes in laser or white light: the far-field pattern is the aperture’s Fourier transform, computed with one 2D FFT.',
+    topics: ['diffraction', 'interference', 'Fourier optics'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

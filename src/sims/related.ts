@@ -9,6 +9,7 @@ export interface Relation {
 
 export const related: Record<string, Relation[]> = {
   'wave': [
+    { slug: 'diffraction', why: 'The far-field pattern of slits and holes, straight from a Fourier transform.' },
     { slug: 'doppler', why: 'Circular wavefronts again, now from a moving source: pitch shifts and the Mach cone.' },
     { slug: 'coupled-oscillators', why: 'The wave equation is the long-wavelength limit of a chain of masses and springs.' },
     { slug: 'quantum-tunnelling', why: 'Matter waves interfere and diffract too, but obey the Schrödinger equation.' },
@@ -126,5 +127,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'ising', why: 'Another lattice with a critical point, where clusters of aligned spins become fractal.' },
     { slug: 'random-walks', why: 'Randomness on a lattice again, this time moving rather than filling.' },
     { slug: 'logistic-map', why: 'A sharp threshold in a simple random-free rule, and its own universal numbers.' },
+  ],
+  'diffraction': [
+    { slug: 'wave', why: 'The same interference computed in time on a grid, with the waves spreading from the slits.' },
+    { slug: 'fourier', why: 'Fourier series in one dimension: the maths behind every pattern here.' },
+    { slug: 'quantum-tunnelling', why: 'Matter waves diffract too: the same mathematics for electrons.' },
   ],
 }
