@@ -226,6 +226,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Maxwell’s equations', 'FDTD', 'antennas'],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'spin',
+    title: 'Spin resonance: Rabi, Ramsey and the echo',
+    tagline: 'A cloud of spins on the Bloch sphere: flip them with Rabi oscillations, read a detuning from Ramsey fringes, refocus them with a spin echo.',
+    topics: ['Bloch sphere', 'NMR and MRI', 'qubits'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

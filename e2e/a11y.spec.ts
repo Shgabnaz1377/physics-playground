@@ -33,6 +33,7 @@ const PAGES = [
   '/sim/heat-engine',
   '/sim/induction',
   '/sim/em-waves',
+  '/sim/spin',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

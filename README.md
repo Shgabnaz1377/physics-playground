@@ -48,6 +48,7 @@ All images and animations in this README were captured from the running app by
 | 28 | [Heat engine: the Carnot cycle](#28-heat-engine-the-carnot-cycle) | 2D ideal gas with random binary collisions, a moving elastic piston and re-emitting heat baths | Energy conservation and isotropy, bath temperature and P A = N T, T A constant on slow adiabats with work equal to the energy gain, cycle efficiency within 6 points of 1 − Tc/Th and not above it |
 | 29 | [Electromagnetic induction: a falling magnet](#29-electromagnetic-induction-a-falling-magnet) | Dipole flux through coaxial loops, Faraday EMF, Lenz drag on the magnet integrated with RK4; a tube as a stack of rings | Flux equals the integrated dipole field, mechanical energy lost equals Joule heat to 1e-6, the two EMF pulses' areas equal the flux linked, free fall with an open circuit, copper-tube terminal speed Mg/K within 0.2 % |
 | 30 | [Light and radio waves: Maxwell's equations](#30-light-and-radio-waves-maxwells-equations) | 2D FDTD (Yee) for E_z, H_x, H_y with dielectrics, conductors and a matched absorbing frame | Discrete energy conserved to 1e-10, cavity frequency from the Yee dispersion relation, c/n speed, Fresnel and metal reflection, absorbing frame, waveguide cut-off, phased-array steering within 3° |
+| 31 | [Spin resonance: Rabi, Ramsey and the echo](#31-spin-resonance-rabi-ramsey-and-the-echo) | Bloch equations in the rotating frame, exact rotations with exact T1/T2 relaxation (Strang splitting), an ensemble with Gaussian inhomogeneous broadening | Rabi's formula to 1e-10, π and 2π pulses, T1/T2 decay, the driven-damped steady state, Ramsey fringes, Gaussian dephasing, full refocusing and the e^(−2τ/T2) echo |
 
 ### 1. Wave interference
 
@@ -500,6 +501,19 @@ bars that blocks waves when the gaps are small.
 
 ![A ten-antenna phased array steering its beam 30° upwards](docs/media/em-waves.png)
 
+### 31. Spin resonance: Rabi, Ramsey and the echo
+
+<img src="docs/media/spin.gif" alt="Spins fanning out round the equator of the Bloch sphere and refocusing in a spin echo" width="320" align="right" />
+
+Forty-eight spins on the Bloch sphere, each with a slightly different detuning, driven by a resonant
+field. Rabi oscillations are compared with Rabi's formula. Ramsey fringes are built up shot by shot
+against the hard-pulse prediction. A Hahn spin echo fans the cloud out round the equator and refocuses it
+at 2τ, with the echo height measured against e^(−2τ/T2). The sphere turns by dragging.
+
+<br clear="right" />
+
+![The spin echo: the ensemble's coherence collapsing and reviving](docs/media/spin.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -570,6 +584,7 @@ src/
     engine.ts         2D ideal gas, moving piston, heat baths and the Carnot cycle
     induction.ts      dipole flux, Faraday EMF, Lenz drag and a magnet falling through coils and tubes
     maxwell.ts        2D FDTD (Yee) solver for Maxwell's equations with materials and an absorbing frame
+    bloch.ts          Bloch equations with relaxation, pulse sequences and inhomogeneous ensembles
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -609,7 +624,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **248 unit tests** in 38 files (`tests/`), covering the numerical cores and the shared libraries.
+- **256 unit tests** in 39 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -698,7 +713,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     of the discrete dispersion relation; plane waves travel at c/n, reflect from glass with
     (1 − n)/(1 + n) and from metal with −1, and leave through the absorbing frame; a guide below
     cut-off blocks the wave; a phased array's beam points within 3° of arcsin(Δφ/kd).
-- **166 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - spin: Rabi's formula to 1e-10 on and off resonance with |M| = 1; π and 2π pulses; exact T1 and T2
+    decay; the steady state of the driven, damped Bloch equations; Ramsey fringes as cos²(Δτ/2);
+    Gaussian dephasing, full refocusing at 2τ, and an echo reduced by exactly e^(−2τ/T2).
+- **171 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
