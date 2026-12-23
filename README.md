@@ -40,6 +40,7 @@ All images and animations in this README were captured from the running app by
 | 20 | [Fluid flow and vortex streets](#20-fluid-flow-and-vortex-streets) | Lattice Boltzmann D2Q9 (BGK), halfway bounce-back, mirror walls, Guo forcing, momentum-exchange forces | Equilibrium moments, exact mass conservation, shear-wave decay ν k², the Poiseuille parabola, wall force balance, vortex shedding above Re ≈ 47 at the measured Strouhal number |
 | 21 | [Special relativity: spacetime diagrams](#21-special-relativity-spacetime-diagrams) | Exact Lorentz boosts of worldlines and events, proper time along paths, light signals found by bisection | Invariant interval, rapidity addition, time dilation, length contraction, simultaneity frames, the twin paradox's ages and Doppler-shifted flash rates |
 | 22 | [Synchronisation: the Kuramoto model](#22-synchronisation-the-kuramoto-model) | Mean-field RK4 for N phase oscillators, quantile-placed frequencies, self-consistency solved by bisection | K_c = 2/πg(0), r = √(1 − 2γ/K) for a Lorentzian, the Gaussian self-consistent r, which oscillators lock, full sync of identical oscillators |
+| 23 | [Percolation](#23-percolation) | Union–find cluster labelling on square and triangular lattices, Newman–Ziff threshold sampling | Agreement with a flood fill, monotone spanning, p_c within 0.01 of 0.5927 (square) and ½ (triangular), χ peaking near p_c |
 
 ### 1. Wave interference
 
@@ -372,6 +373,21 @@ continuous transition at K_c = 2γ for a Lorentzian or the abrupt jump for a uni
 
 ![A synchronised cluster at K = 2 with the theory curve r = √(1 − 2γ/K)](docs/media/synchronisation.png)
 
+### 23. Percolation
+
+<img src="docs/media/percolation.gif" alt="Clusters on a square lattice near the percolation threshold, with a histogram of thresholds" width="320" align="right" />
+
+Site percolation on lattices of up to 256 × 256 sites, square or triangular. Every site keeps one random
+number and is filled once p passes it, so sliding p only ever adds sites and you can watch clusters
+merge. The cluster that connects top and bottom is highlighted. While the page runs it keeps sampling
+fresh lattices with the Newman–Ziff method, and builds a histogram of spanning thresholds with the
+fraction of lattices spanning at each p. At L = 64 a few thousand samples give 0.5925 ± 0.0004,
+against 0.592746 from the literature. On the triangular lattice the samples centre on exactly ½.
+
+<br clear="right" />
+
+![The spanning cluster on a 256 × 256 lattice at p = 0.59](docs/media/percolation.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -434,6 +450,7 @@ src/
     lbm.ts            lattice Boltzmann D2Q9: fused stream and collide, bounce-back and mirror walls, wall forces
     relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
     kuramoto.ts       Kuramoto oscillators: mean-field RK4, quantile frequencies, critical coupling, steady r
+    percolation.ts    union–find clusters on square and triangular lattices, Newman–Ziff thresholds
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -473,7 +490,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **201 unit tests** in 30 files (`tests/`), covering the numerical cores and the shared libraries.
+- **206 unit tests** in 31 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -537,7 +554,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - synchronisation: the Gaussian quantiles (and erf to 1e-9); r below 0.08 under K_c and within 0.03
     of √(1 − 2γ/K) for K = 1.5, 2 and 3; the Gaussian self-consistent r; exactly the oscillators with
     |ω| ≤ K r lock; identical oscillators reach r > 0.9999.
-- **126 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - percolation: union–find agrees with a flood fill on both lattices at four p; spanning never breaks
+    as sites are added; 200 Newman–Ziff samples at L = 64 give p_c within 0.01 of 0.5927 and ½; the
+    mean finite cluster size peaks within 0.04 of p_c.
+- **131 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

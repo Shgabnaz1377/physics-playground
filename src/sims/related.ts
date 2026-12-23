@@ -97,6 +97,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'fourier', why: 'Mode energies are the squared Fourier coefficients of the displacement.' },
   ],
   'random-walks': [
+    { slug: 'percolation', why: 'Random filling instead of random steps: clusters that span at a sharp threshold.' },
     { slug: 'heat', why: 'The heat equation solved directly, the continuum limit of these walkers.' },
     { slug: 'lennard-jones', why: 'Brownian motion emerges from molecules colliding.' },
     { slug: 'ising', why: 'More statistical physics, with interactions that cause a phase transition.' },
@@ -120,5 +121,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'ising', why: 'Another phase transition driven by feedback: aligned spins make alignment more favourable.' },
     { slug: 'coupled-oscillators', why: 'Linear coupling between a few oscillators, solved exactly by normal modes.' },
     { slug: 'logistic-map', why: 'Another simple rule with a sharp qualitative change as one parameter grows.' },
+  ],
+  'percolation': [
+    { slug: 'ising', why: 'Another lattice with a critical point, where clusters of aligned spins become fractal.' },
+    { slug: 'random-walks', why: 'Randomness on a lattice again, this time moving rather than filling.' },
+    { slug: 'logistic-map', why: 'A sharp threshold in a simple random-free rule, and its own universal numbers.' },
   ],
 }

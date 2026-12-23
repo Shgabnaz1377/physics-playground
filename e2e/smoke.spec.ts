@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -458,4 +458,23 @@ test('synchronisation: critical coupling, theory and a synchronised cluster', as
   await expect(readouts).toContainText('Kc = 2/πg(0) = 0.637')
   await page.getByRole('button', { name: 'Scramble phases' }).click()
   await expect(page).toHaveURL(/dist=uniform/)
+})
+
+test('percolation: spanning appears with p, and sampled thresholds approach p_c', async ({ page }) => {
+  await page.goto('/sim/percolation?p=0.3&L=64')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('spanning: no')
+  await page.getByLabel('Occupation probability p').fill('1')
+  await expect(readouts).toContainText('spanning: yes')
+  await expect(readouts).toContainText('clusters 1,')
+  // Thresholds are sampled while it runs; with hundreds of samples the mean is near 0.5927.
+  await expect
+    .poll(async () => Number((await readouts.innerText()).match(/threshold from (\d+) samples/)?.[1] ?? 0), { timeout: 15_000 })
+    .toBeGreaterThan(300)
+  const mean = Number((await readouts.innerText()).match(/samples: (0\.\d{4})/)![1])
+  expect(Math.abs(mean - 0.5927)).toBeLessThan(0.01)
+  await page.getByLabel('Lattice', { exact: true }).selectOption('triangular')
+  await expect(readouts).toContainText('pc = 0.5')
+  await page.getByRole('button', { name: 'New random lattice' }).click()
+  await expect(page).toHaveURL(/seed=2/)
 })
