@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -225,7 +225,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(5)
+  await expect(cards).toHaveCount(6)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -656,4 +656,16 @@ test('traffic: perfect drivers flow freely, dawdling ones jam', async ({ page })
   await expect
     .poll(async () => Number((await readouts.innerText()).match(/stopped (\d+)%/)?.[1] ?? 0), { timeout: 15_000 })
     .toBeGreaterThan(10)
+})
+
+test('bands: gaps, decay inside a gap, metal or insulator', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/bands?V0=20&b=0.25&E=4.2&electrons=1')
+  await expect(readouts).toContainText('in band 1')
+  await expect(readouts).toContainText('metal')
+  await page.goto('/sim/bands?V0=20&b=0.25&E=9&electrons=2')
+  await expect(readouts).toContainText('in a gap')
+  await expect(readouts).toContainText('insulator')
+  await page.goto('/sim/bands?V0=0&E=8')
+  await expect(readouts).toContainText('no gaps')
 })
