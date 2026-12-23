@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
 import TexMath from '@/components/TexMath.vue'
@@ -325,6 +326,7 @@ const kinds = { barrier: 'Rectangular barrier', double: 'Double barrier (resonan
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Quantum tunnelling"
     lede="A Gaussian wave packet meets a barrier it classically could not cross. Part of it tunnels through. The measured fraction is compared with the exact transmission probability."
     :fps="fps"

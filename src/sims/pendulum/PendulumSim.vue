@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ToggleControl from '@/components/ToggleControl.vue'
 import LinePlot, { type PlotSeries } from '@/components/LinePlot.vue'
@@ -179,6 +180,7 @@ function sci(x: number): string {
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Double pendulum"
     lede="Two copies of a double pendulum, started a hair apart. RK4 keeps the energy almost exactly constant, yet the trajectories separate exponentially: deterministic chaos."
     :fps="fps"

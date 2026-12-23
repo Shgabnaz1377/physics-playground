@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
 import LinePlot, { type PlotSeries, type RefLine } from '@/components/LinePlot.vue'
@@ -268,6 +269,7 @@ function refLines(): RefLine[] {
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="2D Ising model"
     lede="Metropolis Monte Carlo on a periodic square lattice, running in a Web Worker. Cool it through Tc ≈ 2.269 and watch domains form and magnetisation appear."
     :fps="fps"

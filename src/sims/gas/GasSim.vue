@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, shallowRef, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ToggleControl from '@/components/ToggleControl.vue'
 import LinePlot, { type PlotSeries } from '@/components/LinePlot.vue'
@@ -199,6 +200,7 @@ const series: PlotSeries[] = [
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Lennard-Jones gas"
     lede="Molecular dynamics of a 2D Lennard-Jones fluid with velocity Verlet and a cell list. Starting from a lattice, the speeds relax to the Maxwell–Boltzmann distribution."
     :fps="fps"

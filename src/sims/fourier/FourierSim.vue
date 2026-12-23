@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
 import ToggleControl from '@/components/ToggleControl.vue'
@@ -172,6 +173,7 @@ const refLines = computed<RefLine[]>(() => [{ y: Math.max(currentError.value, 1e
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Fourier epicycles"
     lede="Any closed curve is a sum of rotating circles. Pick a shape or draw your own, then change how many terms of its Fourier series are kept."
     :fps="fps"

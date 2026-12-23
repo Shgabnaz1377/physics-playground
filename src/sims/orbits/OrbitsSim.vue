@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
+import { experiments } from './experiments'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
 import ToggleControl from '@/components/ToggleControl.vue'
@@ -223,6 +224,7 @@ const trojanStable = computed(() => mu.value < ROUTH_LIMIT)
 <template>
   <SimLayout
     v-model:running="running"
+    :experiments="experiments"
     title="Gravity and orbits"
     lede="Planets, a three-body dance and Trojan asteroids under Newtonian gravity. Swap the integrator and watch which ones keep energy in check over many orbits."
     :fps="fps"

@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import TryThis, { type Experiment } from './TryThis.vue'
 
 defineProps<{
   title: string
   lede: string
   fps?: number
+  /** Guided experiments: links that load a configuration worth looking at. */
+  experiments?: Experiment[]
 }>()
 
 const running = defineModel<boolean>('running', { required: true })
@@ -116,6 +119,8 @@ onBeforeUnmount(() => {
         <p class="keys"><kbd>Space</kbd> play/pause · <kbd>R</kbd> reset</p>
       </aside>
     </div>
+
+    <TryThis v-if="experiments?.length" :items="experiments" />
 
     <section v-if="$slots.explainer" class="explainer" aria-labelledby="physics-heading">
       <h2 id="physics-heading">The physics</h2>
