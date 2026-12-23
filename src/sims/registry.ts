@@ -44,6 +44,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./fourier/FourierSim.vue'),
     thumb: () => import('./fourier/thumb'),
   },
+  'quantum-tunnelling': {
+    load: () => import('./quantum/QuantumSim.vue'),
+    thumb: () => import('./quantum/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

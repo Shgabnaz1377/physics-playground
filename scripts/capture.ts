@@ -3,6 +3,7 @@
  *
  *   npm run build && npm run capture            # everything
  *   npm run capture -- fourier ising             # only files whose name contains a filter
+ *   CHROME_PATH=/path/to/chrome npm run capture  # use an installed Chromium
  *
  * Starts `vite preview`, drives each page with Playwright and writes PNG/GIF
  * files to docs/media/. Everything shown in the README comes from this script,
@@ -59,6 +60,7 @@ const stills: Still[] = [
   { file: 'lennard-jones.png', path: '/sim/lennard-jones', theme: 'dark', wait: 10 },
   { file: 'optimizers.png', path: '/sim/optimizers', theme: 'light', wait: 10 },
   { file: 'fourier.png', path: '/sim/fourier?shape=star&terms=40', theme: 'dark', wait: 5.6 },
+  { file: 'quantum-tunnelling.png', path: '/sim/quantum-tunnelling?potential=double&k0=1.1&sigma=10&speed=6', theme: 'dark', wait: 3.2 },
 ]
 
 const clips: Clip[] = [
@@ -66,6 +68,7 @@ const clips: Clip[] = [
   { file: 'double-pendulum.gif', path: '/sim/double-pendulum', theme: 'dark', warmup: 1, frames: 60, intervalMs: 60, width: 420 },
   { file: 'ising.gif', path: '/sim/ising?T=2.2&start=random&size=128', theme: 'dark', warmup: 0.5, frames: 50, intervalMs: 90, width: 360 },
   { file: 'fourier.gif', path: '/sim/fourier?terms=30&speed=0.4', theme: 'light', warmup: 0.5, frames: 60, intervalMs: 50, width: 420 },
+  { file: 'quantum-tunnelling.gif', path: '/sim/quantum-tunnelling?speed=5', theme: 'dark', warmup: 0.3, frames: 60, intervalMs: 60, width: 420 },
 ]
 
 async function waitForServer(url: string, timeoutMs = 30_000) {
@@ -147,7 +150,8 @@ async function main() {
   })
   try {
     await waitForServer(BASE)
-    const browser = await chromium.launch()
+    // CHROME_PATH lets the script use an already-installed Chromium instead of Playwright's download.
+    const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined })
     const context = await browser.newContext({ viewport: { width: 1360, height: 860 }, deviceScaleFactor: 1 })
     console.log('stills:')
     for (const s of stills.filter((x) => wanted(x.file))) {
