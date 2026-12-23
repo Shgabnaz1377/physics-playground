@@ -49,6 +49,7 @@ All images and animations in this README were captured from the running app by
 | 29 | [Electromagnetic induction: a falling magnet](#29-electromagnetic-induction-a-falling-magnet) | Dipole flux through coaxial loops, Faraday EMF, Lenz drag on the magnet integrated with RK4; a tube as a stack of rings | Flux equals the integrated dipole field, mechanical energy lost equals Joule heat to 1e-6, the two EMF pulses' areas equal the flux linked, free fall with an open circuit, copper-tube terminal speed Mg/K within 0.2 % |
 | 30 | [Light and radio waves: Maxwell's equations](#30-light-and-radio-waves-maxwells-equations) | 2D FDTD (Yee) for E_z, H_x, H_y with dielectrics, conductors and a matched absorbing frame | Discrete energy conserved to 1e-10, cavity frequency from the Yee dispersion relation, c/n speed, Fresnel and metal reflection, absorbing frame, waveguide cut-off, phased-array steering within 3° |
 | 31 | [Spin resonance: Rabi, Ramsey and the echo](#31-spin-resonance-rabi-ramsey-and-the-echo) | Bloch equations in the rotating frame, exact rotations with exact T1/T2 relaxation (Strang splitting), an ensemble with Gaussian inhomogeneous broadening | Rabi's formula to 1e-10, π and 2π pulses, T1/T2 decay, the driven-damped steady state, Ramsey fringes, Gaussian dephasing, full refocusing and the e^(−2τ/T2) echo |
+| 32 | [Neural network: learning a boundary](#32-neural-network-learning-a-boundary) | A small multilayer perceptron (tanh or ReLU, sigmoid output) trained by backpropagation and Adam on cross-entropy with L2 decay | Every gradient component against finite differences, XOR needs a hidden layer, squared inputs make circles linearly separable, the spiral is learned, weight decay shrinks the weights |
 
 ### 1. Wave interference
 
@@ -514,6 +515,20 @@ at 2τ, with the echo height measured against e^(−2τ/T2). The sphere turns by
 
 ![The spin echo: the ensemble's coherence collapsing and reviving](docs/media/spin.png)
 
+### 32. Neural network: learning a boundary
+
+<img src="docs/media/neural-network.gif" alt="The decision boundary of a small neural network curling into a spiral as it trains" width="320" align="right" />
+
+A small neural network learns, live, to separate two classes of points: spirals, a circle in a ring,
+XOR, or two moons. You choose the inputs (x, y, optionally x², y², xy), the depth, the width, the
+activation, the learning rate and the weight decay. The decision boundary is drawn by marching squares,
+and each hidden neuron appears in the network diagram as a tiny map of its own output. Training and test
+loss are plotted side by side, so overfitting shows up as the two curves separating.
+
+<br clear="right" />
+
+![A two-layer network that has learned the two spirals, with each neuron's output map](docs/media/neural-network.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -585,6 +600,7 @@ src/
     induction.ts      dipole flux, Faraday EMF, Lenz drag and a magnet falling through coils and tubes
     maxwell.ts        2D FDTD (Yee) solver for Maxwell's equations with materials and an absorbing frame
     bloch.ts          Bloch equations with relaxation, pulse sequences and inhomogeneous ensembles
+    mlp.ts            a multilayer perceptron with backpropagation, Adam, weight decay and toy datasets
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -624,7 +640,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **256 unit tests** in 39 files (`tests/`), covering the numerical cores and the shared libraries.
+- **262 unit tests** in 40 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -716,7 +732,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - spin: Rabi's formula to 1e-10 on and off resonance with |M| = 1; π and 2π pulses; exact T1 and T2
     decay; the steady state of the driven, damped Bloch equations; Ramsey fringes as cos²(Δτ/2);
     Gaussian dephasing, full refocusing at 2τ, and an echo reduced by exactly e^(−2τ/T2).
-- **171 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - neural network: every backpropagated gradient component matches central differences (tanh and
+    ReLU, with and without squared inputs); one hidden layer solves XOR where logistic regression
+    stays below 70 %; squared inputs make the circles separable; two layers learn the spiral; L2
+    weight decay shrinks the weights.
+- **176 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

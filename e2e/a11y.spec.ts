@@ -34,6 +34,7 @@ const PAGES = [
   '/sim/induction',
   '/sim/em-waves',
   '/sim/spin',
+  '/sim/neural-network',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

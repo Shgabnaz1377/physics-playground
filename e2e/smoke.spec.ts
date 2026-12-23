@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -603,4 +603,18 @@ test('spin: the echo comes back as large as e^(−2τ/T2), and Rabi’s limit is
 
   await page.goto('/sim/spin?mode=rabi&rabi=1&detuning=1')
   await expect(readouts).toContainText('Ω²/(Ω² + Δ²) = 50.0%')
+})
+
+test('neural-network: a straight line fails on the circles, squared inputs fix it, and training learns the spiral', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  const testAcc = async () => Number((await readouts.innerText()).match(/test ([\d.]+)%/)?.[1] ?? NaN)
+  await page.goto('/sim/neural-network?dataset=circles&layers=0&features=xy2&lr=0.1&speed=20')
+  await expect.poll(testAcc, { timeout: 15_000 }).toBeGreaterThan(95)
+  await page.goto('/sim/neural-network?dataset=circles&layers=0&speed=20')
+  await expect(readouts).toContainText('3 parameters')
+  await page.waitForTimeout(2000)
+  expect(await testAcc()).toBeLessThan(75)
+  await page.goto('/sim/neural-network?speed=20')
+  await expect(readouts).toContainText('105 parameters')
+  await expect.poll(testAcc, { timeout: 25_000 }).toBeGreaterThan(90)
 })
