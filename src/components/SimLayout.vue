@@ -34,6 +34,22 @@ async function copyLink() {
 }
 
 const stage = ref<HTMLElement | null>(null)
+const body = ref<HTMLElement | null>(null)
+
+// Full screen shows the simulation and its controls, for projectors and classrooms.
+const canFullscreen = typeof document !== 'undefined' && !!document.fullscreenEnabled
+const isFullscreen = ref(false)
+function onFullscreenChange() {
+  isFullscreen.value = document.fullscreenElement === body.value && !!body.value
+}
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else await body.value?.requestFullscreen()
+  } catch {
+    // Refused (e.g. an iframe without allow="fullscreen"): stay as we are.
+  }
+}
 
 /**
  * Download the main canvas as a PNG. Low-resolution canvases (the Ising lattice is drawn at one
@@ -80,12 +96,20 @@ function onKey(e: KeyboardEvent) {
   } else if (e.key === 'r' || e.key === 'R') {
     e.preventDefault()
     emit('reset')
+  } else if ((e.key === 'f' || e.key === 'F') && canFullscreen) {
+    e.preventDefault()
+    void toggleFullscreen()
   }
 }
 
-onMounted(() => window.addEventListener('keydown', onKey))
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+  document.addEventListener('fullscreenchange', onFullscreenChange)
+})
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
+  document.removeEventListener('fullscreenchange', onFullscreenChange)
+  if (isFullscreen.value) void document.exitFullscreen().catch(() => {})
   clearTimeout(copiedTimer)
 })
 </script>
@@ -116,11 +140,20 @@ onBeforeUnmount(() => {
           <button type="button" class="btn" @click="copyLink">{{ copied ? 'Link copied' : 'Copy link' }}</button>
           <button type="button" class="btn" @click="saveImage">Save image</button>
         </template>
+        <button
+          v-if="canFullscreen"
+          type="button"
+          class="btn"
+          aria-keyshortcuts="F"
+          @click="toggleFullscreen"
+        >
+          {{ isFullscreen ? 'Exit full screen' : 'Full screen' }}
+        </button>
         <span class="fps mono" aria-hidden="true">{{ running && fps ? `${fps} fps` : 'paused' }}</span>
       </div>
     </header>
 
-    <div class="body">
+    <div ref="body" class="body">
       <section ref="stage" class="stage" aria-label="Simulation view">
         <slot />
         <div v-if="$slots.readouts" class="readouts" aria-live="off">
@@ -132,7 +165,14 @@ onBeforeUnmount(() => {
         <div class="controls">
           <slot name="controls" />
         </div>
-        <p class="keys"><kbd>Space</kbd> play/pause · <kbd>R</kbd> reset</p>
+        <p class="keys">
+          <kbd>Space</kbd> play/pause · <kbd>R</kbd> reset<template v-if="canFullscreen"> · <kbd>F</kbd> full screen</template>
+        </p>
+        <div v-if="isFullscreen" class="fs-transport">
+          <button type="button" class="btn primary" @click="running = !running">{{ running ? 'Pause' : 'Play' }}</button>
+          <button type="button" class="btn" @click="emit('reset')">Reset</button>
+          <button type="button" class="btn" @click="toggleFullscreen">Exit full screen</button>
+        </div>
       </aside>
     </div>
 
@@ -194,6 +234,21 @@ h1 {
   .body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+.body:fullscreen {
+  padding: 1.25rem;
+  background: var(--bg);
+  overflow: auto;
+  align-content: start;
+}
+.body:fullscreen .stage :deep(canvas.main) {
+  max-height: 78vh;
+}
+.fs-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 .stage {
   display: grid;

@@ -267,3 +267,14 @@ test('each simulation links to related ones', async ({ page }) => {
   await expect(page).toHaveURL(/\/sim\/heat$/)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
+
+test('full screen shows the simulation with its controls, and F toggles it', async ({ page }) => {
+  await page.goto('/sim/wave')
+  await page.getByRole('button', { name: 'Full screen' }).click()
+  await expect.poll(() => page.evaluate('document.fullscreenElement?.className ?? ""')).toContain('body')
+  await expect(page.getByRole('slider').first()).toBeVisible()
+  await page.getByRole('complementary', { name: 'Parameters' }).getByRole('button', { name: 'Exit full screen' }).click()
+  await expect.poll(() => page.evaluate('document.fullscreenElement === null')).toBe(true)
+  await page.keyboard.press('f')
+  await expect.poll(() => page.evaluate('document.fullscreenElement !== null')).toBe(true)
+})

@@ -10,7 +10,7 @@ const code = computed(() => {
   const url = new URL(route.fullPath, window.location.origin)
   url.searchParams.set('embed', '1')
   const title = document.title.replace(/ · .*$/, '')
-  return `<iframe src="${url.toString()}" title="${title} simulation" width="100%" height="720" style="border:0;border-radius:12px" loading="lazy" allow="clipboard-write"></iframe>`
+  return `<iframe src="${url.toString()}" title="${title} simulation" width="100%" height="720" style="border:0;border-radius:12px" loading="lazy" allow="clipboard-write; fullscreen"></iframe>`
 })
 
 async function copy() {
