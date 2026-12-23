@@ -86,9 +86,16 @@ export const simMeta: SimMeta[] = [
     topics: ['chaos', 'strange attractor', 'Lyapunov exponent'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'coupled-oscillators',
+    title: 'Coupled oscillators and FPUT',
+    tagline: 'Normal modes of a chain of springs, dispersion, and the Fermi–Pasta–Ulam–Tsingou recurrence.',
+    topics: ['normal modes', 'nonlinear dynamics', 'FPUT'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics and the Lorenz attractor. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor and the FPUT chain of springs. Every numerical core is unit-tested against theory.'
