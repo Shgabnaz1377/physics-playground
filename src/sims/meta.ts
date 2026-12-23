@@ -268,6 +268,13 @@ export const simMeta: SimMeta[] = [
     topics: ['band structure', 'Bloch waves', 'metals and insulators'],
     area: 'Quantum',
   },
+  {
+    slug: 'mcmc',
+    title: 'Markov chain Monte Carlo',
+    tagline: 'Sample a banana, a ring or two separate peaks with Metropolis random walks and Hamiltonian Monte Carlo: acceptance rates, traces and effective sample size.',
+    topics: ['MCMC', 'Bayesian sampling', 'Hamiltonian Monte Carlo'],
+    area: 'Maths & ML',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

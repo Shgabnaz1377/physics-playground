@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -668,4 +668,17 @@ test('bands: gaps, decay inside a gap, metal or insulator', async ({ page }) => 
   await expect(readouts).toContainText('insulator')
   await page.goto('/sim/bands?V0=0&E=8')
   await expect(readouts).toContainText('no gaps')
+})
+
+test('mcmc: chains recover the mean, and HMC mixes better than Metropolis', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  const ess = async () => Number((await readouts.innerText()).match(/effective samples (\d+)/)?.[1] ?? NaN)
+  await page.goto('/sim/mcmc?target=gaussian&method=metropolis&step=0.4&speed=400')
+  await expect(readouts).toContainText(/steps \d{4,}/, { timeout: 20_000 })
+  const slow = await ess()
+  await page.goto('/sim/mcmc?target=gaussian&method=hmc&eps=0.15&L=12&speed=400')
+  await expect(readouts).toContainText(/steps \d{4,}/, { timeout: 20_000 })
+  const meanX = Number((await readouts.innerText()).match(/mean \((-?[\d.]+)/)![1])
+  expect(Math.abs(meanX)).toBeLessThan(0.35)
+  expect(await ess()).toBeGreaterThan(2 * slow)
 })

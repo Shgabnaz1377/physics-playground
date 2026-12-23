@@ -54,6 +54,7 @@ All images and animations in this README were captured from the running app by
 | 34 | [Sandpile: self-organised criticality](#34-sandpile-self-organised-criticality) | The Bak–Tang–Wiesenfeld sandpile with a stack-based (and resumable) toppling, the parallel rule for comparison, and the sandpile group | Grain conservation, sequential and parallel toppling agree exactly (Dhar's abelian property), D4 symmetry of a single-site pile, e + e = e for the identity, mean height near 17/8 and an avalanche exponent between 1.0 and 1.4 |
 | 35 | [Traffic jams from nowhere](#35-traffic-jams-from-nowhere) | The Nagel–Schreckenberg cellular automaton on a ring road, with a space–time diagram and a simulated flow–density curve | No car lost or overlapping, the exact flow min(ρ·vmax, 1 − ρ) without dawdling, lower and earlier-peaking flow with it, jams moving backwards |
 | 36 | [Electrons in a crystal: energy bands](#36-electrons-in-a-crystal-energy-bands) | The Kronig–Penney model solved with 2 × 2 transfer matrices: bands and gaps, Bloch waves that travel or die out, and metals versus insulators | det M = 1, the free-electron limit, weak-barrier gaps of 2\|V_n\|, narrowing to a single well's bound state, the Bloch phase per cell, the decay in a gap, the metal–insulator rule |
+| 37 | [Markov chain Monte Carlo](#37-markov-chain-monte-carlo) | Metropolis random walks and Hamiltonian Monte Carlo on a banana, a ring, a narrow ridge and two separate modes, with acceptance rate, trace and effective sample size | Gradients against finite differences, correct means and variances from both samplers, reversible leapfrog with ε² energy error, HMC mixing at least 5× better on the ridge, effective sample size of i.i.d. and AR(1) series |
 
 ### 1. Wave interference
 
@@ -596,6 +597,20 @@ half-filled band makes a metal and a full one an insulator.
 
 ![The crystal with a Bloch wave, and the band diagram with the Fermi level](docs/media/bands.png)
 
+### 37. Markov chain Monte Carlo
+
+<img src="docs/media/mcmc.gif" alt="Hamiltonian Monte Carlo trajectories filling in a banana-shaped distribution" width="320" align="right" />
+
+How to sample a distribution known only point by point. A Metropolis random walk accepts or rejects
+each step and slowly fills in the shape; Hamiltonian Monte Carlo gives the point momentum and lets it
+roll along the distribution, so each proposal travels far and is still accepted. The page shows
+rejected proposals, leapfrog trajectories, the trace of x and the effective sample size per 1000
+steps, on a banana, a ring, a narrow correlated ridge and two separate modes.
+
+<br clear="right" />
+
+![HMC samples on the banana distribution, with the latest leapfrog trajectory](docs/media/mcmc.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -644,6 +659,7 @@ src/
     optim.ts          loss surfaces, SGD / momentum / RMSProp / Adam
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
+    mcmc.ts           Metropolis and Hamiltonian Monte Carlo, leapfrog, effective sample size
     bands.ts          Kronig–Penney bands, Bloch waves, gaps and the Fermi level
     orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
     lorenz.ts         Lorenz system, point clouds, fixed points, Hopf value, Lyapunov exponent
@@ -711,7 +727,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **289 unit tests** in 44 files (`tests/`), covering the numerical cores and the shared libraries.
+- **295 unit tests** in 45 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -821,7 +837,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     the folded parabola; weak barriers open gaps within 15% of 2|V_n|; tall barriers shrink the lowest
     band onto a single well's bound state; Bloch waves gain e^{ik} per cell and decay by |λ| in a gap;
     one electron per cell makes a metal and two an insulator.
-- **196 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - mcmc: gradients match finite differences; Metropolis recovers a correlated Gaussian's means,
+    variances and covariance; HMC recovers the banana's; leapfrog is reversible and its energy error
+    falls as ε²; HMC's effective sample size beats Metropolis's by over 5× on a narrow ridge; the
+    effective sample size is about n for i.i.d. draws and gives τ ≈ 19 for an AR(1) series with φ = 0.9.
+- **201 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

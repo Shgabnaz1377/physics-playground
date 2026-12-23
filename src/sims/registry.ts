@@ -160,6 +160,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./bands/BandsSim.vue'),
     thumb: () => import('./bands/thumb'),
   },
+  'mcmc': {
+    load: () => import('./mcmc/McmcSim.vue'),
+    thumb: () => import('./mcmc/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
