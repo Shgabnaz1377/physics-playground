@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Interactive physics and data simulations that run entirely in the browser: waves, chaos, a phase
-transition, diffusion, molecular dynamics, optimisation and Fourier series. Every parameter is a
+transition, diffusion, molecular dynamics, optimisation, Fourier series and quantum tunnelling. Every parameter is a
 slider, every configuration is a shareable link, and every numerical core is a plain TypeScript
 module with unit tests that check it against the physics it claims to model.
 
@@ -24,6 +24,7 @@ All images and animations in this README were captured from the running app by
 | 5 | [Lennard-Jones gas](#5-lennard-jones-gas) | Velocity Verlet, cell list | F = −dU/dr, cell list = brute force, momentum, energy, Maxwell–Boltzmann |
 | 6 | [Optimizer race](#6-optimizer-race) | SGD, momentum, RMSProp, Adam | Hand-computed update steps, gradients, convergence behaviour |
 | 7 | [Fourier epicycles](#7-fourier-epicycles) | DFT of a closed curve | Exact reconstruction, Parseval, truncation error |
+| 8 | [Quantum tunnelling](#8-quantum-tunnelling) | 1D Schrödinger, Crank–Nicolson | Unitarity, energy, free spreading, closed-form T(E), simulated T vs exact within 1 % |
 
 ### 1. Wave interference
 
@@ -124,6 +125,27 @@ this matches the measured error exactly.
 
 ![Fourier epicycles tracing a star with 40 terms](docs/media/fourier.png)
 
+### 8. Quantum tunnelling
+
+<img src="docs/media/quantum-tunnelling.gif" alt="A wave packet splitting at a barrier" width="320" align="right" />
+
+The time-dependent Schrödinger equation `i ψ_t = −½ ψ_xx + V(x) ψ` (ħ = m = 1) on 6144 grid points,
+stepped with Crank–Nicolson: one tridiagonal solve per step, unconditionally stable and exactly unitary.
+A Gaussian packet meets a rectangular barrier, a double barrier, a step or a square well. The
+|ψ|² curve is coloured by the phase of ψ, so the de Broglie wavelength is visible as stripes.
+
+Complex absorbing layers at both ends remove outgoing waves, and the probability they remove is
+counted exactly (the scheme's norm loss per step is `2Δt Σ W|ψ̄|² Δx`), so transmitted + reflected +
+remaining adds up to 1 to about 1e-13. The plot under the field shows the exact plane-wave T(E) from
+transfer matrices, the packet's energy distribution, the predicted packet transmission
+`∫ T(k²/2) |φ(k)|² dk` and, once the packet has scattered, the measured value. With two barriers the
+resonant-tunnelling peaks appear, and a packet tuned to one builds up a quasi-bound state between them.
+Click the plot to choose the packet energy.
+
+<br clear="right" />
+
+![Packet at a double-barrier resonance, with the transmission curve](docs/media/quantum-tunnelling.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -157,10 +179,13 @@ src/
     lj.ts             Lennard-Jones MD: Verlet, cell list, thermostat, Maxwell-Boltzmann
     optim.ts          loss surfaces, SGD / momentum / RMSProp / Adam
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
+    quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
-  sims/registry.ts    Gallery order, lazy-loaded components and thumbnails
+  sims/meta.ts        Gallery order, titles and taglines (plain data, also read by the build)
+  sims/registry.ts    Lazy-loaded components and thumbnails for each entry in meta.ts
+build/                Vite plugin: per-page HTML with social-preview tags, sitemap.xml, robots.txt
   components/         SimLayout, LinePlot, controls, KaTeX renderer, thumbnails
   composables/        animation loop, URL-backed params, canvas sizing, theme
   lib/                param parsing, colormaps, seeded PRNG, rolling series
@@ -193,7 +218,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **81 unit tests** in 11 files (`tests/`), covering the numerical cores and the shared libraries.
+- **101 unit tests** in 13 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -207,17 +232,23 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     speed histogram matches Maxwell–Boltzmann within 0.03 total variation.
   - optimizers: hand-computed momentum, RMSProp and Adam steps (including bias correction).
   - Fourier: Parseval, and the truncation error equals its prediction for 1 to 81 terms.
-- **13 end-to-end tests** (`e2e/`): every page renders, animates and logs **nothing** to the browser
-  console. Keyboard shortcuts, URL round-trips, clamping of bad URLs, the theme toggle and the 404 page
-  are covered too.
+  - quantum: norm and ⟨H⟩ conserved to 1e-12; a free packet spreads as σ√(1 + (t/2σ²)²) within 0.3 %;
+    transfer-matrix T(E) equals the closed forms for a barrier and a step, and reaches 1 at resonances;
+    simulated packets through a barrier, well, step and double barrier transmit the predicted fraction
+    to within 1 %.
+- **26 end-to-end tests** (`e2e/`): every page renders, animates and logs **nothing** to the browser
+  console, and no page scrolls sideways on a 390 px phone screen. Keyboard shortcuts, URL round-trips,
+  clamping of bad URLs, the theme toggle, per-page meta tags and the 404 page are covered too.
 - **CI** (GitHub Actions) runs ESLint, `vue-tsc`, Vitest and a production build on every push and pull
   request, plus the Playwright suite in a parallel job.
 
 ## Deployment
 
-`npm run build` produces a fully static site in `dist/`. `vercel.json` rewrites deep links such as
-`/sim/ising?T=2.27` to `index.html`, so the app can be served from Vercel or any static host with an
-SPA fallback.
+`npm run build` produces a fully static site in `dist/`, including one HTML file per simulation
+(`dist/sim/<slug>.html`) carrying that page's title, description, canonical URL and Open Graph image,
+so shared links preview correctly without JavaScript. `vercel.json` serves those with `cleanUrls` and
+rewrites anything else to `index.html`, so the app works on Vercel or any static host with an SPA
+fallback.
 
 ## License
 

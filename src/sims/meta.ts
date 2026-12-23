@@ -53,6 +53,12 @@ export const simMeta: SimMeta[] = [
     tagline: 'Draw any closed curve and rebuild it from rotating circles; watch the error fall.',
     topics: ['Fourier series', 'DFT', 'Parseval'],
   },
+  {
+    slug: 'quantum-tunnelling',
+    title: 'Quantum tunnelling',
+    tagline: 'A wave packet tunnels through barriers; the transmitted fraction matches the exact T(E).',
+    topics: ['quantum mechanics', 'Crank–Nicolson', 'resonance'],
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
