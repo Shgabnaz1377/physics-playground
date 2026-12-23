@@ -35,6 +35,7 @@ All images and animations in this README were captured from the running app by
 | 15 | [Logistic map](#15-logistic-map-the-road-to-chaos) | Exact iteration, density-shaded bifurcation diagram, Newton's method for superstable cycles | Fixed point and λ = ln\|2 − r\|, doublings at 3 and 1 + √6, Feigenbaum δ to 2·10⁻⁴, λ = ln 2 and the arcsine density at r = 4, period-3 window |
 | 16 | [Electric fields](#16-electric-fields-and-equipotentials) | RK4 field-line tracing, marching-squares equipotentials, velocity Verlet with adaptive steps | Coulomb and E = −∇V, Gauss's law on spheres, dipole 1/r³, lines along E ending on the opposite charge, contours |
 | 17 | [Charged particles in magnetic fields](#17-charged-particles-in-magnetic-fields) | Boris pusher, periodic box, guiding-centre tracking | Larmor circle closes after 2π/ω_c, exact speed conservation at any step, E × B drift for three q/m, energy with both fields, grad-B drift to 5 % with opposite signs |
+| 18 | [Doppler effect and sonic booms](#18-doppler-effect-and-sonic-booms) | Exact wavefront geometry, retarded time by bisection, arrival counting | f/(1 ∓ M) by counting arrivals, the formula at the retarded time off-axis, falling pitch, Mach cone sin α = 1/M, boom where cos θ = 1/M |
 
 ### 1. Wave interference
 
@@ -290,6 +291,20 @@ and with the grad-B formula. Press and drag to launch a particle with that veloc
 
 ![Ions and electrons drifting in opposite directions in a magnetic field that grows downwards](docs/media/magnetic-fields.png)
 
+### 18. Doppler effect and sonic booms
+
+<img src="docs/media/doppler.gif" alt="Wavefronts bunching up ahead of a moving source" width="320" align="right" />
+
+A source moving at Mach M emits circular wavefronts, each centred where it left. A draggable microphone
+counts the wavefronts reaching it and plots the heard frequency against the Doppler formula at the
+retarded time. In the app at M = 0.5 the two agree to three decimals. Past M = 1 the Mach cone appears
+with sin α = 1/M, and the microphone flashes when the boom reaches it. An optional sound plays the
+heard pitch.
+
+<br clear="right" />
+
+![The Mach cone of a supersonic source at M = 1.6](docs/media/doppler.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -347,6 +362,7 @@ src/
     logistic.ts       logistic map: orbits, periods, Lyapunov exponent, superstable cycles, bifurcation density
     electro.ts        point-charge fields and potentials, Gauss flux, field-line tracing, marching squares
     lorentz.ts        Boris pusher for the Lorentz force, Larmor radius, cyclotron period, E × B and grad-B drifts
+    doppler.ts        moving-source wavefronts, arrival times, retarded time, Doppler formula, Mach angle
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -386,7 +402,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **174 unit tests** in 25 files (`tests/`), covering the numerical cores and the shared libraries.
+- **178 unit tests** in 26 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -433,7 +449,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - magnetic fields: the Larmor circle of radius mv/qB that closes after one cyclotron period; speed
     conserved to rounding with a step of 0.7; the E × B drift E/B for q/m = 1, −1 and 3; energy with
     both fields; the grad-B drift within 5 % and opposite for opposite charges.
-- **100 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - Doppler: heard frequency f/(1 − M) ahead and f/(1 + M) behind by counting arrivals; the formula at
+    the retarded time matches the counted rate off the axis; pitch falls steadily as the source passes;
+    every wavefront is tangent to the cone with sin α = 1/M; the boom comes from cos θ = 1/M.
+- **105 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
