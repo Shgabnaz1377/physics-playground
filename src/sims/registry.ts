@@ -140,6 +140,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./spin/SpinSim.vue'),
     thumb: () => import('./spin/thumb'),
   },
+  'neural-network': {
+    load: () => import('./neural/NeuralSim.vue'),
+    thumb: () => import('./neural/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

@@ -40,6 +40,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'orbits', why: 'The same velocity Verlet integrator, applied to gravity.' },
   ],
   'optimizers': [
+    { slug: 'neural-network', why: 'Adam at work: training a real neural network, with its loss falling live.' },
     { slug: 'random-walks', why: 'Stochastic gradient descent adds a random walk to the downhill drift.' },
     { slug: 'fourier', why: 'More applied mathematics: approximating a curve with a few terms.' },
   ],
@@ -174,5 +175,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-states', why: 'Wavefunctions in a well: superpositions of many levels rather than two.' },
     { slug: 'resonance', why: 'A classical driven oscillator: resonance, detuning and damping again.' },
     { slug: 'spinning', why: 'Classical spinning bodies: precession and Euler’s equations.' },
+  ],
+  'neural-network': [
+    { slug: 'optimizers', why: 'How Adam, momentum and plain gradient descent find their way down a loss surface.' },
+    { slug: 'ising', why: 'Many simple units interacting: the physics that inspired early neural networks.' },
+    { slug: 'fourier', why: 'Another way to build a complicated function out of simple pieces.' },
   ],
 }

@@ -233,6 +233,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Bloch sphere', 'NMR and MRI', 'qubits'],
     area: 'Quantum',
   },
+  {
+    slug: 'neural-network',
+    title: 'Neural network: learning a boundary',
+    tagline: 'A small neural network learns to separate spirals, rings and XOR live: watch the boundary bend, see what each neuron detects, and make it overfit.',
+    topics: ['neural networks', 'backpropagation', 'overfitting'],
+    area: 'Maths & ML',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
