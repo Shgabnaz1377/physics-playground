@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {

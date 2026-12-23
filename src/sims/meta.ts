@@ -93,9 +93,16 @@ export const simMeta: SimMeta[] = [
     topics: ['normal modes', 'nonlinear dynamics', 'FPUT'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'random-walks',
+    title: 'Random walks and diffusion',
+    tagline: "Thousands of walkers obey Einstein's ⟨r²⟩ = 4Dt and the central limit theorem, until Lévy flights break it.",
+    topics: ['Brownian motion', 'central limit theorem', 'Lévy flights'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor and the FPUT chain of springs. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs and random walks. Every numerical core is unit-tested against theory.'

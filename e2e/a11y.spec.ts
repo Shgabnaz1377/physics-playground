@@ -14,6 +14,7 @@ const PAGES = [
   '/sim/orbits',
   '/sim/lorenz',
   '/sim/coupled-oscillators',
+  '/sim/random-walks',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
