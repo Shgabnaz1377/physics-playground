@@ -178,6 +178,9 @@ L4, shown in the frame co-rotating with its planet. Raise the planet's mass rati
 - **Embeddable.** Every page has an "Embed this simulation" box with an `<iframe>` snippet for the
   current settings. With `?embed=1` the page drops the site header, explanations and experiments and
   keeps the simulation, its controls and an "Open full page" link.
+- **Works offline and installs as an app.** A service worker generated at build time precaches every
+  page and asset (about 1 MB), so after one visit the whole site runs without a network. Pages are
+  fetched network-first, so a new deploy shows up as soon as you are back online.
 - **Play, pause, reset, copy link, save image** on every page, with `Space` and `R` shortcuts that are ignored while
   you are typing in a control.
 - **60 fps**: grid fields are written straight into `ImageData` through packed RGBA lookup tables, the
@@ -214,8 +217,8 @@ src/
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
   sims/meta.ts        Gallery order, titles and taglines (plain data, also read by the build)
   sims/registry.ts    Lazy-loaded components and thumbnails for each entry in meta.ts
-build/                Vite plugins: per-page HTML with social-preview tags, sitemap.xml and
-                      robots.txt; KaTeX rendered at build time so its JavaScript never ships
+build/                Vite plugins: per-page HTML with social-preview tags, sitemap.xml,
+                      robots.txt and the offline service worker; KaTeX rendered at build time
   components/         SimLayout, LinePlot, controls, KaTeX renderer, thumbnails
   composables/        animation loop, URL-backed params, canvas sizing, theme
   lib/                param parsing, colormaps, seeded PRNG, rolling series
@@ -248,7 +251,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **116 unit tests** in 15 files (`tests/`), covering the numerical cores and the shared libraries.
+- **119 unit tests** in 16 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -270,7 +273,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     leapfrog conserves momentum and angular momentum to 1e-12 and keeps its energy error bounded over
     300 orbits while Euler and RK4 drift; the figure-eight returns to its start after T = 6.3259 and
     its bodies trade places every T/3; Trojans stay near L4 below Routh's limit and escape above it.
-- **55 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **56 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags and the 404
