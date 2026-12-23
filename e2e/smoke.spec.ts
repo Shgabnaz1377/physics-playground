@@ -86,3 +86,49 @@ test('unknown routes show the not-found page', async ({ page }) => {
   await page.goto('/sim/does-not-exist')
   await expect(page.getByRole('heading', { name: 'Nothing here' })).toBeVisible()
 })
+
+test.describe('on a phone-sized screen', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+  for (const path of ['/', ...SIMS.map((s) => `/sim/${s}`)]) {
+    test(`${path} does not scroll sideways`, async ({ page }) => {
+      await page.goto(path)
+      await page.waitForTimeout(300)
+      const overflow = await page.evaluate(
+        'document.documentElement.scrollWidth - document.documentElement.clientWidth',
+      )
+      expect(overflow).toBeLessThanOrEqual(0)
+    })
+  }
+})
+
+test('each simulation is served with its own title and preview tags before any script runs', async ({
+  request,
+}) => {
+  for (const slug of SIMS) {
+    const html = await (await request.get(`/sim/${slug}`)).text()
+    expect(html).toMatch(/<title>[^<]+ · Physics Playground<\/title>/)
+    expect(html).toContain(`<link rel="canonical" href="https://physics-playground-shabnaz.vercel.app/sim/${slug}" />`)
+    expect(html).toContain(`/og/${slug}.jpg`)
+    const image = await request.get(`/og/${slug}.jpg`)
+    expect(image.ok()).toBe(true)
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  for (const slug of SIMS) expect(sitemap).toContain(`/sim/${slug}</loc>`)
+})
+
+test('the saved theme is applied before the app boots', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('pp-theme', 'dark'))
+  await page.route('**/assets/index-*.js', (route) => route.abort())
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})
+
+test('in-app navigation keeps the title and canonical link in step', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: /Heat diffusion/ }).click()
+  await expect(page).toHaveTitle('Heat diffusion · Physics Playground')
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://physics-playground-shabnaz.vercel.app/sim/heat',
+  )
+})

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import katex from 'katex'
+// Loaded with the first simulation page instead of on the gallery, which shows no maths.
+import 'katex/dist/katex.min.css'
 
 const props = withDefaults(defineProps<{ expr: string; display?: boolean }>(), {
   display: false,
