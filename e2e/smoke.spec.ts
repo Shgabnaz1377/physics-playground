@@ -180,3 +180,21 @@ test('the embed code points at the current settings', async ({ page }) => {
   expect(code).toContain('/sim/wave?wavelength=20&embed=1')
   expect(code).toMatch(/^<iframe src="http:\/\/localhost:\d+\/sim\/wave\?wavelength=20&embed=1"/)
 })
+
+test('works offline after the first visit', async ({ page, context }) => {
+  await page.goto('/')
+  // Wait until the worker has finished precaching (it activates only after install succeeds)
+  // and controls the page. Passed as a string because e2e code is type-checked without DOM types.
+  await page.evaluate(`(async () => {
+    await navigator.serviceWorker.ready
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }))
+    }
+  })()`)
+  await context.setOffline(true)
+  await page.goto('/sim/quantum-tunnelling')
+  await expect(page.locator('canvas.main')).toBeVisible()
+  await expect(page.locator('.katex').first()).toBeVisible()
+  await expect(page.locator('.fps')).toHaveText(/\d+ fps/, { timeout: 5000 })
+  await context.setOffline(false)
+})
