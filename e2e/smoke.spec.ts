@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -225,7 +225,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(2)
+  await expect(cards).toHaveCount(3)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -384,4 +384,19 @@ test('canvas controls work from the keyboard on the field and Doppler pages', as
   await page.getByRole('img', { name: /Wavefronts/ }).focus()
   await page.keyboard.press('Shift+ArrowRight')
   await expect(page).toHaveURL(/ox=5/)
+})
+
+test('hydrogen: quantum numbers stay legal and the readouts follow them', async ({ page }) => {
+  await page.goto('/sim/hydrogen?n=3&l=2&m=-2')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('3dxy')
+  await expect(readouts).toContainText('−1.512 eV')
+  await expect(readouts).toContainText('⟨r⟩ = 10.5 a₀')
+  // Lowering n clamps l and m with it.
+  await page.getByLabel('Principal quantum number n').fill('1')
+  await expect(readouts).toContainText('1s')
+  await expect(page).toHaveURL(/l=0/)
+  await expect(readouts).toContainText('nodes: 0 radial, 0 angular')
+  await page.getByLabel('View', { exact: true }).selectOption('slice')
+  await expect(page.getByRole('img', { name: /1s orbital .* Slice through the nucleus/ })).toBeVisible()
 })

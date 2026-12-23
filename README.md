@@ -36,6 +36,7 @@ All images and animations in this README were captured from the running app by
 | 16 | [Electric fields](#16-electric-fields-and-equipotentials) | RK4 field-line tracing, marching-squares equipotentials, velocity Verlet with adaptive steps | Coulomb and E = −∇V, Gauss's law on spheres, dipole 1/r³, lines along E ending on the opposite charge, contours |
 | 17 | [Charged particles in magnetic fields](#17-charged-particles-in-magnetic-fields) | Boris pusher, periodic box, guiding-centre tracking | Larmor circle closes after 2π/ω_c, exact speed conservation at any step, E × B drift for three q/m, energy with both fields, grad-B drift to 5 % with opposite signs |
 | 18 | [Doppler effect and sonic booms](#18-doppler-effect-and-sonic-booms) | Exact wavefront geometry, retarded time by bisection, arrival counting | f/(1 ∓ M) by counting arrivals, the formula at the retarded time off-axis, falling pitch, Mach cone sin α = 1/M, boom where cos θ = 1/M |
+| 19 | [Hydrogen atom orbitals](#19-hydrogen-atom-orbitals) | Laguerre radial functions, real spherical harmonics, inverse-CDF and rejection sampling of \|ψ\|² | Normalisation, ⟨r⟩ = (3n² − l(l+1))/2, n − l − 1 radial nodes, orthonormal harmonics, chemistry orientation of p and d orbitals |
 
 ### 1. Wave interference
 
@@ -305,6 +306,21 @@ heard pitch.
 
 ![The Mach cone of a supersonic source at M = 1.6](docs/media/doppler.png)
 
+### 19. Hydrogen atom orbitals
+
+<img src="docs/media/hydrogen.gif" alt="A rotating cloud of points sampled from a 4d hydrogen orbital" width="320" align="right" />
+
+The exact eigenstates ψ_nlm of the electron in hydrogen, for n up to 5. The 3D view is a cloud of points
+sampled from |ψ|²: the radius from the radial distribution r²R², the direction by rejection against
+|Y_lm|², each point coloured by the sign of ψ. The slice view shows ψ itself on the x–z or x–y plane.
+A side panel plots the radial probability with ⟨r⟩ marked, and the readouts give the orbital name,
+the energy −13.6/n² eV and the radial and angular node counts. Out-of-range l and m are clamped as n
+changes.
+
+<br clear="right" />
+
+![The 3d xz orbital as a point cloud with its radial probability](docs/media/hydrogen.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -363,6 +379,7 @@ src/
     electro.ts        point-charge fields and potentials, Gauss flux, field-line tracing, marching squares
     lorentz.ts        Boris pusher for the Lorentz force, Larmor radius, cyclotron period, E × B and grad-B drifts
     doppler.ts        moving-source wavefronts, arrival times, retarded time, Doppler formula, Mach angle
+    hydrogen.ts       hydrogen eigenstates: Laguerre radial functions, real spherical harmonics, |ψ|² sampling
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -402,7 +419,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **178 unit tests** in 26 files (`tests/`), covering the numerical cores and the shared libraries.
+- **183 unit tests** in 27 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -452,7 +469,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - Doppler: heard frequency f/(1 − M) ahead and f/(1 + M) behind by counting arrivals; the formula at
     the retarded time matches the counted rate off the axis; pitch falls steadily as the source passes;
     every wavefront is tangent to the cone with sin α = 1/M; the boom comes from cos θ = 1/M.
-- **106 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - hydrogen: every R_nl normalised with ⟨r⟩ = (3n² − l(l+1))/2 and n − l − 1 nodes, matching the
+    closed forms for 1s and 2p; orthogonal radial functions; orthonormal real harmonics; p_x points
+    along +x; the sampled cloud has the right ⟨r⟩ and ⟨cos²θ⟩ = 3/5 for 3p_z.
+- **111 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

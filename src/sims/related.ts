@@ -47,6 +47,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-states', why: 'A quantum harmonic oscillator: the same ω₀, with discrete energy levels.' },
   ],
   'quantum-states': [
+    { slug: 'hydrogen', why: 'Stationary states in three dimensions: the 1/r potential gives the atomic orbitals.' },
     { slug: 'quantum-tunnelling', why: 'The same Schrödinger equation, solved on a grid, with barriers to tunnel through.' },
     { slug: 'coupled-oscillators', why: 'Classical normal modes: the same idea of independent frequencies adding up.' },
     { slug: 'fourier', why: 'Expanding a state in eigenstates is a Fourier series with phases that turn.' },
@@ -96,5 +97,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'heat', why: 'The heat equation solved directly, the continuum limit of these walkers.' },
     { slug: 'lennard-jones', why: 'Brownian motion emerges from molecules colliding.' },
     { slug: 'ising', why: 'More statistical physics, with interactions that cause a phase transition.' },
+  ],
+  'hydrogen': [
+    { slug: 'quantum-states', why: 'Stationary states in one dimension, and what happens when you superpose them.' },
+    { slug: 'electric-fields', why: 'The Coulomb field that binds the electron, as field lines and equipotentials.' },
+    { slug: 'orbits', why: 'The classical 1/r problem: Kepler ellipses, with their own hidden symmetry.' },
   ],
 }
