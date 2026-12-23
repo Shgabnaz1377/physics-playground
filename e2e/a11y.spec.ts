@@ -28,6 +28,7 @@ const PAGES = [
   '/sim/percolation',
   '/sim/diffraction',
   '/sim/blackbody',
+  '/sim/optics',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
