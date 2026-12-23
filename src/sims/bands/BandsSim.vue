@@ -34,7 +34,18 @@ const bandList = computed<Band[]>(() => bands(lattice.value, EMAX))
 const curves = computed(() =>
   bandList.value.map((b) => Float64Array.from({ length: K_N + 1 }, (_, i) => bandEnergy(lattice.value, b, (i / K_N) * Math.PI))),
 )
-const fermiInfo = computed(() => fermi(lattice.value, bandList.value, p.electrons))
+/** Bands far enough up to hold every electron, even above the window shown. */
+const fermiBands = computed(() => {
+  const need = Math.ceil(p.electrons / 2) + 1
+  let top = EMAX
+  let bs = bandList.value
+  while (bs.length < need && top < 1e5) {
+    top *= 2
+    bs = bands(lattice.value, top)
+  }
+  return bs
+})
+const fermiInfo = computed(() => fermi(lattice.value, fermiBands.value, p.electrons))
 const wave = computed(() => blochWave(lattice.value, p.E, CELLS, WAVE_N))
 /** Which band (1-based) the chosen energy is in, or 0 in a gap. */
 const bandOfE = computed(() => {

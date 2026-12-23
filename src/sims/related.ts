@@ -180,6 +180,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'spinning', why: 'Classical spinning bodies: precession and Euler’s equations.' },
   ],
   'neural-network': [
+    { slug: 'mcmc', why: 'Sampling instead of optimising: how Bayesian models explore all the parameters that fit.' },
     { slug: 'optimizers', why: 'How Adam, momentum and plain gradient descent find their way down a loss surface.' },
     { slug: 'ising', why: 'Many simple units interacting: the physics that inspired early neural networks.' },
     { slug: 'fourier', why: 'Another way to build a complicated function out of simple pieces.' },
@@ -203,5 +204,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-tunnelling', why: 'One barrier instead of a row of them: a wave packet tunnelling and reflecting.' },
     { slug: 'quantum-states', why: 'Bound states of a single well, which the bands narrow towards when barriers are tall.' },
     { slug: 'fourier', why: 'The gaps are set by the Fourier components of the periodic potential.' },
+  ],
+  'mcmc': [
+    { slug: 'ising', why: 'The Metropolis rule at work in physics: flipping spins at a temperature.' },
+    { slug: 'random-walks', why: 'A plain random walk, with no accept-or-reject rule steering it.' },
+    { slug: 'optimizers', why: 'Following the gradient downhill to the peak instead of sampling the whole shape.' },
   ],
 }
