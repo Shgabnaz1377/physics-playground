@@ -1,4 +1,4 @@
-import { reactive, watch } from 'vue'
+import { onBeforeUnmount, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   defaults,
@@ -43,6 +43,9 @@ export function useUrlParams<S extends ParamSpecs>(specs: S) {
       if (!same) Object.assign(values, next)
     },
   )
+
+  // A write still pending when the page is left would land on the next page's URL.
+  onBeforeUnmount(() => clearTimeout(timer))
 
   function resetParams() {
     Object.assign(values, defaults(specs))

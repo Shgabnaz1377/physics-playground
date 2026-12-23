@@ -198,3 +198,13 @@ test('works offline after the first visit', async ({ page, context }) => {
   await expect(page.locator('.fps')).toHaveText(/\d+ fps/, { timeout: 5000 })
   await context.setOffline(false)
 })
+
+test('leaving a page right after moving a slider does not carry its settings to the next page', async ({ page }) => {
+  await page.goto('/sim/ising')
+  const slider = page.getByLabel('Temperature T')
+  await slider.focus()
+  await slider.press('ArrowLeft')
+  await page.getByRole('link', { name: '← All simulations' }).click()
+  await page.waitForTimeout(400)
+  await expect(page).toHaveURL(/\/$/)
+})
