@@ -142,6 +142,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Doppler effect', 'Mach cone', 'sound'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'hydrogen',
+    title: 'Hydrogen atom orbitals',
+    tagline: 'The s, p, d and f orbitals as clouds sampled from |ψ|², with their nodes, signs and radial probability. Turn them in 3D.',
+    topics: ['atomic orbitals', 'spherical harmonics', 'quantum numbers'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

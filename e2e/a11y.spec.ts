@@ -21,6 +21,7 @@ const PAGES = [
   '/sim/electric-fields',
   '/sim/magnetic-fields',
   '/sim/doppler',
+  '/sim/hydrogen',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

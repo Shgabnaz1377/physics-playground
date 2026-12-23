@@ -88,6 +88,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./doppler/DopplerSim.vue'),
     thumb: () => import('./doppler/thumb'),
   },
+  'hydrogen': {
+    load: () => import('./hydrogen/HydrogenSim.vue'),
+    thumb: () => import('./hydrogen/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
