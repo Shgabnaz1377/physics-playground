@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+const PAGES = [
+  '/',
+  '/sim/wave',
+  '/sim/double-pendulum',
+  '/sim/ising',
+  '/sim/heat',
+  '/sim/lennard-jones',
+  '/sim/optimizers',
+  '/sim/fourier',
+  '/sim/quantum-tunnelling',
+]
+
+// Automated WCAG 2.1 AA checks (axe-core) on every page, in both themes.
+for (const theme of ['light', 'dark'] as const) {
+  for (const path of PAGES) {
+    test(`${path} has no axe violations in the ${theme} theme`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem('pp-theme', t), theme)
+      await page.goto(path)
+      await page.waitForTimeout(300)
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze()
+      expect(
+        violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+      ).toEqual([])
+    })
+  }
+}
