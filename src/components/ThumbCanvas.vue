@@ -45,10 +45,9 @@ onMounted(async () => {
   const w = Math.max(1, size.width)
   const h = Math.max(1, size.height)
   thumb = mod.createThumb(w, h)
-  if (reducedMotion) {
-    // Show a representative still: advance a couple of simulated seconds once.
-    for (let i = 0; i < 120; i++) thumb.step(1 / 60)
-  }
+  // Advance a couple of simulated seconds before the first paint, so a card never shows an empty
+  // starting state (a single dot, no trails). With reduced motion this is also the still it keeps.
+  for (let i = 0; i < 120; i++) thumb.step(1 / 60)
   paint()
   observer = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting
