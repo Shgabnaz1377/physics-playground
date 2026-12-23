@@ -41,6 +41,7 @@ All images and animations in this README were captured from the running app by
 | 21 | [Special relativity: spacetime diagrams](#21-special-relativity-spacetime-diagrams) | Exact Lorentz boosts of worldlines and events, proper time along paths, light signals found by bisection | Invariant interval, rapidity addition, time dilation, length contraction, simultaneity frames, the twin paradox's ages and Doppler-shifted flash rates |
 | 22 | [Synchronisation: the Kuramoto model](#22-synchronisation-the-kuramoto-model) | Mean-field RK4 for N phase oscillators, quantile-placed frequencies, self-consistency solved by bisection | K_c = 2/πg(0), r = √(1 − 2γ/K) for a Lorentzian, the Gaussian self-consistent r, which oscillators lock, full sync of identical oscillators |
 | 23 | [Percolation](#23-percolation) | Union–find cluster labelling on square and triangular lattices, Newman–Ziff threshold sampling | Agreement with a flood fill, monotone spanning, p_c within 0.01 of 0.5927 (square) and ½ (triangular), χ peaking near p_c |
+| 24 | [Diffraction and interference](#24-diffraction-and-interference) | 2D FFT of the aperture, rescaled per wavelength; laser or white light | FFT against a direct DFT and Parseval, sinc² to 1e-3, missing orders, grating zeros at λ/Nd, Airy ring at 1.22 λ/D |
 
 ### 1. Wave interference
 
@@ -388,6 +389,21 @@ against 0.592746 from the literature. On the triangular lattice the samples cent
 
 ![The spanning cluster on a 256 × 256 lattice at p = 0.59](docs/media/percolation.png)
 
+### 24. Diffraction and interference
+
+<img src="docs/media/diffraction.gif" alt="A double-slit pattern changing colour and spacing as the laser wavelength sweeps from violet to red" width="320" align="right" />
+
+Fraunhofer diffraction from a single slit, a double slit, a grating of up to 20 slits, a round hole or
+a square hole. The aperture is a 512 × 512 grid of 10 µm cells, and one 2D FFT gives its far-field
+pattern for every wavelength at once, because changing λ only rescales the angles. Laser light shows
+one colour; white light adds 16 wavelengths, so a grating spreads its orders into spectra. A profile
+across the centre is drawn over the textbook formula (sinc², cos², the grating array factor or the Airy
+pattern), and the readouts give where the zeros and orders land on a screen 1 m away.
+
+<br clear="right" />
+
+![White light through an 8-slit grating: a white central peak and spectra on either side](docs/media/diffraction.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -451,6 +467,7 @@ src/
     relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
     kuramoto.ts       Kuramoto oscillators: mean-field RK4, quantile frequencies, critical coupling, steady r
     percolation.ts    union–find clusters on square and triangular lattices, Newman–Ziff thresholds
+    diffraction.ts    apertures on a grid, far field by 2D FFT, sinc², grating and Airy formulas
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -460,7 +477,7 @@ build/                Vite plugins: per-page HTML with social-preview tags, site
                       robots.txt and the offline service worker; KaTeX rendered at build time
   components/         SimLayout, LinePlot, controls, KaTeX renderer, thumbnails
   composables/        animation loop, URL-backed params, canvas sizing, theme
-  lib/                param parsing, colormaps, seeded PRNG, rolling series
+  lib/                param parsing, colormaps, seeded PRNG, rolling series, FFT
 tests/                Vitest unit tests for every numerical core
 e2e/                  Playwright smoke tests against the production build
 scripts/capture.ts    Regenerates every screenshot and GIF in docs/media
@@ -490,7 +507,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **206 unit tests** in 31 files (`tests/`), covering the numerical cores and the shared libraries.
+- **211 unit tests** in 32 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -557,7 +574,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - percolation: union–find agrees with a flood fill on both lattices at four p; spanning never breaks
     as sites are added; 200 Newman–Ziff samples at L = 64 give p_c within 0.01 of 0.5927 and ½; the
     mean finite cluster size peaks within 0.04 of p_c.
-- **131 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - diffraction: the FFT matches a direct DFT, keeps Parseval's theorem and inverts; a single slit
+    follows sinc² to 1e-3 with a first side lobe of 4.7 %; double-slit dark fringes and missing orders;
+    a grating's first order and its zero at λ/Nd; the Airy dark ring within 2 % of 1.22 λ/D.
+- **136 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

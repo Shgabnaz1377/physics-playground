@@ -108,6 +108,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./percolation/PercolationSim.vue'),
     thumb: () => import('./percolation/thumb'),
   },
+  'diffraction': {
+    load: () => import('./diffraction/DiffractionSim.vue'),
+    thumb: () => import('./diffraction/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

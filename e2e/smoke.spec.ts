@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -477,4 +477,22 @@ test('percolation: spanning appears with p, and sampled thresholds approach p_c'
   await expect(readouts).toContainText('pc = 0.5')
   await page.getByRole('button', { name: 'New random lattice' }).click()
   await expect(page).toHaveURL(/seed=2/)
+})
+
+test('diffraction: feature positions follow λ/a and λ/d, and slits stay narrower than their spacing', async ({ page }) => {
+  await page.goto('/sim/diffraction?shape=double&a=60&d=300&lambda=600')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText("envelope's first zero λ/a = 10.00 mm")
+  await expect(readouts).toContainText('orders every λ/d = 2.00 mm; order 5 is missing')
+  await page.getByLabel('Aperture').selectOption('circle')
+  await expect(readouts).toContainText('first dark ring 1.22 λ/D = 12.20 mm')
+  // A slit wider than the spacing is pulled back.
+  await page.goto('/sim/diffraction?shape=grating&a=400&d=200&slits=6')
+  await expect(page).toHaveURL(/a=180/)
+  await page.getByLabel('Light', { exact: true }).selectOption('white')
+  await expect(readouts).toContainText('400–700 nm')
+  // The sweep moves the laser wavelength.
+  await page.goto('/sim/diffraction?lambda=500')
+  await page.getByLabel('Sweep the wavelength').check()
+  await expect(readouts).not.toContainText('λ = 500 nm', { timeout: 5_000 })
 })
