@@ -208,3 +208,12 @@ test('leaving a page right after moving a slider does not carry its settings to 
   await page.waitForTimeout(400)
   await expect(page).toHaveURL(/\/$/)
 })
+
+test('the optimizer start point can be moved with the keyboard', async ({ page }) => {
+  await page.goto('/sim/optimizers')
+  const surface = page.locator('canvas.main')
+  await surface.focus()
+  await surface.press('ArrowRight')
+  await expect(page).toHaveURL(/[?&]sx=0\.\d+/)
+  await expect(page).toHaveURL(/[?&]sy=0\.\d+/)
+})

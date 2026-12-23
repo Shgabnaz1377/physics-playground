@@ -293,7 +293,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - Lorenz: zero velocity at the origin and C±; ρ_H = 24.7368; a tetrahedron's volume shrinks at
     rate σ + 1 + β; decay for ρ < 1 and convergence to C± at ρ = 15; λ between 0.86 and 0.95 on the
     classic attractor and negative at ρ = 15; a 1e-6 ball spreads by more than a factor 1e6.
-- **60 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **62 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags and the 404

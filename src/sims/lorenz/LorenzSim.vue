@@ -288,4 +288,9 @@ const regime = computed(() => {
   max-height: 600px;
   cursor: grab;
 }
+@media (max-width: 600px) {
+  .lorenz {
+    aspect-ratio: 1 / 1;
+  }
+}
 </style>
