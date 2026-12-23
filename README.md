@@ -37,6 +37,7 @@ All images and animations in this README were captured from the running app by
 | 17 | [Charged particles in magnetic fields](#17-charged-particles-in-magnetic-fields) | Boris pusher, periodic box, guiding-centre tracking | Larmor circle closes after 2π/ω_c, exact speed conservation at any step, E × B drift for three q/m, energy with both fields, grad-B drift to 5 % with opposite signs |
 | 18 | [Doppler effect and sonic booms](#18-doppler-effect-and-sonic-booms) | Exact wavefront geometry, retarded time by bisection, arrival counting | f/(1 ∓ M) by counting arrivals, the formula at the retarded time off-axis, falling pitch, Mach cone sin α = 1/M, boom where cos θ = 1/M |
 | 19 | [Hydrogen atom orbitals](#19-hydrogen-atom-orbitals) | Laguerre radial functions, real spherical harmonics, inverse-CDF and rejection sampling of \|ψ\|² | Normalisation, ⟨r⟩ = (3n² − l(l+1))/2, n − l − 1 radial nodes, orthonormal harmonics, chemistry orientation of p and d orbitals |
+| 20 | [Special relativity: spacetime diagrams](#20-special-relativity-spacetime-diagrams) | Exact Lorentz boosts of worldlines and events, proper time along paths, light signals found by bisection | Invariant interval, rapidity addition, time dilation, length contraction, simultaneity frames, the twin paradox's ages and Doppler-shifted flash rates |
 
 ### 1. Wave interference
 
@@ -321,6 +322,22 @@ changes.
 
 ![The 3d xz orbital as a point cloud with its radial probability](docs/media/hydrogen.png)
 
+### 20. Special relativity: spacetime diagrams
+
+<img src="docs/media/relativity.gif" alt="The twin paradox on a spacetime diagram with light signals" width="320" align="right" />
+
+A spacetime diagram with time up and light at 45°. A slider sets the observer's velocity, and the
+whole diagram glides into that frame by an exact Lorentz boost. The hyperbolas of constant interval and
+the light cone stay put. There are three scenes. In the twin paradox both twins send yearly flashes and
+clocks run along a "now" line. A train is hit by lightning at both ends. A pole goes through a barn
+that is shorter than it. In any scene you can click to place two events: the readout gives their
+interval, whether it is timelike or spacelike, and the frame in which they are simultaneous or at the
+same place.
+
+<br clear="right" />
+
+![The twin paradox seen from a frame moving at 0.3c](docs/media/relativity.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -380,6 +397,7 @@ src/
     lorentz.ts        Boris pusher for the Lorentz force, Larmor radius, cyclotron period, E × B and grad-B drifts
     doppler.ts        moving-source wavefronts, arrival times, retarded time, Doppler formula, Mach angle
     hydrogen.ts       hydrogen eigenstates: Laguerre radial functions, real spherical harmonics, |ψ|² sampling
+    relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -419,7 +437,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **183 unit tests** in 27 files (`tests/`), covering the numerical cores and the shared libraries.
+- **188 unit tests** in 28 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -472,7 +490,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - hydrogen: every R_nl normalised with ⟨r⟩ = (3n² − l(l+1))/2 and n − l − 1 nodes, matching the
     closed forms for 1s and 2p; orthogonal radial functions; orthonormal real harmonics; p_x points
     along +x; the sampled cloud has the right ⟨r⟩ and ⟨cos²θ⟩ = 3/5 for 3p_z.
-- **111 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - relativity: the interval is invariant under boosts; two boosts compose by adding rapidities; γ =
+    5/3 at 0.8c for time dilation and length contraction; the frame that makes events simultaneous;
+    timelike order never flips; twins age 10 and 8 at 0.6c, with flashes arriving every 2 years and
+    then every half year.
+- **116 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

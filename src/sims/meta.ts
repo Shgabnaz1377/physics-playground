@@ -149,6 +149,13 @@ export const simMeta: SimMeta[] = [
     topics: ['atomic orbitals', 'spherical harmonics', 'quantum numbers'],
     area: 'Quantum',
   },
+  {
+    slug: 'relativity',
+    title: 'Special relativity: spacetime diagrams',
+    tagline: 'Boost the observer and watch spacetime shear: the twin paradox, lightning on a train and a pole in a barn, with invariant intervals.',
+    topics: ['special relativity', 'Lorentz transformation', 'twin paradox'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

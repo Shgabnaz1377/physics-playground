@@ -63,6 +63,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'lorenz', why: 'Chaotic three-body orbits have positive Lyapunov exponents too.' },
   ],
   'doppler': [
+    { slug: 'relativity', why: 'The relativistic Doppler factor, seen in the twin paradox as the rate of incoming flashes.' },
     { slug: 'wave', why: 'Wavefronts from still sources: interference and diffraction on a grid.' },
     { slug: 'resonance', why: 'Frequency from the source side: what a driven system does at each pitch.' },
     { slug: 'fourier', why: 'A pitch is one frequency; Fourier series build any periodic sound from them.' },
@@ -102,5 +103,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-states', why: 'Stationary states in one dimension, and what happens when you superpose them.' },
     { slug: 'electric-fields', why: 'The Coulomb field that binds the electron, as field lines and equipotentials.' },
     { slug: 'orbits', why: 'The classical 1/r problem: Kepler ellipses, with their own hidden symmetry.' },
+  ],
+  'relativity': [
+    { slug: 'doppler', why: 'The classical Doppler effect and the Mach cone, for sound instead of light.' },
+    { slug: 'magnetic-fields', why: 'E × B drift: in the frame moving with it the electric field disappears, a Lorentz boost of the fields.' },
+    { slug: 'orbits', why: 'Newtonian mechanics, the limit where all speeds are much less than c.' },
   ],
 }
