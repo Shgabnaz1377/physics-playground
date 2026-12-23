@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -571,4 +571,24 @@ test('induction: pulses in a coil, a slow fall down a copper tube, energy accoun
   expect(took).toBeGreaterThan(3)
   const [lost, heat] = [...text.matchAll(/([\d.]+) mJ/g)].map((m) => Number(m[1]))
   expect(Math.abs(lost! - heat!)).toBeLessThan(0.02 * Math.max(lost!, 0.1) + 0.01)
+})
+
+test('em-waves: a phased array aims where theory says, a narrow guide cuts off, a line source falls as 1/r', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/em-waves?scene=array&elements=10&spacing=0.5&phase=90&speed=8')
+  await expect(readouts).toContainText('beam at sin θ = Δφ/(kd): 30.0°')
+  // Wait for the beam to settle within 5° of the prediction.
+  await expect
+    .poll(async () => Math.abs(Number((await readouts.innerText()).match(/brightest direction (-?[\d.]+)°/)?.[1] ?? NaN) - 30), { timeout: 20_000 })
+    .toBeLessThan(5)
+
+  await page.goto('/sim/em-waves?scene=waveguide&wavelength=16&width=6&speed=8')
+  await expect(readouts).toContainText('cut off: evanescent')
+  await page.goto('/sim/em-waves?scene=waveguide&wavelength=16&width=12&speed=8')
+  await expect(readouts).toContainText('propagates')
+
+  await page.goto('/sim/em-waves?scene=antenna&speed=8')
+  await expect
+    .poll(async () => Math.abs(Number((await readouts.innerText()).match(/measured ∝ r−([\d.]+)/)?.[1] ?? NaN) - 1), { timeout: 20_000 })
+    .toBeLessThan(0.15)
 })

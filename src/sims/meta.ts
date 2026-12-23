@@ -219,6 +219,13 @@ export const simMeta: SimMeta[] = [
     topics: ['induction', 'Lenz’s law', 'eddy currents'],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'em-waves',
+    title: "Light and radio waves: Maxwell's equations",
+    tagline: 'Maxwell’s equations on a grid: steer a beam with a phased array, find a waveguide’s cut-off, focus light with a lens, block it with a cage of bars.',
+    topics: ['Maxwell’s equations', 'FDTD', 'antennas'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
