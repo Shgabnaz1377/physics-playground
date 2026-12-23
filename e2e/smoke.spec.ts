@@ -217,3 +217,28 @@ test('the optimizer start point can be moved with the keyboard', async ({ page }
   await expect(page).toHaveURL(/[?&]sx=0\.\d+/)
   await expect(page).toHaveURL(/[?&]sy=0\.\d+/)
 })
+
+test('gallery filters by subject and search, and keeps the filter in the URL', async ({ page }) => {
+  await page.goto('/')
+  const cards = page.getByRole('list', { name: 'Simulations' }).locator(':scope > li')
+  await expect(cards).toHaveCount(SIMS.length)
+
+  await page.getByRole('button', { name: /^Quantum/ }).click()
+  await expect(page).toHaveURL(/area=Quantum/)
+  await expect(cards).toHaveCount(1)
+  await expect(cards.first()).toContainText('tunnelling')
+
+  await page.getByRole('button', { name: /^All/ }).click()
+  await page.getByRole('searchbox', { name: 'Search simulations' }).fill('verlet')
+  await expect(page).toHaveURL(/q=verlet/)
+  await expect(cards.first()).toBeVisible()
+  expect(await cards.count()).toBeLessThan(SIMS.length)
+
+  await page.getByRole('searchbox', { name: 'Search simulations' }).fill('zzzz')
+  await expect(cards).toHaveCount(0)
+  await page.getByRole('button', { name: 'Show all' }).click()
+  await expect(cards).toHaveCount(SIMS.length)
+
+  await page.goto('/?area=Mechanics%20%26%20chaos')
+  await expect(cards).toHaveCount(3)
+})
