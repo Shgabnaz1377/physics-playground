@@ -100,9 +100,16 @@ export const simMeta: SimMeta[] = [
     topics: ['Brownian motion', 'central limit theorem', 'Lévy flights'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'quantum-states',
+    title: 'Quantum states and revivals',
+    tagline: 'Coherent and squeezed states in a harmonic well; a packet in a box that falls apart and reassembles at t = 4π.',
+    topics: ['eigenstates', 'coherent state', 'quantum revival'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs and random walks. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks and quantum revivals. Every numerical core is unit-tested against theory.'
