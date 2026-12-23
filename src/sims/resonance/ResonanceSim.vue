@@ -222,9 +222,11 @@ function draw() {
   c.font = '12px system-ui, sans-serif'
   c.textBaseline = 'top'
   c.fillText('ω₀', X(OMEGA0) + 4, y0 + 4)
-  c.fillText(`ω = ${W_MIN}`, x0, y0 + 4)
+  c.fillText(`${W_MIN}`, x0, y0 + 4)
   c.textAlign = 'right'
   c.fillText(`${W_MAX}`, x1, y0 + 4)
+  c.textAlign = 'center'
+  c.fillText('drive ω →', (X(OMEGA0) + x1) / 2, y0 + 4)
   c.textAlign = 'left'
   c.textBaseline = 'bottom'
   c.fillText(p.beta > 0 ? 'amplitude (line: linear theory, β = 0)' : 'amplitude (line: theory)', x0 + 6, y1 + 14)
