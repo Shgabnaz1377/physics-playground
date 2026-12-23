@@ -164,6 +164,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./mcmc/McmcSim.vue'),
     thumb: () => import('./mcmc/thumb'),
   },
+  'currents': {
+    load: () => import('./currents/CurrentsSim.vue'),
+    thumb: () => import('./currents/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

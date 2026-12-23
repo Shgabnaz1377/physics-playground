@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -681,4 +681,21 @@ test('mcmc: chains recover the mean, and HMC mixes better than Metropolis', asyn
   const meanX = Number((await readouts.innerText()).match(/mean \((-?[\d.]+)/)![1])
   expect(Math.abs(meanX)).toBeLessThan(0.35)
   expect(await ess()).toBeGreaterThan(2 * slow)
+})
+
+test('currents: formulas at the centre and Ampère\'s law', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  const pair = async (re: RegExp) => {
+    const m = (await readouts.innerText()).match(re)!
+    return [Number(m[1]), Number(m[2])]
+  }
+  await page.goto('/sim/currents?scene=helmholtz&spacing=1&I=1')
+  await expect(readouts).toContainText('formula')
+  const [hc, hf] = await pair(/μ0I\/R: ([\d.]+) computed, ([\d.]+) formula/)
+  expect(Math.abs(hc - hf)).toBeLessThan(0.002)
+  await page.goto('/sim/currents?scene=two-wires&ampere=1&r=0.8')
+  await expect(readouts).toContainText('current inside')
+  const [a, inside] = await pair(/∮B·dl = (-?[\d.]+), μ0 × current inside = (-?[\d.]+)/)
+  expect(Math.abs(a - inside)).toBeLessThan(0.01)
+  await expect(readouts).toContainText('attracting')
 })
