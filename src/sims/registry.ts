@@ -124,6 +124,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./spinning/SpinningSim.vue'),
     thumb: () => import('./spinning/thumb'),
   },
+  'heat-engine': {
+    load: () => import('./engine/EngineSim.vue'),
+    thumb: () => import('./engine/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

@@ -205,6 +205,13 @@ export const simMeta: SimMeta[] = [
     topics: ['rigid bodies', 'Euler equations', 'stability'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'heat-engine',
+    title: 'Heat engine: the Carnot cycle',
+    tagline: 'A gas of particles, a piston and two heat baths. Measure work, heat and efficiency, and see why nothing beats 1 − Tc/Th.',
+    topics: ['thermodynamics', 'Carnot cycle', 'ideal gas'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
