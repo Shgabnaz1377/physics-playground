@@ -215,4 +215,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'magnetic-fields', why: 'What these fields do to moving charges: circles, drifts and magnetic mirrors.' },
     { slug: 'induction', why: 'Change the field through a coil and a voltage appears: Faraday and Lenz.' },
   ],
+  'drum': [
+    { slug: 'coupled-oscillators', why: 'Normal modes in one dimension: a chain whose overtones are close to harmonic.' },
+    { slug: 'wave', why: 'The same wave equation, on an open surface instead of a drum skin.' },
+    { slug: 'fourier', why: 'Splitting a shape into modes is a Fourier series, with Bessel functions in place of sines.' },
+  ],
 }

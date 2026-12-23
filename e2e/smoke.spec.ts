@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -698,4 +698,15 @@ test('currents: formulas at the centre and Ampère\'s law', async ({ page }) => 
   const [a, inside] = await pair(/∮B·dl = (-?[\d.]+), μ0 × current inside = (-?[\d.]+)/)
   expect(Math.abs(a - inside)).toBeLessThan(0.01)
   await expect(readouts).toContainText('attracting')
+})
+
+test('drum: a centre strike excites only round modes; single modes report their ratio', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/drum?view=strike&r0=0&sound=0')
+  await expect(readouts).toContainText('only round modes')
+  await page.goto('/sim/drum?view=strike&r0=0.7&sound=0')
+  await expect(readouts).toContainText('(1,1)')
+  await expect(readouts).not.toContainText('only round modes')
+  await page.goto('/sim/drum?view=mode&m=1&n=1&sound=0')
+  await expect(readouts).toContainText('1.593 × the fundamental')
 })
