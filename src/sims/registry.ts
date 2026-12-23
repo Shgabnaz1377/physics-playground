@@ -1,5 +1,6 @@
 import type { Component } from 'vue'
 import type { CanvasColors } from '@/composables/useTheme'
+import { simMeta, type SimMeta } from './meta'
 
 /** A tiny, cheap version of a simulation that animates in a gallery card. */
 export interface Thumb {
@@ -9,74 +10,48 @@ export interface Thumb {
 
 export type ThumbFactory = (width: number, height: number) => Thumb
 
-export interface SimEntry {
-  slug: string
-  title: string
-  tagline: string
-  topics: string[]
+export interface SimEntry extends SimMeta {
   load: () => Promise<{ default: Component }>
   thumb: () => Promise<{ createThumb: ThumbFactory }>
 }
 
-/** Every simulation in the gallery, in display order. */
-export const sims: SimEntry[] = [
-  {
-    slug: 'wave',
-    title: 'Wave interference',
-    tagline: 'The 2D wave equation through single and double slits, with a far-field comparison.',
-    topics: ['PDE', 'leapfrog', 'CFL'],
+const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
+  'wave': {
     load: () => import('./wave/WaveSim.vue'),
     thumb: () => import('./wave/thumb'),
   },
-  {
-    slug: 'double-pendulum',
-    title: 'Double pendulum',
-    tagline: 'RK4 integration, energy-drift readout and two nearby trajectories diverging.',
-    topics: ['ODE', 'RK4', 'chaos'],
+  'double-pendulum': {
     load: () => import('./pendulum/PendulumSim.vue'),
     thumb: () => import('./pendulum/thumb'),
   },
-  {
-    slug: 'ising',
-    title: '2D Ising model',
-    tagline: 'Metropolis Monte Carlo in a Web Worker, with a temperature scan against Onsager.',
-    topics: ['Monte Carlo', 'phase transition', 'Web Worker'],
+  'ising': {
     load: () => import('./ising/IsingSim.vue'),
     thumb: () => import('./ising/thumb'),
   },
-  {
-    slug: 'heat',
-    title: 'Heat diffusion',
-    tagline: 'Draw walls, radiators and windows; total heat is conserved when the box is closed.',
-    topics: ['PDE', 'FTCS', 'conservation'],
+  'heat': {
     load: () => import('./heat/HeatSim.vue'),
     thumb: () => import('./heat/thumb'),
   },
-  {
-    slug: 'lennard-jones',
-    title: 'Lennard-Jones gas',
-    tagline: 'Molecular dynamics with velocity Verlet; speeds relax to Maxwell–Boltzmann.',
-    topics: ['molecular dynamics', 'Verlet', 'statistical mechanics'],
+  'lennard-jones': {
     load: () => import('./gas/GasSim.vue'),
     thumb: () => import('./gas/thumb'),
   },
-  {
-    slug: 'optimizers',
-    title: 'Optimizer race',
-    tagline: 'SGD, momentum, RMSProp and Adam on Rosenbrock, saddles and multimodal surfaces.',
-    topics: ['optimisation', 'Adam', 'machine learning'],
+  'optimizers': {
     load: () => import('./optimizer/OptimizerSim.vue'),
     thumb: () => import('./optimizer/thumb'),
   },
-  {
-    slug: 'fourier',
-    title: 'Fourier epicycles',
-    tagline: 'Draw any closed curve and rebuild it from rotating circles; watch the error fall.',
-    topics: ['Fourier series', 'DFT', 'Parseval'],
+  'fourier': {
     load: () => import('./fourier/FourierSim.vue'),
     thumb: () => import('./fourier/thumb'),
   },
-]
+}
+
+/** Every simulation in the gallery, in display order. */
+export const sims: SimEntry[] = simMeta.map((m) => {
+  const l = loaders[m.slug]
+  if (!l) throw new Error(`No component registered for simulation "${m.slug}"`)
+  return { ...m, ...l }
+})
 
 export function findSim(slug: string): SimEntry | undefined {
   return sims.find((s) => s.slug === slug)

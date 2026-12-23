@@ -10,5 +10,5 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["vite.config.ts", "vitest.config.ts", "eslint.config.ts", "playwright.config.ts", "e2e/**/*.ts", "scripts/**/*.ts"]
+  "include": ["build/**/*.ts", "src/sims/meta.ts", "vite.config.ts", "vitest.config.ts", "eslint.config.ts", "playwright.config.ts", "e2e/**/*.ts", "scripts/**/*.ts"]
 }

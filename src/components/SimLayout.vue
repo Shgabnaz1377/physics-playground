@@ -102,6 +102,8 @@ onBeforeUnmount(() => {
 <style scoped>
 .sim {
   display: grid;
+  /* minmax(0, …) stops wide children (canvases, readouts) from widening the page on phones. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 .sim-head {
