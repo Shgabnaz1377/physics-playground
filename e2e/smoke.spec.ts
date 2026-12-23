@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -733,4 +733,12 @@ test('projectile: vacuum range is exact, drag shortens it and lowers the best an
   const best = Number(text.match(/best angle in air ([\d.]+)°/)![1])
   expect(best).toBeLessThan(44)
   expect(best).toBeGreaterThan(30)
+})
+
+test('kmeans: iterations lower the inertia until a run converges', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/kmeans?data=blobs&k=5&init=plusplus&rate=20')
+  await expect(readouts).toContainText(/found the best in \d+ of [1-9]\d* starts/, { timeout: 15_000 })
+  const m = (await readouts.innerText()).match(/found the best in (\d+) of (\d+)/)!
+  expect(Number(m[1])).toBeGreaterThan(0)
 })

@@ -303,6 +303,13 @@ export const simMeta: SimMeta[] = [
     topics: ['projectile motion', 'air resistance', 'terminal velocity'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'kmeans',
+    title: 'k-means clustering',
+    tagline: "Watch Lloyd's algorithm assign points and move centres, get stuck in local minima from random starts, and fix it with k-means++.",
+    topics: ['clustering', 'unsupervised learning', 'k-means++'],
+    area: 'Maths & ML',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

@@ -59,6 +59,7 @@ All images and animations in this README were captured from the running app by
 | 39 | [The sound of a drum](#39-the-sound-of-a-drum) | Bessel-function modes of a circular membrane, struck anywhere with a mallet of any width, with the spectrum and a synthesised sound | Bessel values and zeros against tables, each mode solving the wave equation and vanishing on the rim, orthogonality, projection, the centre-strike selection rule, inharmonic overtone ratios |
 | 40 | [Bell's theorem: entangled spins](#40-bells-theorem-entangled-spins) | A CHSH Bell test with random settings per pair, run on entangled singlet pairs or on a local hidden-variable model, with the correlation curve and S with its error | Both correlations by sampling, 2√2 against 2 at the CHSH angles, hidden variables never above 2 over 20 000 random settings, no signalling |
 | 41 | [Projectiles and air drag](#41-projectiles-and-air-drag) | Six real balls thrown with quadratic drag (RK4), beside the same throw in a vacuum, with terminal speed and the range against launch angle | Vacuum range, time, height and landing speed; terminal speed; shorter range and lower best angle with drag; fourth-order convergence; energy lost equals work done by drag |
+| 42 | [k-means clustering](#42-k-means-clustering) | Lloyd's algorithm step by step on five datasets, with nearest-centre regions, centre trails, the inertia per iteration and a tally of how often fresh starts find the best clustering | Inertia never rises, converged runs are fixed points, k-means++ beats random seeding, best inertia falls with k, the k = 1 case |
 
 ### 1. Wave interference
 
@@ -672,6 +673,21 @@ almost dead by its terminal speed of 6 m/s.
 
 ![A baseball's path in air and in a vacuum, with the range against launch angle](docs/media/projectile.png)
 
+### 42. k-means clustering
+
+<img src="docs/media/kmeans.gif" alt="k-means centres moving into five clusters of points" width="320" align="right" />
+
+Lloyd's algorithm one iteration at a time: each point goes to its nearest centre, then each centre
+moves to the mean of its points. The coloured cells show each centre's region, and trails show where
+the centres travelled. From random starts it often converges to a local minimum, with two centres
+sharing a blob. The page restarts automatically and keeps a tally against the best of 20 runs.
+k-means++ seeding fixes most of those starts. Long, uneven or crescent-shaped clusters show what
+k-means cannot do.
+
+<br clear="right" />
+
+![k-means on five blobs, stuck in a local minimum after a random start](docs/media/kmeans.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -721,6 +737,7 @@ src/
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
+    kmeans.ts         k-means: Lloyd's algorithm, random and k-means++ seeding, datasets
     projectile.ts     projectiles with quadratic drag (RK4), terminal speed, best launch angle
     bell.ts           Bell/CHSH tests: singlet pairs, a local hidden-variable model, tallies
     biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
@@ -792,7 +809,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **321 unit tests** in 49 files (`tests/`), covering the numerical cores and the shared libraries.
+- **326 unit tests** in 50 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -926,7 +943,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     drag cuts a baseball's range by over 30 % and moves its best angle to between 30° and 42°, lower
     still for a ping-pong ball; RK4 converges at fourth order; kinetic energy lost equals the work
     done by drag to 1 %.
-- **221 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - kmeans: every Lloyd step lowers or keeps the inertia; a converged run is a fixed point with each
+    centre at its cluster's mean; k-means++ finds the five blobs in over 80 % of starts, 30 or more
+    starts ahead of random seeding out of 200; the best inertia falls with k and is zero with one
+    centre per point; with k = 1 the centre is the mean and the inertia n times the variance.
+- **226 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

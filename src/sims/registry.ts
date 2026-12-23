@@ -180,6 +180,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./projectile/ProjectileSim.vue'),
     thumb: () => import('./projectile/thumb'),
   },
+  'kmeans': {
+    load: () => import('./kmeans/KmeansSim.vue'),
+    thumb: () => import('./kmeans/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

@@ -231,4 +231,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'double-pendulum', why: 'Another trajectory integrated step by step, where energy is conserved instead of lost.' },
     { slug: 'fluid-flow', why: 'Where drag comes from: the wake of vortices behind a body in a flow.' },
   ],
+  'kmeans': [
+    { slug: 'neural-network', why: 'Supervised learning on the same kind of 2D points: drawing a boundary from labelled examples.' },
+    { slug: 'optimizers', why: 'Another descent that can only go downhill, and so can get stuck in a local minimum.' },
+    { slug: 'mcmc', why: 'Exploring a whole landscape rather than settling in one valley.' },
+  ],
 }
