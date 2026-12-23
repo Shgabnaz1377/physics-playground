@@ -296,6 +296,13 @@ export const simMeta: SimMeta[] = [
     topics: ['entanglement', 'Bell inequality', 'CHSH'],
     area: 'Quantum',
   },
+  {
+    slug: 'projectile',
+    title: 'Projectiles and air drag',
+    tagline: 'Throw a baseball, a golf ball, a shot put or a shuttlecock: quadratic drag, terminal speed, and why the best angle is not 45°.',
+    topics: ['projectile motion', 'air resistance', 'terminal velocity'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

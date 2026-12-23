@@ -58,6 +58,7 @@ All images and animations in this README were captured from the running app by
 | 38 | [Magnetic fields of currents](#38-magnetic-fields-of-currents) | Biot–Savart fields of straight wires, a loop (exact elliptic integrals), Helmholtz and anti-Helmholtz coils and a solenoid, with field lines, a probe and a draggable Ampère loop | Elliptic integrals, wire and on-axis loop formulas, the loop against a 4000-piece Biot–Savart sum, zero divergence, Helmholtz flatness, the solenoid inside, at its ends and outside, Ampère's law, circular field lines |
 | 39 | [The sound of a drum](#39-the-sound-of-a-drum) | Bessel-function modes of a circular membrane, struck anywhere with a mallet of any width, with the spectrum and a synthesised sound | Bessel values and zeros against tables, each mode solving the wave equation and vanishing on the rim, orthogonality, projection, the centre-strike selection rule, inharmonic overtone ratios |
 | 40 | [Bell's theorem: entangled spins](#40-bells-theorem-entangled-spins) | A CHSH Bell test with random settings per pair, run on entangled singlet pairs or on a local hidden-variable model, with the correlation curve and S with its error | Both correlations by sampling, 2√2 against 2 at the CHSH angles, hidden variables never above 2 over 20 000 random settings, no signalling |
+| 41 | [Projectiles and air drag](#41-projectiles-and-air-drag) | Six real balls thrown with quadratic drag (RK4), beside the same throw in a vacuum, with terminal speed and the range against launch angle | Vacuum range, time, height and landing speed; terminal speed; shorter range and lower best angle with drag; fourth-order convergence; energy lost equals work done by drag |
 
 ### 1. Wave interference
 
@@ -657,6 +658,20 @@ source and the correlation becomes straight lines, with S stuck at 2 for any ang
 
 ![The two detectors and the measured correlations on the quantum and classical curves](docs/media/bell.png)
 
+### 41. Projectiles and air drag
+
+<img src="docs/media/projectile.gif" alt="A baseball's lopsided path through the air beside the vacuum parabola" width="320" align="right" />
+
+Throw a shot put, a baseball, a golf ball, a football, a ping-pong ball or a shuttlecock. Quadratic
+drag, ½ρC_dAv², is integrated with RK4 and flown beside the same throw in a vacuum. The path in air
+is lopsided, climbing shallowly and falling steeply. The range-against-angle plot shows the best angle
+dropping below 45°, to about 40° for a fast baseball and 25° for a shuttlecock, which is stopped
+almost dead by its terminal speed of 6 m/s.
+
+<br clear="right" />
+
+![A baseball's path in air and in a vacuum, with the range against launch angle](docs/media/projectile.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -706,6 +721,7 @@ src/
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
+    projectile.ts     projectiles with quadratic drag (RK4), terminal speed, best launch angle
     bell.ts           Bell/CHSH tests: singlet pairs, a local hidden-variable model, tallies
     biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
     mcmc.ts           Metropolis and Hamiltonian Monte Carlo, leapfrog, effective sample size
@@ -776,7 +792,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **316 unit tests** in 48 files (`tests/`), covering the numerical cores and the shared libraries.
+- **321 unit tests** in 49 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -905,7 +921,12 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     4/√n; |S| = 2√2 exactly and from 400 000 sampled pairs, against exactly 2 for hidden variables;
     20 000 random settings never take hidden variables past 2; Alice's statistics are 50/50 and do not
     depend on Bob's setting.
-- **216 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - projectile: without drag the range, flight time, height and landing speed match the textbook
+    formulas and the best angle is 45°; a ball dropped from 3 km lands at its terminal speed √(g/k);
+    drag cuts a baseball's range by over 30 % and moves its best angle to between 30° and 42°, lower
+    still for a ping-pong ball; RK4 converges at fourth order; kinetic energy lost equals the work
+    done by drag to 1 %.
+- **221 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
