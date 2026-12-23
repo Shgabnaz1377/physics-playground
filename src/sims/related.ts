@@ -14,6 +14,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'heat', why: 'Another PDE on a grid, with its own stability limit for the time step.' },
   ],
   'double-pendulum': [
+    { slug: 'resonance', why: 'One oscillator, driven: resonance, phase lag and nonlinear jumps.' },
     { slug: 'lorenz', why: 'The same sensitive dependence on initial conditions, measured by a Lyapunov exponent.' },
     { slug: 'orbits', why: 'Why symplectic integrators keep energy bounded where RK4 slowly drifts.' },
     { slug: 'coupled-oscillators', why: 'Small swings split into normal modes; large ones mix them.' },
@@ -38,6 +39,11 @@ export const related: Record<string, Relation[]> = {
   'fourier': [
     { slug: 'coupled-oscillators', why: 'Normal modes of a chain are a discrete sine series.' },
     { slug: 'wave', why: 'Any wave pattern is a sum of sinusoidal modes.' },
+  ],
+  'resonance': [
+    { slug: 'coupled-oscillators', why: 'Many oscillators coupled together: normal modes and their resonances.' },
+    { slug: 'double-pendulum', why: 'Another nonlinear oscillator, where large swings turn chaotic.' },
+    { slug: 'quantum-states', why: 'A quantum harmonic oscillator: the same ω₀, with discrete energy levels.' },
   ],
   'quantum-states': [
     { slug: 'quantum-tunnelling', why: 'The same Schrödinger equation, solved on a grid, with barriers to tunnel through.' },
