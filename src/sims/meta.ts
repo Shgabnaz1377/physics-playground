@@ -191,6 +191,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Planck', 'thermal radiation', 'photons'],
     area: 'Quantum',
   },
+  {
+    slug: 'optics',
+    title: 'Lenses and refraction',
+    tagline: 'Exact ray tracing with Snell’s law: lenses and their focal lengths, spherical and chromatic aberration, a prism’s minimum deviation and light trapped under water.',
+    topics: ['optics', 'refraction', 'lenses'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

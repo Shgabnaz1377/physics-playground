@@ -43,6 +43,7 @@ All images and animations in this README were captured from the running app by
 | 23 | [Percolation](#23-percolation) | Union–find cluster labelling on square and triangular lattices, Newman–Ziff threshold sampling | Agreement with a flood fill, monotone spanning, p_c within 0.01 of 0.5927 (square) and ½ (triangular), χ peaking near p_c |
 | 24 | [Diffraction and interference](#24-diffraction-and-interference) | 2D FFT of the aperture, rescaled per wavelength; laser or white light | FFT against a direct DFT and Parseval, sinc² to 1e-3, missing orders, grating zeros at λ/Nd, Airy ring at 1.22 λ/D |
 | 25 | [Black-body radiation](#25-black-body-radiation) | Planck spectrum with an exact photon sampler (ζ(3) mixture of gamma draws) and CIE colour | σ and b against CODATA, ∫B_λ = σT⁴/π, tabulated band fractions, Rayleigh–Jeans and Wien limits, ⟨hν⟩ = 2.701 kT, energy histograms, the Planckian locus |
+| 26 | [Lenses and refraction](#26-lenses-and-refraction) | Exact 2D ray tracing through arcs and lines with vector Snell's law, total internal reflection and Cauchy dispersion | Snell and the critical angle, thick-lens back focus to 2e-5, spherical aberration ∝ y², virtual focus, chromatic focal shift f/V, prism minimum deviation, Snell's window |
 
 ### 1. Wave interference
 
@@ -419,6 +420,22 @@ and the mean photon energy, and you can overlay the classical Rayleigh–Jeans l
 
 ![The Sun's spectrum against the classical prediction, with the visible band in colour](docs/media/blackbody.png)
 
+### 26. Lenses and refraction
+
+<img src="docs/media/optics.gif" alt="White light fanning into colours through a glass prism" width="320" align="right" />
+
+Rays traced exactly, not with the thin-lens shortcut: each one finds the next circle or line where the
+glass changes, takes the normal there and applies Snell's law in vector form, reflecting totally when
+no refracted ray exists. Four scenes: a converging or diverging thick lens with a parallel beam or a
+point source, a prism, and a source under water. Readouts compare the lensmaker focal length with
+what the rays do, measure spherical aberration and the colour spread from Cauchy dispersion, give the
+image position and magnification, the prism's deviation against 2 asin(n sin A/2) − A, and how many
+rays escape the water.
+
+<br clear="right" />
+
+![White light through a strongly curved lens: marginal rays and blue light focus first](docs/media/optics.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -484,6 +501,7 @@ src/
     percolation.ts    union–find clusters on square and triangular lattices, Newman–Ziff thresholds
     diffraction.ts    apertures on a grid, far field by 2D FFT, sinc², grating and Airy formulas
     blackbody.ts      Planck's law and its limits, band fractions, exact photon sampling, CIE colour
+    optics.ts         2D ray tracing: vector Snell's law, lenses, prisms, water, lensmaker and Cauchy
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -523,7 +541,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **219 unit tests** in 33 files (`tests/`), covering the numerical cores and the shared libraries.
+- **226 unit tests** in 34 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -596,7 +614,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - black body: σ and Wien's b from the constants; ∫B_λ dλ = σT⁴/π to 1e-5; the tabulated fractions
     below λT; the Rayleigh–Jeans and Wien limits; sampled photons with ⟨x⟩ = 2.701 and energy
     histograms matching band integrals; colours on the Planckian locus within 0.006.
-- **141 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - optics: Snell's law and the critical angle; paraxial rays meet at the thick-lens back focus to
+    2e-5 for three lenses; spherical aberration grows as y²; a diverging lens's virtual focus; blue
+    focuses before red by about f/V; prism minimum deviation to 1e-4 rad; Snell's window under water.
+- **146 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

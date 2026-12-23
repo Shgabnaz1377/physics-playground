@@ -130,6 +130,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'logistic-map', why: 'A sharp threshold in a simple random-free rule, and its own universal numbers.' },
   ],
   'diffraction': [
+    { slug: 'optics', why: 'The ray picture of light: lenses, prisms and Snell’s law.' },
     { slug: 'wave', why: 'The same interference computed in time on a grid, with the waves spreading from the slits.' },
     { slug: 'fourier', why: 'Fourier series in one dimension: the maths behind every pattern here.' },
     { slug: 'quantum-tunnelling', why: 'Matter waves diffract too: the same mathematics for electrons.' },
@@ -138,5 +139,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-states', why: 'Energy in steps again: the quantised levels of a particle in a well.' },
     { slug: 'hydrogen', why: 'Where discrete photon energies come from: the levels of the hydrogen atom.' },
     { slug: 'diffraction', why: 'The colours of light by wavelength, separated by a grating.' },
+  ],
+  'optics': [
+    { slug: 'diffraction', why: 'What rays leave out: light bending round edges, and the limit it sets on focusing.' },
+    { slug: 'wave', why: 'Waves slowing in a denser medium are why rays bend at all.' },
+    { slug: 'blackbody', why: 'Where white light comes from, and why its colours spread out in glass.' },
   ],
 }

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -510,4 +510,22 @@ test('blackbody: Wien peak, σT⁴ and the visible share follow the temperature'
   await expect(readouts).toContainText('visible < 0.1 %')
   await page.getByLabel('Show the classical prediction (Rayleigh–Jeans)').check()
   await expect(page).toHaveURL(/rj=1/)
+})
+
+test('optics: focal length, minimum deviation and the critical angle', async ({ page }) => {
+  await page.goto('/sim/optics?scene=convex&R=100&t=10&n=1.5')
+  const readouts = page.locator('.readouts')
+  // Lensmaker for a thick lens: 1/f = (n − 1)[2/R − (n − 1)d/(nR²)], so f = 101.7 mm.
+  await expect(readouts).toContainText('focal length (lensmaker) f = 101.7 mm')
+  await expect(readouts).toContainText('before the paraxial focus')
+  await page.getByLabel('Light source').selectOption('point')
+  await expect(readouts).toContainText('real image')
+  await page.getByLabel('Source distance').fill('60')
+  await expect(readouts).toContainText('virtual image')
+  await page.goto('/sim/optics?scene=prism&apex=60&n=1.6')
+  await expect(readouts).toContainText('minimum 2 asin(n sin A/2) − A = 46.26°')
+  await expect(readouts).toContainText('deviation 46.26°')
+  await page.goto('/sim/optics?scene=water&n=1.33')
+  await expect(readouts).toContainText('critical angle asin(1/n) = 48.8°')
+  await expect(readouts).toContainText('rays escape')
 })
