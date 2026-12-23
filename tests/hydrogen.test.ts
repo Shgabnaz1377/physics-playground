@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { energy, extent, legendre, meanRadius, orbitalName, psi, radial, realYlm, samplePoints } from '@/physics/hydrogen'
+import { energy, extent, radiusContaining, legendre, meanRadius, orbitalName, psi, radial, realYlm, samplePoints } from '@/physics/hydrogen'
 import { mulberry32 } from '@/lib/random'
 
 /** ∫₀^R f(r) dr by the midpoint rule. */
@@ -86,5 +86,15 @@ describe('hydrogen atom eigenstates', () => {
       c2 += (pts[k + 2]! / r) ** 2
     }
     expect(c2 / N).toBeCloseTo(0.6, 1)
+  })
+
+  it('finds the radius that holds a given probability', () => {
+    // 1s: P(r < ρ) = 1 − e^{−2ρ}(1 + 2ρ + 2ρ²), so half the probability lies inside ρ = 1.3370.
+    expect(radiusContaining(1, 0, 0.5)).toBeCloseTo(1.337, 1)
+    const p = (r: number) => 1 - Math.exp(-2 * r) * (1 + 2 * r + 2 * r * r)
+    expect(p(radiusContaining(1, 0, 0.95))).toBeCloseTo(0.95, 2)
+    // It grows with the fraction and roughly as n² for the outermost lobe.
+    expect(radiusContaining(4, 0, 0.99)).toBeGreaterThan(radiusContaining(4, 0, 0.95))
+    expect(radiusContaining(6, 0, 0.95) / radiusContaining(3, 0, 0.95)).toBeGreaterThan(3.3)
   })
 })

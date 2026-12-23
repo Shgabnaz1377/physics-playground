@@ -11,7 +11,7 @@ import { useCanvas2D } from '@/composables/useCanvas2D'
 import { useCanvasColors, useTheme } from '@/composables/useTheme'
 import { DIVERGING_DARK, DIVERGING_LIGHT, buildLut } from '@/lib/colormap'
 import { mulberry32 } from '@/lib/random'
-import { energy, extent, meanRadius, orbitalName, psi, radial, samplePoints } from '@/physics/hydrogen'
+import { energy, extent, meanRadius, radiusContaining, orbitalName, psi, radial, samplePoints } from '@/physics/hydrogen'
 import { hydrogenSpecs } from './params'
 import { experiments } from './experiments'
 
@@ -66,6 +66,8 @@ function layout() {
   return { main: { x: 0, y: 0, w, h: h - sideH }, side: { x: 12, y: h - sideH + 4, w: w - 24, h: sideH - 12 } }
 }
 
+const frame = computed(() => radiusContaining(p.n, p.l, 0.96))
+
 function draw() {
   const c = ctx.value
   if (!c) return
@@ -75,7 +77,8 @@ function draw() {
   c.fillRect(0, 0, w, h)
   if (w < 40) return
   const L = layout()
-  const R = extent(p.n, p.l) * 0.8
+  // Frame the sphere that holds 96% of the probability, so the outer lobes of large n stay in view.
+  const R = frame.value
   const s = Math.min(L.main.w, L.main.h) / (2 * R)
   const cx = L.main.x + L.main.w / 2
   const cy = L.main.y + L.main.h / 2
