@@ -136,6 +136,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./em-waves/EmWavesSim.vue'),
     thumb: () => import('./em-waves/thumb'),
   },
+  'spin': {
+    load: () => import('./spin/SpinSim.vue'),
+    thumb: () => import('./spin/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

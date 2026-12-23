@@ -53,6 +53,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'quantum-states', why: 'A quantum harmonic oscillator: the same ω₀, with discrete energy levels.' },
   ],
   'quantum-states': [
+    { slug: 'spin', why: 'The simplest quantum system of all, two levels, driven and measured on the Bloch sphere.' },
     { slug: 'blackbody', why: 'Planck’s quantised oscillators, the idea that started quantum theory.' },
     { slug: 'hydrogen', why: 'Stationary states in three dimensions: the 1/r potential gives the atomic orbitals.' },
     { slug: 'quantum-tunnelling', why: 'The same Schrödinger equation, solved on a grid, with barriers to tunnel through.' },
@@ -168,5 +169,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'wave', why: 'The same leapfrog idea for a simpler scalar wave, with slits and interference.' },
     { slug: 'optics', why: 'Light as rays: lenses and prisms traced with Snell’s law.' },
     { slug: 'diffraction', why: 'The far field of an aperture in one Fourier transform.' },
+  ],
+  'spin': [
+    { slug: 'quantum-states', why: 'Wavefunctions in a well: superpositions of many levels rather than two.' },
+    { slug: 'resonance', why: 'A classical driven oscillator: resonance, detuning and damping again.' },
+    { slug: 'spinning', why: 'Classical spinning bodies: precession and Euler’s equations.' },
   ],
 }

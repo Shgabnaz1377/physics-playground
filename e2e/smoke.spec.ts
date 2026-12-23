@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -225,7 +225,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(4)
+  await expect(cards).toHaveCount(5)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -591,4 +591,16 @@ test('em-waves: a phased array aims where theory says, a narrow guide cuts off, 
   await expect
     .poll(async () => Math.abs(Number((await readouts.innerText()).match(/measured ∝ r−([\d.]+)/)?.[1] ?? NaN) - 1), { timeout: 20_000 })
     .toBeLessThan(0.15)
+})
+
+test('spin: the echo comes back as large as e^(−2τ/T2), and Rabi’s limit is shown', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/spin?mode=echo&rabi=20&spread=0.5&tau=1.5&T2=8&speed=2')
+  await expect(readouts).toContainText('predicted e^(−2τ/T2) = 0.687')
+  await expect(readouts).toContainText(/measured 0\.\d{3}/, { timeout: 15_000 })
+  const measured = Number((await readouts.innerText()).match(/measured (0\.\d{3})/)![1])
+  expect(Math.abs(measured - 0.687)).toBeLessThan(0.02)
+
+  await page.goto('/sim/spin?mode=rabi&rabi=1&detuning=1')
+  await expect(readouts).toContainText('Ω²/(Ω² + Δ²) = 50.0%')
 })
