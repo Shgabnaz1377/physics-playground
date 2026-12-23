@@ -135,9 +135,16 @@ export const simMeta: SimMeta[] = [
     topics: ['Lorentz force', 'cyclotron motion', 'plasma drifts'],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'doppler',
+    title: 'Doppler effect and sonic booms',
+    tagline: 'A moving source squeezes its wavefronts: hear the pitch fall as it passes, then go supersonic and watch the Mach cone sweep over the microphone.',
+    topics: ['Doppler effect', 'Mach cone', 'sound'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals, resonance, the logistic map, electric fields and charged particles in magnetic fields. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals, resonance, the logistic map, electric fields, charged particles in magnetic fields and the Doppler effect. Every numerical core is unit-tested against theory.'

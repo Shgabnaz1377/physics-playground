@@ -9,6 +9,7 @@ export interface Relation {
 
 export const related: Record<string, Relation[]> = {
   'wave': [
+    { slug: 'doppler', why: 'Circular wavefronts again, now from a moving source: pitch shifts and the Mach cone.' },
     { slug: 'coupled-oscillators', why: 'The wave equation is the long-wavelength limit of a chain of masses and springs.' },
     { slug: 'quantum-tunnelling', why: 'Matter waves interfere and diffract too, but obey the Schrödinger equation.' },
     { slug: 'heat', why: 'Another PDE on a grid, with its own stability limit for the time step.' },
@@ -59,6 +60,11 @@ export const related: Record<string, Relation[]> = {
     { slug: 'double-pendulum', why: 'Chaos in a two-body mechanical system you can hold.' },
     { slug: 'lennard-jones', why: 'The same N-body Verlet update with a short-range force.' },
     { slug: 'lorenz', why: 'Chaotic three-body orbits have positive Lyapunov exponents too.' },
+  ],
+  'doppler': [
+    { slug: 'wave', why: 'Wavefronts from still sources: interference and diffraction on a grid.' },
+    { slug: 'resonance', why: 'Frequency from the source side: what a driven system does at each pitch.' },
+    { slug: 'fourier', why: 'A pitch is one frequency; Fourier series build any periodic sound from them.' },
   ],
   'magnetic-fields': [
     { slug: 'electric-fields', why: 'The electric half of the Lorentz force, from fixed charges.' },

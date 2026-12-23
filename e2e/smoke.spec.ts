@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -274,6 +274,23 @@ test('magnetic fields: particles circle at the cyclotron period and drift at E/B
   await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.4, { steps: 4 })
   await page.mouse.up()
   await expect(page.getByRole('img', { name: /^2 charged particles/ })).toBeVisible()
+})
+
+test('doppler: the counted pitch matches the formula, and a supersonic source booms', async ({ page }) => {
+  await page.goto('/sim/doppler?mach=0.5&ox=2&oy=2&speed=12')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('ahead f/(1 − M) = 3.000')
+  await expect(readouts).toContainText(/heard \(counted\) = \d\.\d{3}, formula \d\.\d{3}/, { timeout: 10_000 })
+  const text = await readouts.innerText()
+  const [, counted, formula] = text.match(/heard \(counted\) = (\d\.\d{3}), formula (\d\.\d{3})/)!
+  expect(Math.abs(Number(counted) - Number(formula)) / Number(formula)).toBeLessThan(0.1)
+  await page.goto('/sim/doppler?mach=2&ox=-6&oy=3&speed=4')
+  await expect(readouts).toContainText('half-angle asin(1/M) = 30.0°')
+  await expect(readouts).toContainText('boom has passed', { timeout: 15_000 })
+  // Clicking moves the microphone and is written to the URL.
+  const box = (await page.locator('canvas.main').boundingBox())!
+  await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.25)
+  await expect(page).toHaveURL(/ox=\d/)
 })
 
 test('the logistic map zooms by dragging and picks r by clicking', async ({ page }) => {
