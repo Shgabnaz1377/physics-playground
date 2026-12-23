@@ -69,7 +69,11 @@ const focal = computed(() => {
 })
 
 /** Incidence on the prism's first face that gives minimum deviation. */
-const prismIncidence = computed(() => Math.asin(Math.min(1, p.n * Math.sin((p.apex * DEG) / 2))))
+const prismIncidence = computed(() => {
+  const s = p.n * Math.sin((p.apex * DEG) / 2)
+  // Beyond n sin(A/2) = 1 no ray gets through at any angle; aim at 60° to show the reflection.
+  return s < 1 ? Math.asin(s) : 60 * DEG
+})
 
 /** The rays the source sends out. */
 const sourceRays = computed<Ray[]>(() => {
@@ -429,7 +433,8 @@ const magnification = computed(() => {
       </template>
       <template v-else-if="prismDeviation">
         <span>deviation <b>{{ Number.isFinite(prismDeviation.d) ? `${fmt(prismDeviation.d / DEG, 2)}°` : 'none: totally reflected' }}</b></span>
-        <span>minimum 2 asin(n sin A/2) − A = <b>{{ fmt(prismDeviation.min / DEG, 2) }}°</b></span>
+        <span v-if="Number.isFinite(prismDeviation.min)">minimum 2 asin(n sin A/2) − A = <b>{{ fmt(prismDeviation.min / DEG, 2) }}°</b></span>
+        <span v-else>no minimum: n sin(A/2) = <b>{{ (p.n * Math.sin((p.apex * DEG) / 2)).toFixed(2) }}</b> &gt; 1, so every ray is trapped at the second face</span>
         <span v-if="p.light === 'white' && Number.isFinite(prismDeviation.spread)">blue − red spread <b>{{ fmt(prismDeviation.spread / DEG, 2) }}°</b></span>
       </template>
       <template v-else-if="escaping">
