@@ -80,6 +80,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./electro/ElectroSim.vue'),
     thumb: () => import('./electro/thumb'),
   },
+  'magnetic-fields': {
+    load: () => import('./lorentz/LorentzSim.vue'),
+    thumb: () => import('./lorentz/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

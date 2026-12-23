@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -260,6 +260,20 @@ test('electric fields: dragging a charge redraws, a click releases a test charge
   await expect(page.locator('.readouts')).toContainText('field lines')
   await page.getByLabel('Charges', { exact: true }).selectOption('capacitor')
   await expect(page).toHaveURL(/preset=capacitor/)
+})
+
+test('magnetic fields: particles circle at the cyclotron period and drift at E/B', async ({ page }) => {
+  await page.goto('/sim/magnetic-fields?B=1&E=0.4&species=positive&speed=10')
+  await expect(page.locator('.readouts')).toContainText('E × B drift = 0.400')
+  // The first particle's guiding centre should drift upward at about E/B = 0.4.
+  await expect(page.locator('.readouts')).toContainText(/measured drift of the first particle: \(-?0\.0\d\d, 0\.(39|40|41)\d\)/, { timeout: 20_000 })
+  const canvas = page.locator('canvas.main')
+  const box = (await canvas.boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.4, { steps: 4 })
+  await page.mouse.up()
+  await expect(page.getByRole('img', { name: /^2 charged particles/ })).toBeVisible()
 })
 
 test('the logistic map zooms by dragging and picks r by clicking', async ({ page }) => {

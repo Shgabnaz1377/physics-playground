@@ -19,6 +19,7 @@ const PAGES = [
   '/sim/resonance',
   '/sim/logistic-map',
   '/sim/electric-fields',
+  '/sim/magnetic-fields',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

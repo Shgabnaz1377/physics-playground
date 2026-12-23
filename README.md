@@ -34,6 +34,7 @@ All images and animations in this README were captured from the running app by
 | 14 | [Driven oscillator and resonance](#14-driven-oscillator-and-resonance) | RK4, amplitude and phase measured by projecting each drive period | A(ω) to 0.01 %, phase lag, free decay at rate γ, half-power width γ, Duffing peak bending and hysteresis |
 | 15 | [Logistic map](#15-logistic-map-the-road-to-chaos) | Exact iteration, density-shaded bifurcation diagram, Newton's method for superstable cycles | Fixed point and λ = ln\|2 − r\|, doublings at 3 and 1 + √6, Feigenbaum δ to 2·10⁻⁴, λ = ln 2 and the arcsine density at r = 4, period-3 window |
 | 16 | [Electric fields](#16-electric-fields-and-equipotentials) | RK4 field-line tracing, marching-squares equipotentials, velocity Verlet with adaptive steps | Coulomb and E = −∇V, Gauss's law on spheres, dipole 1/r³, lines along E ending on the opposite charge, contours |
+| 17 | [Charged particles in magnetic fields](#17-charged-particles-in-magnetic-fields) | Boris pusher, periodic box, guiding-centre tracking | Larmor circle closes after 2π/ω_c, exact speed conservation at any step, E × B drift for three q/m, energy with both fields, grad-B drift to 5 % with opposite signs |
 
 ### 1. Wave interference
 
@@ -275,6 +276,20 @@ parallel plates.
 
 ![Field lines and equipotentials of a +2 and a −1 charge](docs/media/electric-fields.png)
 
+### 17. Charged particles in magnetic fields
+
+<img src="docs/media/magnetic-fields.gif" alt="An ion and an electron gyrating and drifting together in crossed electric and magnetic fields" width="320" align="right" />
+
+Ions (q/m = +1) and light negative particles (q/m = −4) in a uniform B out of the screen, with an
+optional electric field and a B gradient. The Boris pusher keeps the speed exact in a pure magnetic
+field (the readout shows a change of about 10⁻¹⁵). The first particle's guiding centre is tracked
+across the periodic box, and its measured drift is compared with E/B, which reads 0.400 against 0.400,
+and with the grad-B formula. Press and drag to launch a particle with that velocity.
+
+<br clear="right" />
+
+![Ions and electrons drifting in opposite directions in a magnetic field that grows downwards](docs/media/magnetic-fields.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -331,6 +346,7 @@ src/
     driven.ts         driven damped (Duffing) oscillator, steady-state measurement, sweeps
     logistic.ts       logistic map: orbits, periods, Lyapunov exponent, superstable cycles, bifurcation density
     electro.ts        point-charge fields and potentials, Gauss flux, field-line tracing, marching squares
+    lorentz.ts        Boris pusher for the Lorentz force, Larmor radius, cyclotron period, E × B and grad-B drifts
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -370,7 +386,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **169 unit tests** in 24 files (`tests/`), covering the numerical cores and the shared libraries.
+- **174 unit tests** in 25 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -414,7 +430,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - electric fields: Coulomb's law and E = −∇V by finite differences; Gauss's law on spheres (4π times
     the enclosed charge, zero for none); the dipole's 1/r³ fall-off; traced lines point along E and
     land on the opposite charge; every charge gets its share of lines; marching-squares contours.
-- **95 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - magnetic fields: the Larmor circle of radius mv/qB that closes after one cyclotron period; speed
+    conserved to rounding with a step of 0.7; the E × B drift E/B for q/m = 1, −1 and 3; energy with
+    both fields; the grad-B drift within 5 % and opposite for opposite charges.
+- **100 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
