@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -225,7 +225,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(3)
+  await expect(cards).toHaveCount(4)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -495,4 +495,19 @@ test('diffraction: feature positions follow λ/a and λ/d, and slits stay narrow
   await page.goto('/sim/diffraction?lambda=500')
   await page.getByLabel('Sweep the wavelength').check()
   await expect(readouts).not.toContainText('λ = 500 nm', { timeout: 5_000 })
+})
+
+test('blackbody: Wien peak, σT⁴ and the visible share follow the temperature', async ({ page }) => {
+  await page.goto('/sim/blackbody?T=5772')
+  const readouts = page.locator('.readouts')
+  await expect(readouts).toContainText('peak b/T = 502 nm (visible)')
+  await expect(readouts).toContainText('emitted σT⁴ = 62.94 MW/m²')
+  await expect(readouts).toContainText('mean photon 2.70 kT = 1.34 eV')
+  // Photons are sampled while it runs.
+  await expect.poll(async () => Number((await readouts.innerText()).match(/photons sampled: ([\d,]+)/)?.[1]?.replace(/,/g, '') ?? 0)).toBeGreaterThan(500)
+  await page.getByLabel('Temperature T').fill('310')
+  await expect(readouts).toContainText('peak b/T = 9.3 µm (infrared)')
+  await expect(readouts).toContainText('visible < 0.1 %')
+  await page.getByLabel('Show the classical prediction (Rayleigh–Jeans)').check()
+  await expect(page).toHaveURL(/rj=true/)
 })

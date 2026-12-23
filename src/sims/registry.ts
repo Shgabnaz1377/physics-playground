@@ -112,6 +112,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./diffraction/DiffractionSim.vue'),
     thumb: () => import('./diffraction/thumb'),
   },
+  'blackbody': {
+    load: () => import('./blackbody/BlackbodySim.vue'),
+    thumb: () => import('./blackbody/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
