@@ -128,6 +128,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./engine/EngineSim.vue'),
     thumb: () => import('./engine/thumb'),
   },
+  'induction': {
+    load: () => import('./induction/InductionSim.vue'),
+    thumb: () => import('./induction/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

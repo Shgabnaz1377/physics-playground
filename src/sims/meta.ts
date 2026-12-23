@@ -212,6 +212,13 @@ export const simMeta: SimMeta[] = [
     topics: ['thermodynamics', 'Carnot cycle', 'ideal gas'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'induction',
+    title: 'Electromagnetic induction: a falling magnet',
+    tagline: 'Drop a magnet through a coil or down a copper tube: Faraday’s voltage pulses, Lenz’s braking, eddy currents and the energy they turn into heat.',
+    topics: ['induction', 'Lenz’s law', 'eddy currents'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
