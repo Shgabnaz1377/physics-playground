@@ -452,7 +452,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - Doppler: heard frequency f/(1 − M) ahead and f/(1 + M) behind by counting arrivals; the formula at
     the retarded time matches the counted rate off the axis; pitch falls steadily as the source passes;
     every wavefront is tangent to the cone with sin α = 1/M; the boom comes from cos θ = 1/M.
-- **105 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **106 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

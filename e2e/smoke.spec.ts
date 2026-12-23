@@ -362,3 +362,26 @@ test('the double pendulum says when its time step is too long instead of showing
   await expect(page.getByRole('alert')).toHaveCount(0)
   await expect(page.locator('.readouts')).not.toContainText('NaN')
 })
+
+test('canvas controls work from the keyboard on the field and Doppler pages', async ({ page }) => {
+  await page.goto('/sim/electric-fields')
+  const field = page.getByRole('img', { name: /Field lines and equipotentials/ })
+  await field.focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.readouts')).toContainText('test charge')
+  await page.keyboard.press('n')
+  await page.keyboard.press('Shift+ArrowUp')
+  await expect(page.locator('.readouts')).not.toContainText('test charge')
+
+  await page.goto('/sim/magnetic-fields?species=both')
+  const particles = page.getByRole('img', { name: /charged particles/ })
+  await expect(particles).toHaveAttribute('aria-label', /^2 charged/)
+  await particles.focus()
+  await page.keyboard.press('Enter')
+  await expect(particles).toHaveAttribute('aria-label', /^3 charged/)
+
+  await page.goto('/sim/doppler?ox=4&oy=3')
+  await page.getByRole('img', { name: /Wavefronts/ }).focus()
+  await page.keyboard.press('Shift+ArrowRight')
+  await expect(page).toHaveURL(/ox=5/)
+})
