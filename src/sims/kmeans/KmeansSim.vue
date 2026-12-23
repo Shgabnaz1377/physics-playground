@@ -375,23 +375,14 @@ const initLabels: Record<Init, string> = {
     />
 
     <template #readouts>
-      <span
-        >start <b>{{ run.start }}</b
-        >, iteration <b>{{ run.iteration }}</b></span
-      >
-      <span
-        >inertia <b>{{ run.inertia.toFixed(3) }}</b> (best known
-        {{ bestInertia.toFixed(3) }})</span
-      >
-      <span v-if="run.converged && gap > 0.1"
-        ><b>local minimum</b>, {{ gap.toFixed(1) }}% worse than the best</span
-      >
+      <span>start <b>{{ run.start }}</b>, iteration <b>{{ run.iteration }}</b></span>
+      <span>inertia <b>{{ run.inertia.toFixed(3) }}</b> (best known
+        {{ bestInertia.toFixed(3) }})</span>
+      <span v-if="run.converged && gap > 0.1"><b>local minimum</b>, {{ gap.toFixed(1) }}% worse than the best</span>
       <span v-else-if="run.converged"><b>best clustering found</b></span>
       <span v-else>still moving</span>
-      <span v-if="tally.starts"
-        >found the best in
-        <b>{{ tally.best }} of {{ tally.starts }}</b> starts</span
-      >
+      <span v-if="tally.starts">found the best in
+        <b>{{ tally.best }} of {{ tally.starts }}</b> starts</span>
     </template>
 
     <template #controls>
