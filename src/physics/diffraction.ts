@@ -134,6 +134,45 @@ export function sample(I: Float64Array, fx: number, fy: number): number {
   return (I[k]! * (1 - a) + I[k + 1]! * a) * (1 - b) + (I[k + N]! * (1 - a) + I[k + N + 1]! * a) * b
 }
 
+/**
+ * `sample` over a whole grid, out[y·W + x] = I(fx[x], fy[y]). The interpolation indices and weights
+ * along each axis are worked out once, so a screen costs four reads and a few multiplies per pixel.
+ */
+export function sampleGrid(I: Float64Array, fx: ArrayLike<number>, fy: ArrayLike<number>, out: Float64Array): Float64Array {
+  const W = fx.length
+  const H = fy.length
+  const ix = new Int32Array(W)
+  const ax = new Float64Array(W)
+  for (let x = 0; x < W; x++) {
+    const u = fx[x]! * N * DX + N / 2
+    const i = Math.floor(u)
+    ix[x] = i < 0 || i >= N - 1 ? -1 : i
+    ax[x] = u - i
+  }
+  for (let y = 0; y < H; y++) {
+    const v = fy[y]! * N * DX + N / 2
+    const j = Math.floor(v)
+    const row = y * W
+    if (j < 0 || j >= N - 1) {
+      out.fill(0, row, row + W)
+      continue
+    }
+    const b = v - j
+    const r0 = j * N
+    for (let x = 0; x < W; x++) {
+      const i = ix[x]!
+      if (i < 0) {
+        out[row + x] = 0
+        continue
+      }
+      const a = ax[x]!
+      const k = r0 + i
+      out[row + x] = (I[k]! * (1 - a) + I[k + 1]! * a) * (1 - b) + (I[k + N]! * (1 - a) + I[k + N + 1]! * a) * b
+    }
+  }
+  return out
+}
+
 function sinc(x: number): number {
   return Math.abs(x) < 1e-12 ? 1 : Math.sin(x) / x
 }
