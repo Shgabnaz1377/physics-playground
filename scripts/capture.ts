@@ -60,6 +60,7 @@ const stills: Still[] = [
   { file: 'lennard-jones.png', path: '/sim/lennard-jones', theme: 'dark', wait: 10 },
   { file: 'optimizers.png', path: '/sim/optimizers', theme: 'light', wait: 10 },
   { file: 'fourier.png', path: '/sim/fourier?shape=star&terms=40', theme: 'dark', wait: 5.6 },
+  { file: 'orbits.png', path: '/sim/orbits?scenario=trojan&speed=8', theme: 'dark', wait: 10 },
   { file: 'quantum-tunnelling.png', path: '/sim/quantum-tunnelling?potential=double&k0=1.1&sigma=10&speed=6', theme: 'dark', wait: 3.2 },
 ]
 
@@ -68,6 +69,7 @@ const clips: Clip[] = [
   { file: 'double-pendulum.gif', path: '/sim/double-pendulum', theme: 'dark', warmup: 1, frames: 60, intervalMs: 60, width: 420 },
   { file: 'ising.gif', path: '/sim/ising?T=2.2&start=random&size=128', theme: 'dark', warmup: 0.5, frames: 50, intervalMs: 90, width: 360 },
   { file: 'fourier.gif', path: '/sim/fourier?terms=30&speed=0.4', theme: 'light', warmup: 0.5, frames: 60, intervalMs: 50, width: 420 },
+  { file: 'orbits.gif', path: '/sim/orbits?scenario=figure8&speed=2', theme: 'dark', warmup: 1.5, frames: 60, intervalMs: 60, width: 420 },
   { file: 'quantum-tunnelling.gif', path: '/sim/quantum-tunnelling?speed=5', theme: 'dark', warmup: 0.3, frames: 60, intervalMs: 60, width: 420 },
 ]
 

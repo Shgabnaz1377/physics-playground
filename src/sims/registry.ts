@@ -48,6 +48,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./quantum/QuantumSim.vue'),
     thumb: () => import('./quantum/thumb'),
   },
+  'orbits': {
+    load: () => import('./orbits/OrbitsSim.vue'),
+    thumb: () => import('./orbits/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

@@ -24,10 +24,15 @@ const id = useId()
 <style scoped>
 .choice {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   font-size: 0.88rem;
 }
 select {
+  /* Long option labels must not widen the parameter panel past its column. */
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
   padding: 0.35rem 0.5rem;
   border-radius: 8px;
   border: 1px solid var(--border);

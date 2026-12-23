@@ -59,9 +59,15 @@ export const simMeta: SimMeta[] = [
     tagline: 'A wave packet tunnels through barriers; the transmitted fraction matches the exact T(E).',
     topics: ['quantum mechanics', 'Crank–Nicolson', 'resonance'],
   },
+  {
+    slug: 'orbits',
+    title: 'Gravity and orbits',
+    tagline: 'Kepler orbits, a three-body figure-eight and Trojans; symplectic vs non-symplectic integrators.',
+    topics: ['N-body', 'symplectic', 'celestial mechanics'],
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series and quantum tunnelling. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling and orbital mechanics. Every numerical core is unit-tested against theory.'
