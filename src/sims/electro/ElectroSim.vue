@@ -236,15 +236,22 @@ function draw() {
   c.font = 'bold 14px system-ui, sans-serif'
   c.textAlign = 'center'
   c.textBaseline = 'middle'
-  for (const ch of charges) {
+  charges.forEach((ch, i) => {
     const r = Math.max(7, Math.min(13, 9 * Math.sqrt(Math.abs(ch.q))))
+    if (focused.value && i === selected.value % charges.length) {
+      c.strokeStyle = col.accent
+      c.lineWidth = 3
+      c.beginPath()
+      c.arc(X(ch.x), Y(ch.y), r + 5, 0, 2 * Math.PI)
+      c.stroke()
+    }
     c.fillStyle = ch.q > 0 ? '#d4553a' : '#2f7fc1'
     c.beginPath()
     c.arc(X(ch.x), Y(ch.y), r, 0, 2 * Math.PI)
     c.fill()
     c.fillStyle = '#fff'
     c.fillText(ch.q > 0 ? '+' : '−', X(ch.x), Y(ch.y) + 1)
-  }
+  })
   c.textAlign = 'left'
 }
 
@@ -296,7 +303,41 @@ function onUp(e: PointerEvent) {
   }
 }
 
-watch(() => p.preset, restart)
+// Keyboard: arrows move the selected charge, N picks the next one, Enter releases a test charge
+// just to its right.
+const selected = ref(0)
+const focused = ref(false)
+function onKey(e: KeyboardEvent) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.key === 'n' || e.key === 'N') {
+    e.preventDefault()
+    selected.value = (selected.value + 1) % charges.length
+    invalidate()
+    return
+  }
+  const c = charges[selected.value % charges.length]
+  if (!c) return
+  if (e.key === 'Enter') {
+    e.preventDefault()
+    addProbe(c.x + 0.5, c.y - 0.3)
+    return
+  }
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]
+  if (!d) return
+  e.preventDefault()
+  const v = view()
+  const step = e.shiftKey ? 0.5 : 0.1
+  c.x = Math.max(-v.hx + 0.2, Math.min(v.hx - 0.2, c.x + d[0]! * step))
+  c.y = Math.max(-v.hy + 0.2, Math.min(v.hy - 0.2, c.y + d[1]! * step))
+  probes.length = 0
+  dirty = true
+  invalidate()
+}
+
+watch(() => p.preset, () => {
+  selected.value = 0
+  restart()
+})
 watch(() => [p.lines], () => {
   dirty = true
   invalidate()
@@ -352,7 +393,11 @@ function sci(x: number): string {
       ref="canvas"
       class="main electro"
       role="img"
-      :aria-label="`Field lines and equipotentials of a ${presetLabels[p.preset]} arrangement, with ${probeInfo.count} moving test charges`"
+      tabindex="0"
+      :aria-label="`Field lines and equipotentials of a ${presetLabels[p.preset]} arrangement, with ${probeInfo.count} moving test charges. Focus and use the arrow keys to move a charge, N to pick the next charge, Enter to release a test charge.`"
+      @keydown="onKey"
+      @focus="(focused = true), invalidate()"
+      @blur="(focused = false), invalidate()"
       @pointerdown="onDown"
       @pointermove="onMove"
       @pointerup="onUp"

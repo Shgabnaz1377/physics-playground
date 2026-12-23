@@ -209,6 +209,16 @@ function onUp(e: PointerEvent) {
   if (dragId === e.pointerId) dragId = null
 }
 
+// Keyboard: arrows move the microphone (Shift for bigger steps).
+function onKey(e: KeyboardEvent) {
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]
+  if (!d || e.ctrlKey || e.metaKey || e.altKey) return
+  e.preventDefault()
+  const step = e.shiftKey ? 1 : 0.2
+  p.ox = Math.round(Math.max(-HALF_X, Math.min(HALF_X, p.ox + d[0]! * step)) * 10) / 10
+  p.oy = Math.round(Math.max(-HALF_Y, Math.min(HALF_Y, p.oy + d[1]! * step)) * 10) / 10
+}
+
 // Sound: a tone at the heard pitch, scaled so the emitted frequency plays at TONE Hz.
 let audio: { ctx: AudioContext; osc: OscillatorNode; gain: GainNode } | null = null
 let lastBoom = -1
@@ -298,7 +308,9 @@ function fmt(x: number): string {
       ref="canvas"
       class="main doppler"
       role="img"
-      :aria-label="`Wavefronts from a source moving at Mach ${p.mach}, with a microphone at (${p.ox}, ${p.oy})`"
+      tabindex="0"
+      :aria-label="`Wavefronts from a source moving at Mach ${p.mach}, with a microphone at (${p.ox}, ${p.oy}). Focus and use the arrow keys to move the microphone.`"
+      @keydown="onKey"
       @pointerdown="onDown"
       @pointermove="onMove"
       @pointerup="onUp"

@@ -239,6 +239,18 @@ function onUp(e: PointerEvent) {
   invalidate()
 }
 
+// Keyboard: Enter launches a particle at v₀ from the centre, in a direction that turns each time.
+let keyAngle = 0
+function onKey(e: KeyboardEvent) {
+  if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey) return
+  e.preventDefault()
+  const qms = speciesQm(p.species)
+  launch(0, 0, p.v0 * Math.cos(keyAngle), p.v0 * Math.sin(keyAngle), qms[nextSign++ % qms.length]!)
+  keyAngle += Math.PI / 3
+  running.value = true
+  invalidate()
+}
+
 watch(() => [p.species, p.v0], restart)
 watch(() => [p.B, p.E, p.gradB], () => {
   for (const tr of tracks) {
@@ -306,7 +318,9 @@ function fmt(x: number, d = 3): string {
       ref="canvas"
       class="main lorentz"
       role="img"
-      :aria-label="`${tracks.length} charged particles in a magnetic field B = ${p.B} and electric field E = ${p.E}`"
+      tabindex="0"
+      :aria-label="`${tracks.length} charged particles in a magnetic field B = ${p.B} and electric field E = ${p.E}. Press Enter to launch another from the centre.`"
+      @keydown="onKey"
       @pointerdown="onDown"
       @pointermove="onMove"
       @pointerup="onUp"
