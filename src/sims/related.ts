@@ -67,6 +67,7 @@ export const related: Record<string, Relation[]> = {
     { slug: 'heat', why: 'The Schrödinger equation is a diffusion equation in imaginary time.' },
   ],
   'orbits': [
+    { slug: 'black-hole', why: 'Einstein’s correction: orbits that precess, and no stable circles close to a black hole.' },
     { slug: 'double-pendulum', why: 'Chaos in a two-body mechanical system you can hold.' },
     { slug: 'lennard-jones', why: 'The same N-body Verlet update with a short-range force.' },
     { slug: 'lorenz', why: 'Chaotic three-body orbits have positive Lyapunov exponents too.' },
@@ -180,5 +181,10 @@ export const related: Record<string, Relation[]> = {
     { slug: 'optimizers', why: 'How Adam, momentum and plain gradient descent find their way down a loss surface.' },
     { slug: 'ising', why: 'Many simple units interacting: the physics that inspired early neural networks.' },
     { slug: 'fourier', why: 'Another way to build a complicated function out of simple pieces.' },
+  ],
+  'black-hole': [
+    { slug: 'orbits', why: 'Newton’s orbits, with the integrators that keep them closed for thousands of turns.' },
+    { slug: 'relativity', why: 'Special relativity: time dilation and length contraction without gravity.' },
+    { slug: 'optics', why: 'Lenses made of glass, rather than of curved spacetime.' },
   ],
 }
