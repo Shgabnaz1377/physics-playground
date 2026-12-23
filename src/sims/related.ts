@@ -210,4 +210,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'random-walks', why: 'A plain random walk, with no accept-or-reject rule steering it.' },
     { slug: 'optimizers', why: 'Following the gradient downhill to the peak instead of sampling the whole shape.' },
   ],
+  'currents': [
+    { slug: 'electric-fields', why: 'The electric counterpart: field lines that start and end on charges instead of closing.' },
+    { slug: 'magnetic-fields', why: 'What these fields do to moving charges: circles, drifts and magnetic mirrors.' },
+    { slug: 'induction', why: 'Change the field through a coil and a voltage appears: Faraday and Lenz.' },
+  ],
 }

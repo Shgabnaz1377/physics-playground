@@ -275,6 +275,13 @@ export const simMeta: SimMeta[] = [
     topics: ['MCMC', 'Bayesian sampling', 'Hamiltonian Monte Carlo'],
     area: 'Maths & ML',
   },
+  {
+    slug: 'currents',
+    title: 'Magnetic fields of currents',
+    tagline: "Biot–Savart for wires, a loop, Helmholtz coils and a solenoid, with exact field lines. Drag a loop anywhere and Ampère's law counts the current inside.",
+    topics: ['Biot–Savart law', "Ampère's law", 'Helmholtz coils'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

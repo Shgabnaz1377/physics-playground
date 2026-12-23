@@ -55,6 +55,7 @@ All images and animations in this README were captured from the running app by
 | 35 | [Traffic jams from nowhere](#35-traffic-jams-from-nowhere) | The Nagel–Schreckenberg cellular automaton on a ring road, with a space–time diagram and a simulated flow–density curve | No car lost or overlapping, the exact flow min(ρ·vmax, 1 − ρ) without dawdling, lower and earlier-peaking flow with it, jams moving backwards |
 | 36 | [Electrons in a crystal: energy bands](#36-electrons-in-a-crystal-energy-bands) | The Kronig–Penney model solved with 2 × 2 transfer matrices: bands and gaps, Bloch waves that travel or die out, and metals versus insulators | det M = 1, the free-electron limit, weak-barrier gaps of 2\|V_n\|, narrowing to a single well's bound state, the Bloch phase per cell, the decay in a gap, the metal–insulator rule |
 | 37 | [Markov chain Monte Carlo](#37-markov-chain-monte-carlo) | Metropolis random walks and Hamiltonian Monte Carlo on a banana, a ring, a narrow ridge and two separate modes, with acceptance rate, trace and effective sample size | Gradients against finite differences, correct means and variances from both samplers, reversible leapfrog with ε² energy error, HMC mixing at least 5× better on the ridge, effective sample size of i.i.d. and AR(1) series |
+| 38 | [Magnetic fields of currents](#38-magnetic-fields-of-currents) | Biot–Savart fields of straight wires, a loop (exact elliptic integrals), Helmholtz and anti-Helmholtz coils and a solenoid, with field lines, a probe and a draggable Ampère loop | Elliptic integrals, wire and on-axis loop formulas, the loop against a 4000-piece Biot–Savart sum, zero divergence, Helmholtz flatness, the solenoid inside, at its ends and outside, Ampère's law, circular field lines |
 
 ### 1. Wave interference
 
@@ -611,6 +612,20 @@ steps, on a banana, a ring, a narrow correlated ridge and two separate modes.
 
 ![HMC samples on the banana distribution, with the latest leapfrog trajectory](docs/media/mcmc.png)
 
+### 38. Magnetic fields of currents
+
+<img src="docs/media/currents.gif" alt="Field lines through a pair of Helmholtz coils, with dashes drifting along the field" width="320" align="right" />
+
+The magnetic fields of steady currents, from the Biot–Savart law. Straight wires use the exact
+μ0I/2πr; circular loops use the exact field in complete elliptic integrals, drawn in a cut along their
+axis. Compare Helmholtz coils (uniform in the middle) with anti-Helmholtz coils (zero in the middle,
+a magnetic trap) and a solenoid. Drag a probe to read the field, or drag a dashed loop anywhere: its
+line integral ∮B·dl always equals the current it encloses.
+
+<br clear="right" />
+
+![Field lines through Helmholtz coils, with the field along the axis plotted below](docs/media/currents.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -659,6 +674,7 @@ src/
     optim.ts          loss surfaces, SGD / momentum / RMSProp / Adam
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
+    biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
     mcmc.ts           Metropolis and Hamiltonian Monte Carlo, leapfrog, effective sample size
     bands.ts          Kronig–Penney bands, Bloch waves, gaps and the Fermi level
     orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
@@ -727,7 +743,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **295 unit tests** in 45 files (`tests/`), covering the numerical cores and the shared libraries.
+- **303 unit tests** in 46 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -841,7 +857,13 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     variances and covariance; HMC recovers the banana's; leapfrog is reversible and its energy error
     falls as ε²; HMC's effective sample size beats Metropolis's by over 5× on a narrow ridge; the
     effective sample size is about n for i.i.d. draws and gives τ ≈ 19 for an AR(1) series with φ = 0.9.
-- **201 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - currents: the elliptic integrals match known values; a wire gives I/(2πr); a loop gives I/2R at
+    its centre and the textbook formula on its axis, and agrees with a 4000-piece Biot–Savart sum off
+    it; its field has zero divergence; Helmholtz coils are flat to 0.2 % at 0.2R from the centre and
+    ten times less flat at other spacings; a long solenoid gives μ0nI inside, half at its ends and
+    under 1 % outside; ∮B·dl equals the enclosed current for six circles; field lines around a wire
+    are circles.
+- **206 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
