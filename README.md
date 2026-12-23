@@ -175,6 +175,9 @@ L4, shown in the frame co-rotating with its planet. Raise the planet's mass rati
 - **Guided experiments.** Every simulation has a "Try this" list of three or four configurations
   worth seeing (a resonance, a stability limit, a phase transition), each with one line on what to
   look for. They are ordinary links, so the browser's Back button returns to where you were.
+- **Embeddable.** Every page has an "Embed this simulation" box with an `<iframe>` snippet for the
+  current settings. With `?embed=1` the page drops the site header, explanations and experiments and
+  keeps the simulation, its controls and an "Open full page" link.
 - **Play, pause, reset, copy link, save image** on every page, with `Space` and `R` shortcuts that are ignored while
   you are typing in a control.
 - **60 fps**: grid fields are written straight into `ImageData` through packed RGBA lookup tables, the
@@ -267,7 +270,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     leapfrog conserves momentum and angular momentum to 1e-12 and keeps its energy error bounded over
     300 orbits while Euler and RK4 drift; the figure-eight returns to its start after T = 6.3259 and
     its bodies trade places every T/3; Trojans stay near L4 below Routh's limit and escape above it.
-- **51 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **55 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags and the 404

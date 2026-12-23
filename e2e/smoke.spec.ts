@@ -157,3 +157,26 @@ test('every simulation offers at least three experiments', async ({ page }) => {
     expect(await items.count()).toBeGreaterThanOrEqual(3)
   }
 })
+
+test('embed mode hides site chrome and keeps embed=1 while settings change', async ({ page }) => {
+  await page.goto('/sim/ising?embed=1')
+  await expect(page.locator('canvas.main')).toBeVisible()
+  await expect(page.getByRole('banner')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'The physics' })).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'Try this' })).toHaveCount(0)
+  const full = page.getByRole('link', { name: /Open full page/ })
+  await expect(full).toHaveAttribute('href', /\/sim\/ising$/)
+  const slider = page.getByLabel('Temperature T')
+  await slider.focus()
+  await slider.press('ArrowRight')
+  await expect(page).toHaveURL(/embed=1/)
+  await expect(page).toHaveURL(/T=2\.28/)
+})
+
+test('the embed code points at the current settings', async ({ page }) => {
+  await page.goto('/sim/wave?wavelength=20')
+  await page.getByText('Embed this simulation on your own page').click()
+  const code = await page.getByLabel('Embed code').inputValue()
+  expect(code).toContain('/sim/wave?wavelength=20&embed=1')
+  expect(code).toMatch(/^<iframe src="http:\/\/localhost:\d+\/sim\/wave\?wavelength=20&embed=1"/)
+})

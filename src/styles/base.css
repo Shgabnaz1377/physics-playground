@@ -98,6 +98,7 @@ input {
   cursor: pointer;
   font-size: 0.9rem;
   line-height: 1.2;
+  text-decoration: none;
 }
 
 .btn:hover {
