@@ -60,7 +60,13 @@ export const related: Record<string, Relation[]> = {
     { slug: 'lennard-jones', why: 'The same N-body Verlet update with a short-range force.' },
     { slug: 'lorenz', why: 'Chaotic three-body orbits have positive Lyapunov exponents too.' },
   ],
+  'magnetic-fields': [
+    { slug: 'electric-fields', why: 'The electric half of the Lorentz force, from fixed charges.' },
+    { slug: 'orbits', why: 'Another force that bends paths into closed orbits, with its own conserved quantities.' },
+    { slug: 'resonance', why: 'Gyration is uniform circular motion: an oscillator in each direction at ω_c.' },
+  ],
   'electric-fields': [
+    { slug: 'magnetic-fields', why: 'What moving charges do in a magnetic field: circles and drifts.' },
     { slug: 'heat', why: 'Steady heat flow obeys the same Laplace equation as the potential away from charges.' },
     { slug: 'orbits', why: 'Gravity is another inverse-square force: the same 1/r potential, always attractive.' },
     { slug: 'wave', why: 'Fields that change in time travel as waves.' },

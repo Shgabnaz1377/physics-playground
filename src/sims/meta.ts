@@ -128,9 +128,16 @@ export const simMeta: SimMeta[] = [
     topics: ['electrostatics', 'field lines', "Gauss's law"],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'magnetic-fields',
+    title: 'Charged particles in magnetic fields',
+    tagline: 'Circles at the cyclotron frequency, then E × B and grad-B drifts. Launch ions and electrons and watch them separate.',
+    topics: ['Lorentz force', 'cyclotron motion', 'plasma drifts'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals, resonance, the logistic map and electric fields. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals, resonance, the logistic map, electric fields and charged particles in magnetic fields. Every numerical core is unit-tested against theory.'
