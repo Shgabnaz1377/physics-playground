@@ -65,9 +65,15 @@ export const simMeta: SimMeta[] = [
     tagline: 'Kepler orbits, a three-body figure-eight and Trojans; symplectic vs non-symplectic integrators.',
     topics: ['N-body', 'symplectic', 'celestial mechanics'],
   },
+  {
+    slug: 'lorenz',
+    title: 'Lorenz attractor',
+    tagline: 'A million-times-smaller cloud of points smeared over the butterfly; Lyapunov exponent λ ≈ 0.906.',
+    topics: ['chaos', 'strange attractor', 'Lyapunov exponent'],
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling and orbital mechanics. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics and the Lorenz attractor. Every numerical core is unit-tested against theory.'

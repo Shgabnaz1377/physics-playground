@@ -12,6 +12,7 @@ const PAGES = [
   '/sim/fourier',
   '/sim/quantum-tunnelling',
   '/sim/orbits',
+  '/sim/lorenz',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

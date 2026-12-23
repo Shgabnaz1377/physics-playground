@@ -5,7 +5,7 @@
 
 Interactive physics and data simulations that run entirely in the browser: waves, chaos, a phase
 transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling and orbital
-mechanics. Every parameter is a
+mechanics and chaos. Every parameter is a
 slider, every configuration is a shareable link, and every numerical core is a plain TypeScript
 module with unit tests that check it against the physics it claims to model.
 
@@ -27,6 +27,7 @@ All images and animations in this README were captured from the running app by
 | 7 | [Fourier epicycles](#7-fourier-epicycles) | DFT of a closed curve | Exact reconstruction, Parseval, truncation error |
 | 8 | [Quantum tunnelling](#8-quantum-tunnelling) | 1D Schrödinger, Crank–Nicolson | Unitarity, energy, free spreading, closed-form T(E), simulated T vs exact within 1 % |
 | 9 | [Gravity and orbits](#9-gravity-and-orbits) | N-body; Euler, RK4, Verlet, Yoshida | Convergence orders 1/2/4/4, Kepler period, exact L and p, bounded vs drifting energy, figure-eight period, Routh limit |
+| 10 | [Lorenz attractor](#10-lorenz-attractor) | RK4 on a cloud of points, Benettin's method | Fixed points, Hopf ρ = 24.74, volume contraction −(σ+1+β), λ ≈ 0.906, regimes for ρ < 1 and ρ < ρ_H |
 
 ### 1. Wave interference
 
@@ -166,6 +167,21 @@ L4, shown in the frame co-rotating with its planet. Raise the planet's mass rati
 
 ![Trojan asteroid on a tadpole orbit around L4 in the co-rotating frame](docs/media/orbits.png)
 
+### 10. Lorenz attractor
+
+<img src="docs/media/lorenz.gif" alt="A cloud of points spreading over the Lorenz attractor" width="320" align="right" />
+
+Lorenz's 1963 convection model `ẋ = σ(y − x), ẏ = x(ρ − z) − y, ż = xy − βz`, drawn in 3D (drag to
+turn it). Up to 5000 points start in a ball as small as 1e-10 around one trajectory and are carried
+along with RK4. On a log plot the cloud's size grows in a straight line, at the rate of the largest
+Lyapunov exponent (λ ≈ 0.906, estimated live with Benettin's method), until it covers the whole
+butterfly. Lower ρ below the Hopf value 24.74 and the cloud settles on the steady convection states
+C±; below ρ = 1 everything decays to rest.
+
+<br clear="right" />
+
+![Lorenz attractor with a cloud of points stretched into a filament](docs/media/lorenz.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -212,6 +228,7 @@ src/
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
+    lorenz.ts         Lorenz system, point clouds, fixed points, Hopf value, Lyapunov exponent
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -251,7 +268,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **119 unit tests** in 16 files (`tests/`), covering the numerical cores and the shared libraries.
+- **127 unit tests** in 17 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -273,7 +290,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     leapfrog conserves momentum and angular momentum to 1e-12 and keeps its energy error bounded over
     300 orbits while Euler and RK4 drift; the figure-eight returns to its start after T = 6.3259 and
     its bodies trade places every T/3; Trojans stay near L4 below Routh's limit and escape above it.
-- **56 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - Lorenz: zero velocity at the origin and C±; ρ_H = 24.7368; a tetrahedron's volume shrinks at
+    rate σ + 1 + β; decay for ρ < 1 and convergence to C± at ρ = 15; λ between 0.86 and 0.95 on the
+    classic attractor and negative at ρ = 15; a 1e-6 ball spreads by more than a factor 1e6.
+- **60 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags and the 404
