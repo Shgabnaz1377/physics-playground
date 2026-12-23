@@ -17,6 +17,7 @@ const PAGES = [
   '/sim/random-walks',
   '/sim/quantum-states',
   '/sim/resonance',
+  '/sim/logistic-map',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

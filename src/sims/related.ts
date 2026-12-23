@@ -60,7 +60,13 @@ export const related: Record<string, Relation[]> = {
     { slug: 'lennard-jones', why: 'The same N-body Verlet update with a short-range force.' },
     { slug: 'lorenz', why: 'Chaotic three-body orbits have positive Lyapunov exponents too.' },
   ],
+  'logistic-map': [
+    { slug: 'lorenz', why: 'Chaos in a continuous flow, with its own positive Lyapunov exponent.' },
+    { slug: 'double-pendulum', why: 'Sensitive dependence on the starting point in a real mechanical system.' },
+    { slug: 'resonance', why: 'Another nonlinear system whose long-run motion depends on a parameter and its history.' },
+  ],
   'lorenz': [
+    { slug: 'logistic-map', why: 'The simplest route to chaos: period doubling in one line of arithmetic.' },
     { slug: 'double-pendulum', why: 'Sensitive dependence in a mechanical system.' },
     { slug: 'coupled-oscillators', why: 'Nonlinear dynamics that, surprisingly, does not become chaotic.' },
   ],

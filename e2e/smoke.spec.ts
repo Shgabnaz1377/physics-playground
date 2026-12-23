@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -241,6 +241,22 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
   await expect(cards).toHaveCount(4)
+})
+
+test('the logistic map zooms by dragging and picks r by clicking', async ({ page }) => {
+  await page.goto('/sim/logistic-map')
+  const canvas = page.locator('canvas.main')
+  const box = (await canvas.boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.3)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.3, { steps: 5 })
+  await page.mouse.up()
+  await expect(page).toHaveURL(/lo=/)
+  await expect(page.getByRole('button', { name: 'Show all' })).toBeEnabled()
+  await page.goto('/sim/logistic-map?r=3.2')
+  await expect(page.locator('.readouts')).toContainText('cycle of period 2')
+  await page.goto('/sim/logistic-map?r=4')
+  await expect(page.locator('.readouts')).toContainText('chaotic')
 })
 
 test('the FPUT chain says so when a bond collapses instead of drawing garbage', async ({ page }) => {

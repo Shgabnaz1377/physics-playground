@@ -32,6 +32,7 @@ All images and animations in this README were captured from the running app by
 | 12 | [Random walks and diffusion](#12-random-walks-and-diffusion) | Thousands of independent walkers: lattice, Gaussian and Lévy steps | ⟨r²⟩ = 4Dt within 3 %, Gaussian histogram (central limit theorem), drift, box limit 2L²/3, Lévy spread ∝ t^(1/α) |
 | 13 | [Quantum states and revivals](#13-quantum-states-and-revivals) | Exact evolution by summing energy eigenstates (Hermite functions, sine modes) | Orthonormality, coherent state follows x₀ cos t with Δx = 1/√2, squeezed breathing, two-level frequency, exact revival at 4π and mirror image at 2π |
 | 14 | [Driven oscillator and resonance](#14-driven-oscillator-and-resonance) | RK4, amplitude and phase measured by projecting each drive period | A(ω) to 0.01 %, phase lag, free decay at rate γ, half-power width γ, Duffing peak bending and hysteresis |
+| 15 | [Logistic map](#15-logistic-map-the-road-to-chaos) | Exact iteration, density-shaded bifurcation diagram, Newton's method for superstable cycles | Fixed point and λ = ln\|2 − r\|, doublings at 3 and 1 + √6, Feigenbaum δ to 2·10⁻⁴, λ = ln 2 and the arcsine density at r = 4, period-3 window |
 
 ### 1. Wave interference
 
@@ -245,6 +246,20 @@ and press Sweep: the peak leans to the right, and the up and down sweeps jump at
 
 ![Resonance curve with up and down sweeps of a Duffing oscillator showing hysteresis](docs/media/resonance.png)
 
+### 15. Logistic map: the road to chaos
+
+<img src="docs/media/logistic-map.gif" alt="A cobweb plot of the logistic map settling onto a cycle of four" width="320" align="right" />
+
+`xₙ₊₁ = r xₙ (1 − xₙ)`, repeated. The bifurcation diagram is shaded by how often each value is visited,
+with the Lyapunov exponent λ(r) underneath and a cobweb plot of the current r beside it. Click to pick
+r, drag to zoom (the x range refits, so the self-similar copies inside the windows fill the frame).
+The page finds the superstable parameters of the first ten doublings by Newton's method and shows
+their ratio converging to the Feigenbaum constant 4.6692.
+
+<br clear="right" />
+
+![Bifurcation diagram of the logistic map with its Lyapunov exponent and a cobweb plot in the period-3 window](docs/media/logistic-map.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -299,6 +314,7 @@ src/
     walk.ts           random walkers: lattice, Gaussian and Lévy steps, drift, walls, histograms
     eigen.ts          eigenstate expansions for the harmonic oscillator and the infinite well
     driven.ts         driven damped (Duffing) oscillator, steady-state measurement, sweeps
+    logistic.ts       logistic map: orbits, periods, Lyapunov exponent, superstable cycles, bifurcation density
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -338,7 +354,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **155 unit tests** in 22 files (`tests/`), covering the numerical cores and the shared libraries.
+- **163 unit tests** in 23 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -376,7 +392,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - resonance: steady amplitude within 0.01 % of A(ω) and the phase lag at five frequencies; free
     energy decay at rate γ; half-power width γ; a Duffing sweep peaks above ω₀ and its up and down
     branches differ by more than 0.8.
-- **84 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - logistic map: the fixed point 1 − 1/r with λ = ln|2 − r|; doublings at 3 and 1 + √6 and the exact
+    period-2 cycle; ten superstable parameters converging to r∞ with δ within 2·10⁻⁴ of 4.66920;
+    λ = ln 2 and the arcsine density at r = 4; the period-3 window; exponential separation in chaos.
+- **89 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

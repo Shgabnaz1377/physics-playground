@@ -114,9 +114,16 @@ export const simMeta: SimMeta[] = [
     topics: ['resonance', 'damping', 'Duffing oscillator'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'logistic-map',
+    title: 'Logistic map: the road to chaos',
+    tagline: 'One line of arithmetic, repeated: period doubling, the Feigenbaum constant, a Lyapunov exponent and windows of order inside chaos.',
+    topics: ['chaos', 'bifurcations', 'Feigenbaum constant'],
+    area: 'Maths & ML',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals and resonance. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals, resonance and the logistic map. Every numerical core is unit-tested against theory.'
