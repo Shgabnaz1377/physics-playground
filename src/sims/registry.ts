@@ -76,6 +76,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./logistic/LogisticSim.vue'),
     thumb: () => import('./logistic/thumb'),
   },
+  'electric-fields': {
+    load: () => import('./electro/ElectroSim.vue'),
+    thumb: () => import('./electro/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

@@ -2,7 +2,7 @@
  * Plain data about each simulation, with no imports, so build tooling (the per-page HTML
  * and sitemap generator in vite.config.ts) can read it without loading Vue components.
  */
-export const AREAS = ['Mechanics & chaos', 'Waves & diffusion', 'Statistical physics', 'Quantum', 'Maths & ML'] as const
+export const AREAS = ['Mechanics & chaos', 'Waves & diffusion', 'Electricity & magnetism', 'Statistical physics', 'Quantum', 'Maths & ML'] as const
 export type Area = (typeof AREAS)[number]
 
 export interface SimMeta {
@@ -121,9 +121,16 @@ export const simMeta: SimMeta[] = [
     topics: ['chaos', 'bifurcations', 'Feigenbaum constant'],
     area: 'Maths & ML',
   },
+  {
+    slug: 'electric-fields',
+    title: 'Electric fields and equipotentials',
+    tagline: 'Drag point charges and watch field lines and equipotentials redraw; release test charges and follow the force.',
+    topics: ['electrostatics', 'field lines', "Gauss's law"],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
 export const SITE_TITLE = 'Physics Playground'
 export const SITE_DESCRIPTION =
-  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals, resonance and the logistic map. Every numerical core is unit-tested against theory.'
+  'Interactive physics simulations in the browser: waves, chaos, a phase transition, diffusion, molecular dynamics, optimisation, Fourier series, quantum tunnelling, orbital mechanics, the Lorenz attractor, the FPUT chain of springs, random walks, quantum revivals, resonance, the logistic map and electric fields. Every numerical core is unit-tested against theory.'

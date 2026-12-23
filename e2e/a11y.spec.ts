@@ -18,6 +18,7 @@ const PAGES = [
   '/sim/quantum-states',
   '/sim/resonance',
   '/sim/logistic-map',
+  '/sim/electric-fields',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

@@ -33,6 +33,7 @@ All images and animations in this README were captured from the running app by
 | 13 | [Quantum states and revivals](#13-quantum-states-and-revivals) | Exact evolution by summing energy eigenstates (Hermite functions, sine modes) | Orthonormality, coherent state follows x₀ cos t with Δx = 1/√2, squeezed breathing, two-level frequency, exact revival at 4π and mirror image at 2π |
 | 14 | [Driven oscillator and resonance](#14-driven-oscillator-and-resonance) | RK4, amplitude and phase measured by projecting each drive period | A(ω) to 0.01 %, phase lag, free decay at rate γ, half-power width γ, Duffing peak bending and hysteresis |
 | 15 | [Logistic map](#15-logistic-map-the-road-to-chaos) | Exact iteration, density-shaded bifurcation diagram, Newton's method for superstable cycles | Fixed point and λ = ln\|2 − r\|, doublings at 3 and 1 + √6, Feigenbaum δ to 2·10⁻⁴, λ = ln 2 and the arcsine density at r = 4, period-3 window |
+| 16 | [Electric fields](#16-electric-fields-and-equipotentials) | RK4 field-line tracing, marching-squares equipotentials, velocity Verlet with adaptive steps | Coulomb and E = −∇V, Gauss's law on spheres, dipole 1/r³, lines along E ending on the opposite charge, contours |
 
 ### 1. Wave interference
 
@@ -260,6 +261,20 @@ their ratio converging to the Feigenbaum constant 4.6692.
 
 ![Bifurcation diagram of the logistic map with its Lyapunov exponent and a cobweb plot in the period-3 window](docs/media/logistic-map.png)
 
+### 16. Electric fields and equipotentials
+
+<img src="docs/media/electric-fields.gif" alt="Field lines of a dipole with a test charge moving between the charges" width="320" align="right" />
+
+Point charges in the plane, with field lines traced along E (RK4, a number of lines proportional to
+each charge), dashed equipotentials from marching squares and the potential as a red–blue map. Drag a
+charge and everything redraws; click elsewhere to release a test charge, which moves under the force
+with its energy ½v² + V conserved to about 10⁻⁷. Presets: dipole, like charges, +2/−1, quadrupole and
+parallel plates.
+
+<br clear="right" />
+
+![Field lines and equipotentials of a +2 and a −1 charge](docs/media/electric-fields.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -315,6 +330,7 @@ src/
     eigen.ts          eigenstate expansions for the harmonic oscillator and the infinite well
     driven.ts         driven damped (Duffing) oscillator, steady-state measurement, sweeps
     logistic.ts       logistic map: orbits, periods, Lyapunov exponent, superstable cycles, bifurcation density
+    electro.ts        point-charge fields and potentials, Gauss flux, field-line tracing, marching squares
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -354,7 +370,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **163 unit tests** in 23 files (`tests/`), covering the numerical cores and the shared libraries.
+- **169 unit tests** in 24 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -395,7 +411,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - logistic map: the fixed point 1 − 1/r with λ = ln|2 − r|; doublings at 3 and 1 + √6 and the exact
     period-2 cycle; ten superstable parameters converging to r∞ with δ within 2·10⁻⁴ of 4.66920;
     λ = ln 2 and the arcsine density at r = 4; the period-3 window; exponential separation in chaos.
-- **90 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - electric fields: Coulomb's law and E = −∇V by finite differences; Gauss's law on spheres (4π times
+    the enclosed charge, zero for none); the dipole's 1/r³ fall-off; traced lines point along E and
+    land on the opposite charge; every charge gets its share of lines; marching-squares contours.
+- **95 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
