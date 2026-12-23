@@ -509,5 +509,5 @@ test('blackbody: Wien peak, σT⁴ and the visible share follow the temperature'
   await expect(readouts).toContainText('peak b/T = 9.3 µm (infrared)')
   await expect(readouts).toContainText('visible < 0.1 %')
   await page.getByLabel('Show the classical prediction (Rayleigh–Jeans)').check()
-  await expect(page).toHaveURL(/rj=true/)
+  await expect(page).toHaveURL(/rj=1/)
 })
