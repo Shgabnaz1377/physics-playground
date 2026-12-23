@@ -63,6 +63,7 @@ const stills: Still[] = [
   { file: 'lorenz.png', path: '/sim/lorenz', theme: 'dark', wait: 9 },
   { file: 'orbits.png', path: '/sim/orbits?scenario=trojan&speed=8', theme: 'dark', wait: 10 },
   { file: 'coupled-oscillators.png', path: '/sim/coupled-oscillators?logSpeed=3', theme: 'dark', wait: 6 },
+  { file: 'random-walks.png', path: '/sim/random-walks?n=10000&speed=60', theme: 'dark', wait: 6 },
   { file: 'quantum-tunnelling.png', path: '/sim/quantum-tunnelling?potential=double&k0=1.1&sigma=10&speed=6', theme: 'dark', wait: 3.2 },
 ]
 
@@ -74,6 +75,7 @@ const clips: Clip[] = [
   { file: 'lorenz.gif', path: '/sim/lorenz?cloud=3000', theme: 'dark', warmup: 4, frames: 60, intervalMs: 70, width: 420 },
   { file: 'orbits.gif', path: '/sim/orbits?scenario=figure8&speed=2', theme: 'dark', warmup: 1.5, frames: 60, intervalMs: 60, width: 420 },
   { file: 'coupled-oscillators.gif', path: '/sim/coupled-oscillators?start=pluck&k=8&alpha=0.5&amp=1.5&logSpeed=1', theme: 'dark', warmup: 0.5, frames: 60, intervalMs: 60, width: 420 },
+  { file: 'random-walks.gif', path: '/sim/random-walks?n=3000&drift=0.15', theme: 'dark', warmup: 0.3, frames: 60, intervalMs: 60, width: 420 },
   { file: 'quantum-tunnelling.gif', path: '/sim/quantum-tunnelling?speed=5', theme: 'dark', warmup: 0.3, frames: 60, intervalMs: 60, width: 420 },
 ]
 

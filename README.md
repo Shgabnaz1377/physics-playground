@@ -29,6 +29,7 @@ All images and animations in this README were captured from the running app by
 | 9 | [Gravity and orbits](#9-gravity-and-orbits) | N-body; Euler, RK4, Verlet, Yoshida | Convergence orders 1/2/4/4, Kepler period, exact L and p, bounded vs drifting energy, figure-eight period, Routh limit |
 | 10 | [Lorenz attractor](#10-lorenz-attractor) | RK4 on a cloud of points, Benettin's method | Fixed points, Hopf ρ = 24.74, volume contraction −(σ+1+β), λ ≈ 0.906, regimes for ρ < 1 and ρ < ρ_H |
 | 11 | [Coupled oscillators and FPUT](#11-coupled-oscillators-and-fput) | Velocity Verlet on a chain of springs, normal-mode projection | ω_k = 2 sin(kπ/2(N+1)), modes keep their energy when α = 0, group velocity cos(q/2), FPUT recurrence: 98 % back in mode 1 at t ≈ 10,170 |
+| 12 | [Random walks and diffusion](#12-random-walks-and-diffusion) | Thousands of independent walkers: lattice, Gaussian and Lévy steps | ⟨r²⟩ = 4Dt within 3 %, Gaussian histogram (central limit theorem), drift, box limit 2L²/3, Lévy spread ∝ t^(1/α) |
 
 ### 1. Wave interference
 
@@ -199,6 +200,20 @@ so when a bond is squeezed past the edge of the cubic potential.
 
 ![Chain of 32 masses and the energy in its normal modes](docs/media/coupled-oscillators.png)
 
+### 12. Random walks and diffusion
+
+<img src="docs/media/random-walks.gif" alt="A cloud of random walkers drifting and spreading, with a histogram of positions" width="320" align="right" />
+
+Up to 20,000 walkers start at one point and take independent steps: ±1 on a lattice, Gaussian, or
+heavy-tailed Lévy flights. The page measures D = (⟨r²⟩ − ⟨x⟩²)/4t live (0.50 for Gaussian steps,
+0.25 on the lattice), draws the predicted √(4Dt) circle and the Gaussian the histogram of x should
+follow, and adds drift or reflecting walls. With Lévy flights the variance of a step is infinite,
+the central limit theorem fails, and the median distance grows like t^(1/α) instead of t^(1/2).
+
+<br clear="right" />
+
+![Random walkers spreading, with the histogram of x on its Gaussian](docs/media/random-walks.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -247,6 +262,7 @@ src/
     orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
     lorenz.ts         Lorenz system, point clouds, fixed points, Hopf value, Lyapunov exponent
     chain.ts          FPUT chain: velocity Verlet, normal modes, mode energies, wave packets
+    walk.ts           random walkers: lattice, Gaussian and Lévy steps, drift, walls, histograms
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -286,7 +302,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **135 unit tests** in 18 files (`tests/`), covering the numerical cores and the shared libraries.
+- **142 unit tests** in 19 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -315,7 +331,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     keeps its energy over 2000 time units; energy conserved to 1e-3 with α and β on; packets move at
     cos(q/2) within 3 %; damping decays energy at rate γ; the FPUT recurrence returns more than 95 %
     of the energy to mode 1 between t = 9,500 and 10,800.
-- **69 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - random walks: ⟨r²⟩ = 4Dt within 3 % for lattice and Gaussian steps; the lattice histogram is
+    within 0.02 total variation of the Gaussian; drift velocity; walls give ⟨r²⟩ = 2L²/3; the Lévy
+    median distance grows with exponent 1/α ± 0.05.
+- **73 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
