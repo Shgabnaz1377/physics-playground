@@ -1025,3 +1025,17 @@ test('edge settings show words, not NaN or Infinity', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('The integration became unstable')
   await expect(readouts).not.toContainText(/NaN|Infinity/)
 })
+
+test('lagrange: the potential behind the orbits follows the theme', async ({ page }) => {
+  await page.goto('/sim/lagrange?start=trojans')
+  const corner = () =>
+    page.locator('.stage canvas').first().evaluate((c) => {
+      const d = (c as unknown as { getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } }).getContext('2d').getImageData(4, 4, 1, 1).data
+      return d[0]! + d[1]! + d[2]!
+    })
+  await page.waitForTimeout(300)
+  const before = await corner()
+  await page.getByRole('button', { name: /Switch to (light|dark) theme/ }).click()
+  await expect.poll(corner).not.toBe(before)
+  expect(Math.abs((await corner()) - before)).toBeGreaterThan(200)
+})

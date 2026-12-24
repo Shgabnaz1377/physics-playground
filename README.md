@@ -1173,7 +1173,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **428 unit tests** in 73 files (`tests/`), covering the numerical cores and the shared libraries.
+- **429 unit tests** in 73 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1384,7 +1384,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - sky: blue scatters about six times more than red; air mass 1, 2 and about 38; the noon sky is
     bluer than white and the setting Sun redder; grey scattering gives exactly white; forward and
     back scattering are twice the sideways.
-- **342 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **343 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

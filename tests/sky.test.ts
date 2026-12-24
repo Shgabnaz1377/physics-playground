@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { airMass, chromaticity, cosAngle, rayleighDepth, skyRadiance, transmitted } from '@/physics/sky'
+import { airMass, chromaticity, cosAngle, phase, rayleighDepth, skyRadiance, transmitted } from '@/physics/sky'
 
 describe('why the sky is blue', () => {
   it('scatters blue about six times more than red', () => {
@@ -37,5 +37,15 @@ describe('why the sky is blue', () => {
     expect(skyRadiance(550, 10, 60, 0.3)).toBeGreaterThan(skyRadiance(550, 80, 60, 0.3))
     // Forward and backward scattering are twice as strong as sideways.
     expect(skyRadiance(500, 45, 45, 1) / skyRadiance(500, 45, 45, 0)).toBeCloseTo(2, 9)
+  })
+
+  it('factors into the phase function times a spectrum of elevation alone (what the panorama relies on)', () => {
+    for (const [nm, e, sun, c] of [[420, 5, 30, -0.7], [650, 70, 2, 0.95], [500, 40, 40, 0.1]] as const) {
+      for (const law of ['rayleigh', 'grey'] as const) {
+        const direct = skyRadiance(nm, e, sun, c, law, 2)
+        const factored = (phase(c) / phase(0)) * skyRadiance(nm, e, sun, 0, law, 2)
+        expect(factored / direct).toBeCloseTo(1, 12)
+      }
+    }
   })
 })
