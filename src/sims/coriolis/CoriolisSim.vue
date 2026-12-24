@@ -290,7 +290,8 @@ const fmtHours = (h: number) => (Number.isFinite(h) ? `${Math.floor(h)} h ${Math
       <template v-if="p.mode === 'carousel'">
         <span>carousel turns <b>{{ p.rpm }} rpm</b> ({{ (omega * R).toFixed(2) }} m/s at the edge)</span>
         <span>flight <b>{{ Number.isFinite(flight) ? flight.toFixed(2) : '–' }} s</b></span>
-        <span v-if="p.from === 'edge'">lands <b>{{ Math.abs(landing / DEG).toFixed(0) }}°</b> round the rim from the catcher ({{ missBy.toFixed(2) }} m along the rim) {{ landing < -1e-6 ? 'to their right' : landing > 1e-6 ? 'to their left' : '' }}</span>
+        <span v-if="p.from === 'edge' && !Number.isFinite(flight)">thrown along the rim, the ball leaves the carousel at once</span>
+        <span v-else-if="p.from === 'edge'">lands <b>{{ Math.abs(landing / DEG).toFixed(0) }}°</b> round the rim from the catcher ({{ missBy.toFixed(2) }} m along the rim) {{ landing < -1e-6 ? 'to their right' : landing > 1e-6 ? 'to their left' : '' }}</span>
         <span v-if="p.from === 'edge'">aim <b>{{ Number.isFinite(needed) ? (needed / DEG).toFixed(1) : '–' }}°</b> to hit them</span>
       </template>
       <template v-else>

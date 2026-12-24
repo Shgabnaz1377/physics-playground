@@ -1384,7 +1384,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - sky: blue scatters about six times more than red; air mass 1, 2 and about 38; the noon sky is
     bluer than white and the setting Sun redder; grey scattering gives exactly white; forward and
     back scattering are twice the sideways.
-- **341 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **342 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

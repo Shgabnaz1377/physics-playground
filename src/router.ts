@@ -27,7 +27,8 @@ function setHeadTag(selector: string, attr: 'content' | 'href', value: string) {
 // this keeps the tags right during in-app navigation as well.
 router.afterEach((to) => {
   const sim = to.name === 'sim' ? findSim(String(to.params.slug)) : undefined
-  const title = sim ? `${sim.title} · ${SITE_TITLE}` : SITE_TITLE
+  const missing = to.name === 'not-found' || (to.name === 'sim' && !sim)
+  const title = sim ? `${sim.title} · ${SITE_TITLE}` : missing ? `Page not found · ${SITE_TITLE}` : SITE_TITLE
   const description = sim ? sim.tagline : SITE_DESCRIPTION
   document.title = title
   setHeadTag('meta[name="description"]', 'content', description)

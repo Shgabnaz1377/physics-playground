@@ -85,6 +85,9 @@ test('theme toggle switches and persists', async ({ page }) => {
 test('unknown routes show the not-found page', async ({ page }) => {
   await page.goto('/sim/does-not-exist')
   await expect(page.getByRole('heading', { name: 'Nothing here' })).toBeVisible()
+  await expect(page).toHaveTitle('Page not found · Physics Playground')
+  await page.goto('/no/such/page')
+  await expect(page).toHaveTitle('Page not found · Physics Playground')
 })
 
 test.describe('on a phone-sized screen', () => {
@@ -1004,4 +1007,21 @@ test('sky: blue overhead at noon, the Sun reddened at sunset', async ({ page }) 
   await expect(readouts).toContainText(/blue \(450 nm\) getting through [0-9]%/)
   await page.goto('/sim/sky?elevation=60&law=grey')
   await expect(readouts).toContainText('zenith colour x, y 0.313')
+})
+
+test('edge settings show words, not NaN or Infinity', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  const cases: [string, string | RegExp][] = [
+    ['/sim/coriolis?aim=90', 'the ball leaves the carousel at once'],
+    ['/sim/thin-films?mode=rings&angle=60', 'totally reflected inside the glass'],
+    ['/sim/lorenz?sigma=1', 'C± stay stable for every ρ'],
+  ]
+  for (const [url, text] of cases) {
+    await page.goto(url)
+    await expect(readouts).toContainText(text)
+    await expect(readouts).not.toContainText(/NaN|Infinity/)
+  }
+  await page.goto('/sim/double-pendulum?theta1=180&theta2=180&mass=5&length=2&g=25&dt=0.05&delta=-2&speed=3')
+  await expect(page.getByRole('alert')).toContainText('The integration became unstable')
+  await expect(readouts).not.toContainText(/NaN|Infinity/)
 })

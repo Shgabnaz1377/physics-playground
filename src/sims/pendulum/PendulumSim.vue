@@ -87,7 +87,7 @@ function step(dt: number) {
     pending -= p.dt
     n++
   }
-  if (!finite(a.y) || !finite(b.y) || !Number.isFinite(a.energy())) {
+  if (!finite(a.y) || !finite(b.y) || !Number.isFinite(a.energy()) || !Number.isFinite(b.energy())) {
     a.y.set(savedA)
     b.y.set(savedB)
     a.t = savedT[0]
