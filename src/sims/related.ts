@@ -276,4 +276,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'ising', why: 'Another critical point, with the same divergences and the same universal flavour.' },
     { slug: 'heat-engine', why: 'More pressure–volume diagrams: the area inside a loop is work.' },
   ],
+  'thin-films': [
+    { slug: 'diffraction', why: 'Interference again, this time from slits and apertures.' },
+    { slug: 'polarisation', why: 'The Fresnel coefficients differ for the two polarisations; Brewster\'s angle kills one.' },
+    { slug: 'rainbow', why: 'Another way water splits white light into colours.' },
+  ],
 }

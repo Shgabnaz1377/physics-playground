@@ -366,6 +366,13 @@ export const simMeta: SimMeta[] = [
     topics: ['phase transitions', 'van der Waals', 'critical point'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'thin-films',
+    title: 'Thin films: soap bubbles and coated lenses',
+    tagline: 'Watch a soap film drain through its interference colours to black, make Newton\'s rings, and see why coated lenses glint purple.',
+    topics: ['interference', 'thin films', 'colour'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -847,4 +847,16 @@ test('vdw: boiling at a flat pressure, and no boiling above the critical point',
   await expect(readouts).toContainText('all liquid')
   await page.goto('/sim/vdw?t=1.1&v=1.5&sweep=false')
   await expect(readouts).toContainText('supercritical fluid')
+})
+
+test('thin-films: a black film at the top, and a coating that cuts glass reflection', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/thin-films?at=0&drain=false')
+  await expect(readouts).toContainText('thickness at the probe 6 nm')
+  await expect(readouts).toContainText(/reflects 0\.\d\d% of green/)
+  await page.goto('/sim/thin-films?mode=coating&n=1.38&at=0.25')
+  await expect(readouts).toContainText('thickness at the probe 100 nm')
+  await expect(readouts).toContainText('reflects 1.2')
+  await page.goto('/sim/thin-films?mode=rings&at=0')
+  await expect(readouts).toContainText('reflects 0.00% of green')
 })

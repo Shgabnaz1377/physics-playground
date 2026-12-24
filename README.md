@@ -68,6 +68,7 @@ All images and animations in this README were captured from the running app by
 | 48 | [Mandelbrot and Julia sets](#48-the-mandelbrot-set-and-julia-sets) | Zoom and pan the Mandelbrot set, drawn progressively; click any c to see the orbit of 0 and its Julia set | Known members, the cardioid shortcut against iteration, bulb periods and the rabbit, the logistic-map link, the circle Julia set, the area ≈ 1.506 |
 | 49 | [Rotating frames](#49-rotating-frames-coriolis-and-foucault) | A throw across a turning carousel seen from the ground and from the ride, with the aim needed to hit a friend; Foucault's pendulum at any latitude | Rotating-frame equations reproduce the rotated straight line, rightward deflection and Jacobi energy, Foucault against the exact solution, Ω sin φ precession, the aim on a carousel |
 | 50 | [Boiling and the critical point](#50-boiling-and-the-critical-point) | A van der Waals gas squeezed in a cylinder: condensation at a flat pressure, Maxwell's equal areas, metastable states and the critical point | Critical inflection, tabulated boiling pressure and equal areas, the dome closing at the critical point, lever rule, ideal-gas limit |
+| 51 | [Thin films](#51-thin-films-soap-bubbles-and-coated-lenses) | A draining soap film, Newton's rings and an antireflection coating in true colour, with the reflected spectrum at a probe | Fresnel limit, black film, quarter-wave peak and bound, perfect and MgF₂ coatings, blue shift with angle, Brewster's angle, colour white and black, Newton's ring radii |
 
 ### 1. Wave interference
 
@@ -809,6 +810,20 @@ critical point. Above it, liquid and gas are one fluid and the squeeze is smooth
 
 ![Maxwell's equal areas on a van der Waals isotherm](docs/media/vdw.png)
 
+### 51. Thin films: soap bubbles and coated lenses
+
+<img src="docs/media/thin-films.gif" alt="A vertical soap film draining through bands of interference colour" width="320" align="right" />
+
+A vertical soap film drains into a wedge, and its bands of colour slide down until the top turns
+black. The colours are computed, not painted: the exact Airy reflectance for both polarisations is
+integrated against the CIE colour-matching functions under daylight and converted to sRGB. A probe
+shows the reflected spectrum anywhere on the film. The same physics makes Newton's rings under a
+lens and the faint purple of a magnesium fluoride lens coating.
+
+<br clear="right" />
+
+![A soap film's interference colours and the spectrum at one point](docs/media/thin-films.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -897,6 +912,7 @@ src/
     schwarzschild.ts  geodesics round a black hole: orbits, light rays and radial infall
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
+    thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
     traffic.ts        the Nagel–Schreckenberg traffic model and its flow–density curve
     vdw.ts            the van der Waals gas: Maxwell's construction, spinodals, lever rule
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
@@ -938,7 +954,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **366 unit tests** in 58 files (`tests/`), covering the numerical cores and the shared libraries.
+- **371 unit tests** in 59 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1108,7 +1124,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - vdw: the critical point is an inflection; Maxwell's line gives the tabulated boiling pressure
     (0.647 at 0.9 T_c) with equal areas; the coexistence region closes at the critical point as the
     boiling pressure rises; the lever rule; the ideal-gas limit at large volume.
-- **266 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - thinfilm: a single interface gives the Fresnel 4%; a film far thinner than light is black; a
+    quarter-wave film reaches the two-surface maximum and never exceeds it; √n_glass at a quarter
+    wave is a perfect coating and MgF₂ cuts 4.3% to 1.3%; colours shift blue with angle; Brewster's
+    angle; a mirror is white; Newton's dark rings fall at √(kλR).
+- **271 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
