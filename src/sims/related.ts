@@ -351,4 +351,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'blackbody', why: 'Where the Sun\'s spectrum comes from.' },
     { slug: 'thin-films', why: 'Colour from interference, computed the same way.' },
   ],
+  'rolling': [
+    { slug: 'brachistochrone', why: 'Another race down a slope, where the shape of the track decides.' },
+    { slug: 'spinning', why: 'More about moments of inertia, and what spinning bodies do.' },
+    { slug: 'projectile', why: 'Motion under gravity alone, with nothing to spin up.' },
+  ],
 }

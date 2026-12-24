@@ -471,6 +471,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Rayleigh scattering', 'colour', 'atmosphere'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'rolling',
+    title: 'Rolling down a slope',
+    tagline: 'A ball, a cylinder, a hollow ball and a hoop race down a slope: only how the mass is spread out decides, and steep slopes make them skid.',
+    topics: ['moment of inertia', 'rolling', 'friction'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

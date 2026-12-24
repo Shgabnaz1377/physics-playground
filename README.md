@@ -83,6 +83,7 @@ All images and animations in this README were captured from the running app by
 | 63 | [Radioactive decay](#63-radioactive-decay-and-half-lives) | A grid of nuclei each decaying at random, with counted and predicted curves, and an optional A → B → C chain | Memoryless decay, half-lives and the exponential, √N fluctuations, Bateman's chain solution, the daughter's peak, secular equilibrium |
 | 64 | [Diffusion-limited aggregation](#64-diffusion-limited-aggregation) | Random walkers sticking to a growing lattice cluster, coloured by arrival, with a live fractal-dimension fit | Tip screening and branching instability, mass–radius scaling N ∝ r^D with D ≈ 1.71, the effect of a sticking probability |
 | 65 | [Why the sky is blue](#65-why-the-sky-is-blue-and-sunsets-are-red) | The whole sky computed by single Rayleigh scattering, colour by colour, with the Sun's colour and three spectra; play a sunset | Rayleigh's 1/λ⁴, air mass and the reddened Sun, the 1 + cos²θ phase function, why clouds are white |
+| 66 | [Rolling down a slope](#66-rolling-down-a-slope) | A solid ball, a cylinder, a hollow ball, a hoop and an ice block race down one slope, with the energy split into motion, spin and heat | a = g sin θ / (1 + k), the finishing order and the √(1 + k) law, energy kept while rolling, the skid threshold, heat lost in a skid |
 
 ### 1. Wave interference
 
@@ -1029,6 +1030,20 @@ that is the same for every colour and the sky turns white; pile on more air and 
 
 ![The sky with the Sun four degrees up](docs/media/sky.png)
 
+### 66. Rolling down a slope
+
+<img src="docs/media/rolling.gif" alt="A ball, a cylinder, a hollow ball, a hoop and a block racing down a slope" width="320" align="right" />
+
+Five bodies released together down the same slope: a solid ball, a solid cylinder, a hollow ball, a
+hoop and a frictionless ice block. Mass and radius cancel, so only how the mass is spread out decides
+the race, and the times go as √(1 + k) with I = k m r². Bars show where the released energy goes:
+into moving along, into spinning, and, when the slope is too steep or slippery for friction to spin a
+body up, into heat in the skid. Bodies that skid all arrive together, whatever their shape.
+
+<br clear="right" />
+
+![Some bodies skidding on a 40° slope](docs/media/rolling.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1130,6 +1145,7 @@ src/
     decay.ts          memoryless decay of nuclei, Bateman chains, secular equilibrium
     dla.ts            lattice diffusion-limited aggregation, mass–radius dimension
     sky.ts            Rayleigh optical depth, air mass, single-scattering sky radiance
+    rolling.ts        rolling and skidding down a slope: accelerations, the skid threshold, energy split
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1174,7 +1190,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **495 unit tests** in 74 files (`tests/`), covering the numerical cores and the shared libraries.
+- **501 unit tests** in 75 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1385,7 +1401,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - sky: blue scatters about six times more than red; air mass 1, 2 and about 38; the noon sky is
     bluer than white and the setting Sun redder; grey scattering gives exactly white; forward and
     back scattering are twice the sideways.
-- **344 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - rolling: a = g sin θ / (1 + k) for every roller; ball, cylinder, hollow ball, hoop in that order
+    with times as √(1 + k); rolling keeps the energy and a hoop splits it evenly; the skid threshold,
+    and a skid's lost energy is exactly the heat.
+- **349 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

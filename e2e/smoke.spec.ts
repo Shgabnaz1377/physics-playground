@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -243,7 +243,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(16)
+  await expect(cards).toHaveCount(17)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -1063,4 +1063,18 @@ test('the keyboard can point, click and drag on the picture', async ({ page }) =
   for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowRight')
   await page.keyboard.press('g')
   await expect.poll(picture).not.toBe(before)
+})
+
+test('rolling: the ball beats the hoop by √(1.4/2), and skidders arrive together', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/rolling?angle=20&mu=0.6&length=2')
+  await expect(readouts).toContainText('all roll without slipping')
+  const text = (await readouts.textContent()) ?? ''
+  const ball = Number(/solid ball ([\d.]+) s/.exec(text)![1])
+  const hoop = Number(/hoop ([\d.]+) s/.exec(text)![1])
+  expect(hoop / ball).toBeCloseTo(Math.sqrt(2 / 1.4), 2)
+  await page.goto('/sim/rolling?angle=40&mu=0.25')
+  await expect(readouts).toContainText('the solid cylinder, hollow ball and hoop skid')
+  await expect(readouts).toContainText('hoop 0.95 s (skids)')
+  await expect(readouts).toContainText('hollow ball 0.95 s (skids)')
 })

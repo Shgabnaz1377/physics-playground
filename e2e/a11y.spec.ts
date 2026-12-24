@@ -61,6 +61,7 @@ const PAGES = [
   '/sim/decay',
   '/sim/dla',
   '/sim/sky',
+  '/sim/rolling',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

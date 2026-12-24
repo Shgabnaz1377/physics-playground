@@ -276,6 +276,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./sky/SkySim.vue'),
     thumb: () => import('./sky/thumb'),
   },
+  'rolling': {
+    load: () => import('./rolling/RollingSim.vue'),
+    thumb: () => import('./rolling/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
