@@ -64,6 +64,7 @@ All images and animations in this README were captured from the running app by
 | 44 | [Epidemics](#44-epidemics-sir-on-a-grid) | SIR on a grid of people with local and random contacts, against the mean-field curves; vaccination and the herd-immunity threshold | Final-size equation, mean-field peak and end, fully mixed simulation within 2 % of the mean field, local contacts slower and smaller, vaccination above and below the threshold, counts consistent |
 | 45 | [The brachistochrone](#45-the-brachistochrone-fastest-way-down) | Beads race from A to B down a straight ramp, a circular arc, a drop, a curve you shape and the cycloid; then Huygens' tautochrone bowl beside a round one | Straight-ramp formula, the cycloid through B and its exact time, the cycloid beats every other curve, the tautochrone time from any height against a round bowl, no climbing above the start |
 | 46 | [Polarised light](#46-polarised-light-polarisers-and-wave-plates) | The electric field of a beam drawn in 3D through polarisers and wave plates, with end-on views: Malus's law, three and many polarisers, quarter- and half-wave plates | Malus's law, crossed polarisers, the three-polariser eighth and N-step formula, quarter-wave plate makes circular light, half-wave plate rotates by 2θ, turning direction, no energy gain |
+| 47 | [Rainbows](#47-rainbows-light-in-a-raindrop) | Rays traced through a drop with the colours split, the deviation curve with its turning point, and the sky they paint: primary, reversed secondary and Alexander's dark band, for water or glass | Bow angles against a brute-force search, red outside the primary and inside the secondary, the dark band, the sky brightest at the bow, Fresnel fractions summing to one, traced rays |
 
 ### 1. Wave interference
 
@@ -748,6 +749,21 @@ elliptical, and a half-wave plate rotates it. It uses Jones calculus throughout.
 
 ![A quarter-wave plate turning linear light circular, with end-on views](docs/media/polarisation.png)
 
+### 47. Rainbows: light in a raindrop
+
+<img src="docs/media/rainbow.gif" alt="Sunlight split into colours inside a raindrop, and the rainbow it makes in the sky" width="320" align="right" />
+
+Descartes' rainbow. Rays enter a drop at every height and leave after one or two internal reflections.
+Near one special ray the exit angle stops changing, so light piles up there: 42° from the antisolar
+point for one reflection and 51° for two. A second panel paints the sky with your back to the Sun,
+adding up rays for twelve wavelengths with Fresnel weights. It shows red outside the primary, the
+reversed secondary, and the darker band between them. Lower the Sun for a full half circle, or switch
+to glass beads for a 21° bow.
+
+<br clear="right" />
+
+![Rays through a raindrop beside the primary and secondary bows in the sky](docs/media/rainbow.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -819,6 +835,7 @@ src/
     doppler.ts        moving-source wavefronts, arrival times, retarded time, Doppler formula, Mach angle
     hydrogen.ts       hydrogen eigenstates: Laguerre radial functions, real spherical harmonics, |ψ|² sampling
     lbm.ts            lattice Boltzmann D2Q9: fused stream and collide, bounce-back and mirror walls, wall forces
+    rainbow.ts        Descartes deviation, rainbow angles, Fresnel weights, sky profile
     relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
     kuramoto.ts       Kuramoto oscillators: mean-field RK4, quantile frequencies, critical coupling, steady r
     percolation.ts    union–find clusters on square and triangular lattices, Newman–Ziff thresholds
@@ -873,7 +890,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **346 unit tests** in 54 files (`tests/`), covering the numerical cores and the shared libraries.
+- **351 unit tests** in 55 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1028,7 +1045,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     for N steps, rising towards ½; a quarter-wave plate at 45° gives circular light and two make a
     half-wave plate; a half-wave plate turns linear light by 2θ without loss; circular light turns
     the way its sign says and a polariser passes half of it at any angle; nothing passive adds energy.
-- **246 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - rainbow: primary at 42° and secondary at 51° for n = 4/3, matching a brute-force search for the
+    extreme deviation; red outside the primary and inside the secondary, the primary about 1.7° wide;
+    no once- or twice-reflected light between the bows, and the sky brightest at the bow; Fresnel
+    fractions over every path add up to one; traced rays stay on the drop and leave at D.
+- **251 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

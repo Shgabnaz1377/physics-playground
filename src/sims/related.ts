@@ -256,4 +256,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'optics', why: 'Light as rays through lenses, before its direction of vibration matters.' },
     { slug: 'quantum-states', why: 'One photon\'s polarisation is a qubit: the same two-component states, now as probabilities.' },
   ],
+  'rainbow': [
+    { slug: 'optics', why: 'Snell\'s law and ray tracing through lenses, the same rules in a different shape.' },
+    { slug: 'polarisation', why: 'Fresnel\'s reflection depends on polarisation, which is why rainbow light is strongly polarised.' },
+    { slug: 'blackbody', why: 'Where the white sunlight\'s spectrum comes from before the drop splits it.' },
+  ],
 }

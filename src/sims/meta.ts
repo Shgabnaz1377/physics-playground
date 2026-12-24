@@ -338,6 +338,13 @@ export const simMeta: SimMeta[] = [
     topics: ['polarisation', 'Jones calculus', 'optics'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'rainbow',
+    title: 'Rainbows: light in a raindrop',
+    tagline: 'Trace sunlight through a raindrop and see why the rays bunch at 42°: the primary bow, the reversed secondary, the dark band between, and the sky they paint.',
+    topics: ['refraction', 'dispersion', 'caustics'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
