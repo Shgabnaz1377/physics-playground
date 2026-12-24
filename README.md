@@ -63,6 +63,7 @@ All images and animations in this README were captured from the running app by
 | 43 | [Turing patterns](#43-turing-patterns-reaction-and-diffusion) | Gray–Scott reaction–diffusion: dividing spots, mazes, coral, holes and turbulence from a few drops, with a clickable map of feed and kill rates that shades where the flat mixture is Turing-unstable | Bare dish is a fixed point, diffusion conserves food, uniform states and the saddle-node line, Turing growth only with unequal diffusion (formula and simulation), spots divide, mazes fill, symmetry kept |
 | 44 | [Epidemics](#44-epidemics-sir-on-a-grid) | SIR on a grid of people with local and random contacts, against the mean-field curves; vaccination and the herd-immunity threshold | Final-size equation, mean-field peak and end, fully mixed simulation within 2 % of the mean field, local contacts slower and smaller, vaccination above and below the threshold, counts consistent |
 | 45 | [The brachistochrone](#45-the-brachistochrone-fastest-way-down) | Beads race from A to B down a straight ramp, a circular arc, a drop, a curve you shape and the cycloid; then Huygens' tautochrone bowl beside a round one | Straight-ramp formula, the cycloid through B and its exact time, the cycloid beats every other curve, the tautochrone time from any height against a round bowl, no climbing above the start |
+| 46 | [Polarised light](#46-polarised-light-polarisers-and-wave-plates) | The electric field of a beam drawn in 3D through polarisers and wave plates, with end-on views: Malus's law, three and many polarisers, quarter- and half-wave plates | Malus's law, crossed polarisers, the three-polariser eighth and N-step formula, quarter-wave plate makes circular light, half-wave plate rotates by 2θ, turning direction, no energy gain |
 
 ### 1. Wave interference
 
@@ -733,6 +734,20 @@ to a round bowl where they don't.
 
 ![The race from A to B, with the cycloid in the lead](docs/media/brachistochrone.png)
 
+### 46. Polarised light: polarisers and wave plates
+
+<img src="docs/media/polarisation.gif" alt="A light wave turned from linear to circular by a quarter-wave plate" width="320" align="right" />
+
+The electric field of a light beam is drawn in perspective as it passes polarisers and wave plates,
+with an end-on view after each element. Unpolarised light loses half at the first polariser. The page
+covers Malus's law, the third polariser that lets light through two crossed ones, and forty small steps
+that turn the light by 90° almost for free. A quarter-wave plate turns linear light circular or
+elliptical, and a half-wave plate rotates it. It uses Jones calculus throughout.
+
+<br clear="right" />
+
+![A quarter-wave plate turning linear light circular, with end-on views](docs/media/polarisation.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -785,6 +800,7 @@ src/
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
     kmeans.ts         k-means: Lloyd's algorithm, random and k-means++ seeding, datasets
+    polarisation.ts   Jones calculus: polarisers, wave plates, Stokes parameters, ellipse
     projectile.ts     projectiles with quadratic drag (RK4), terminal speed, best launch angle
     bell.ts           Bell/CHSH tests: singlet pairs, a local hidden-variable model, tallies
     biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
@@ -857,7 +873,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **341 unit tests** in 53 files (`tests/`), covering the numerical cores and the shared libraries.
+- **346 unit tests** in 54 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1008,7 +1024,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     sampled cycloid ends at B and matches θ√(r/g); it beats the ramp, the arc, the drop and sample
     Bézier curves; five release heights in the cycloid bowl all take π√(r/g), while a round bowl from
     90° takes 18 % longer; a bead never passes a point above its start.
-- **241 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - polarisation: Malus's law and crossed polarisers; the three-polariser eighth and ½ cos^{2N}(90°/N)
+    for N steps, rising towards ½; a quarter-wave plate at 45° gives circular light and two make a
+    half-wave plate; a half-wave plate turns linear light by 2θ without loss; circular light turns
+    the way its sign says and a polariser passes half of it at any angle; nothing passive adds energy.
+- **246 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

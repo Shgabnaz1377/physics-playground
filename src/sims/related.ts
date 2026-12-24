@@ -251,4 +251,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'optics', why: 'Bernoulli solved it with light: Snell\'s law and Fermat\'s principle of least time.' },
     { slug: 'double-pendulum', why: 'Pendulums again, where large swings lead to chaos rather than perfect timing.' },
   ],
+  'polarisation': [
+    { slug: 'em-waves', why: 'Where the transverse field comes from: Maxwell\'s equations and travelling waves.' },
+    { slug: 'optics', why: 'Light as rays through lenses, before its direction of vibration matters.' },
+    { slug: 'quantum-states', why: 'One photon\'s polarisation is a qubit: the same two-component states, now as probabilities.' },
+  ],
 }

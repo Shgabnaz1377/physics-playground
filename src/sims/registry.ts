@@ -196,6 +196,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./brachistochrone/BrachistochroneSim.vue'),
     thumb: () => import('./brachistochrone/thumb'),
   },
+  'polarisation': {
+    load: () => import('./polarisation/PolarisationSim.vue'),
+    thumb: () => import('./polarisation/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

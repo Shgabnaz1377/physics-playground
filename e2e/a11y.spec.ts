@@ -41,6 +41,7 @@ const PAGES = [
   '/sim/turing',
   '/sim/epidemic',
   '/sim/brachistochrone',
+  '/sim/polarisation',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

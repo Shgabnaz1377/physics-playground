@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -786,4 +786,15 @@ test('brachistochrone: the cycloid wins the race, and the cycloid bowl keeps tim
   expect(after).toBeGreaterThan(before)
   await page.goto('/sim/brachistochrone?mode=tautochrone')
   await expect(readouts).toContainText('all four reach the bottom at 0.709 s')
+})
+
+test('polarisation: three polarisers pass an eighth, and a quarter-wave plate at 45° makes circular light', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/polarisation?setup=three&a1=45')
+  await expect(readouts).toContainText('at the end 12.5% of the source, linear at 90°')
+  await page.goto('/sim/polarisation?setup=three&a1=0')
+  await expect(readouts).toContainText('at the end 0.000% of the source')
+  await page.goto('/sim/polarisation?setup=quarter&a1=45&a2=30')
+  await expect(readouts).toContainText('after the plate: circular')
+  await expect(readouts).toContainText('at the end 25.0% of the source')
 })

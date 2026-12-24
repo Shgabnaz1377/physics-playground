@@ -331,6 +331,13 @@ export const simMeta: SimMeta[] = [
     topics: ['calculus of variations', 'energy conservation', 'cycloid'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'polarisation',
+    title: 'Polarised light: polarisers and wave plates',
+    tagline: 'Watch the electric field of a light beam through polarisers and wave plates: Malus\'s law, the three-polariser surprise, and linear light turned circular.',
+    topics: ['polarisation', 'Jones calculus', 'optics'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
