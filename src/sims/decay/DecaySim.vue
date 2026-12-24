@@ -31,8 +31,11 @@ const counts = ref<[number, number, number]>([0, 0, 0])
 /** Sampled history: time and counts of A, B and C. */
 let hist: number[] = []
 let decays = 0
+let expDecays = 0
 let window1 = 0
 const activity = ref(0)
+/** What λN predicts, averaged over the same window as the measured activity. */
+const expectedActivity = ref(0)
 
 function restart() {
   species = new Uint8Array(p.N)
@@ -40,8 +43,10 @@ function restart() {
   t.value = 0
   hist = [0, p.N, 0, 0]
   decays = 0
+  expDecays = 0
   window1 = 0
   activity.value = 0
+  expectedActivity.value = p.N * l1.value
   counts.value = [p.N, 0, 0]
   invalidate()
 }
@@ -51,6 +56,8 @@ function step(dt: number) {
   const T = dt * p.speed
   // Small steps keep 1 − e^(−λ dt) close to the true per-step chance.
   const n = Math.max(1, Math.ceil(T / 0.02))
+  const [a0, b0] = counts.value
+  expDecays += (l1.value * a0 + (p.chain ? l2.value * b0 : 0)) * T
   for (let i = 0; i < n; i++) {
     const [d1, d2] = stepNuclei(species, l1.value, l2.value, T / n, rnd, p.chain)
     decays += d1 + d2
@@ -59,7 +66,9 @@ function step(dt: number) {
   window1 += T
   if (window1 >= 1) {
     activity.value = decays / window1
+    expectedActivity.value = expDecays / window1
     decays = 0
+    expDecays = 0
     window1 = 0
   }
   counts.value = count(species)
@@ -181,10 +190,6 @@ function reset() {
 }
 
 const expected = computed(() => bateman(p.N, l1.value, p.chain ? l2.value : 1e9, t.value))
-const expectedActivity = computed(() => {
-  const [a, b] = bateman(p.N, l1.value, l2.value, t.value)
-  return l1.value * a + (p.chain ? l2.value * b : 0)
-})
 const halves = computed(() => t.value / p.T1)
 </script>
 
@@ -209,7 +214,7 @@ const halves = computed(() => t.value / p.T1)
       <span>time <b>{{ t.toFixed(1) }} s</b> ({{ halves.toFixed(2) }} half-lives)</span>
       <span>parent left <b>{{ counts[0] }}</b> (expected {{ expected[0].toFixed(0) }})</span>
       <span v-if="p.chain">daughter <b>{{ counts[1] }}</b> (expected {{ expected[1].toFixed(0) }})</span>
-      <span>activity <b>{{ activity.toFixed(0) }}</b> decays/s (expected {{ expectedActivity.toFixed(0) }})</span>
+      <span>activity over the last second <b>{{ activity.toFixed(0) }}</b> decays/s (λN gives {{ expectedActivity.toFixed(0) }})</span>
     </template>
 
     <template #controls>

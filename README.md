@@ -81,6 +81,7 @@ All images and animations in this README were captured from the running app by
 | 61 | [The driven pendulum](#61-the-driven-pendulum-road-to-chaos) | A damped pendulum under a periodic torque, its angle trace with once-a-cycle strobe dots, a progressive bifurcation diagram and the Poincaré section | Linear response, period doubling 1 → 2 → 4 → 8 at Taylor's drive strengths, the Feigenbaum cascade, sensitive dependence, strange attractors |
 | 62 | [Tides](#62-tides-why-two-bulges) | The Earth turning inside its ocean, stretched by the Moon and Sun, with the tidal-force arrows and an equatorial town's tide over sixteen days | The tidal force's 2 : −1 stretch and 1/d³ fall-off, two high tides a lunar day, the Sun's 46% share, spring and neap tides |
 | 63 | [Radioactive decay](#63-radioactive-decay-and-half-lives) | A grid of nuclei each decaying at random, with counted and predicted curves, and an optional A → B → C chain | Memoryless decay, half-lives and the exponential, √N fluctuations, Bateman's chain solution, the daughter's peak, secular equilibrium |
+| 64 | [Diffusion-limited aggregation](#64-diffusion-limited-aggregation) | Random walkers sticking to a growing lattice cluster, coloured by arrival, with a live fractal-dimension fit | Tip screening and branching instability, mass–radius scaling N ∝ r^D with D ≈ 1.71, the effect of a sticking probability |
 
 ### 1. Wave interference
 
@@ -1000,6 +1001,19 @@ says, and fades; with a long-lived parent it settles into secular equilibrium.
 
 ![A decay chain: parent, daughter and stable end product against Bateman's curves](docs/media/decay.png)
 
+### 64. Diffusion-limited aggregation
+
+<img src="docs/media/dla.gif" alt="A branching fractal cluster growing from its seed" width="320" align="right" />
+
+Walkers released on a circle random-walk on a lattice until they touch the cluster and freeze. Tips
+catch walkers before they can reach the fjords, so the cluster branches like frost or lightning; the
+view zooms out as it grows and colours each particle by when it arrived. A mass–radius fit gives the
+fractal dimension, settling near 1.7, and a lower chance of sticking thickens the arms.
+
+<br clear="right" />
+
+![A twelve-thousand-particle aggregate](docs/media/dla.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1098,6 +1112,7 @@ src/
     drivenpendulum.ts damped driven pendulum: RK4, strobe sections, period detection
     tides.ts          tidal accelerations and equilibrium tides from the Moon and Sun
     decay.ts          memoryless decay of nuclei, Bateman chains, secular equilibrium
+    dla.ts            lattice diffusion-limited aggregation, mass–radius dimension
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1142,7 +1157,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **420 unit tests** in 71 files (`tests/`), covering the numerical cores and the shared libraries.
+- **423 unit tests** in 72 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1348,7 +1363,9 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     neaps.
   - decay: halving each half-life; Bateman's curves keep the total and the daughter peaks where
     predicted; secular equilibrium; forty thousand memoryless dice follow the curves within their spread.
-- **331 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - dla: the cluster is connected, its mass–radius dimension lies between 1.55 and 1.85, and
+    slippery walkers pack it tighter.
+- **336 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

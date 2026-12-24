@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -971,12 +971,24 @@ test('tides: spring tides at new moon, neaps a week later', async ({ page }) => 
   await expect(readouts).toContainText('neap tides')
 })
 
-test('decay: about half the nuclei are left after one half-life', async ({ page }) => {
+test('decay: the counted nuclei follow the exponential within their spread', async ({ page }) => {
   const readouts = page.locator('.readouts')
   await page.goto('/sim/decay?T1=8&N=10000&speed=2')
-  await expect(readouts).toContainText(/\(1\.0\d half-lives\)/, { timeout: 15000 })
+  await expect(readouts).toContainText(/\(([1-9]|0\.[5-9])\d*\.?\d* half-lives\)/, { timeout: 15000 })
+  const text = (await readouts.textContent()) ?? ''
+  const left = Number(/parent left (\d+)/.exec(text)![1])
+  const expected = Number(/parent left \d+ \(expected (\d+)\)/.exec(text)![1])
+  expect(left).toBeLessThan(9000)
+  // Each nucleus decays at random, so the count strays from N₀e^(−λt) by about its square root.
+  expect(Math.abs(left - expected)).toBeLessThan(5 * Math.sqrt(expected) + 5)
+})
+
+test('dla: the cluster grows to a fractal of dimension about 1.7', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/dla?target=3000')
+  await expect(readouts).toContainText('particles 3,001', { timeout: 20000 })
   const text = await readouts.textContent()
-  const left = Number(/parent left (\d+)/.exec(text ?? '')![1])
-  expect(left).toBeGreaterThan(4500)
-  expect(left).toBeLessThan(5500)
+  const D = Number(/fractal dimension (\d\.\d+)/.exec(text ?? '')![1])
+  expect(D).toBeGreaterThan(1.5)
+  expect(D).toBeLessThan(1.9)
 })

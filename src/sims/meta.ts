@@ -457,6 +457,13 @@ export const simMeta: SimMeta[] = [
     topics: ['half-life', 'randomness', 'decay chains'],
     area: 'Quantum',
   },
+  {
+    slug: 'dla',
+    title: 'Diffusion-limited aggregation',
+    tagline: 'Random walkers stick where they first touch and grow a branching fractal like frost or lightning, with dimension 1.7.',
+    topics: ['fractals', 'random walks', 'pattern formation'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

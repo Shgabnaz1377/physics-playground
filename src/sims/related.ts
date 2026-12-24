@@ -341,4 +341,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'random-walks', why: 'More randomness that turns predictable in bulk.' },
     { slug: 'epidemic', why: 'Another population that changes by chance encounters, with its own equations.' },
   ],
+  'dla': [
+    { slug: 'random-walks', why: 'The random walks that build the cluster, on their own.' },
+    { slug: 'percolation', why: 'Another random fractal, with a dimension of its own.' },
+    { slug: 'sandpile', why: 'Fractal structure that nobody tuned, from simple rules.' },
+  ],
 }
