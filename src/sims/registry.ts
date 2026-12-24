@@ -232,6 +232,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./rlc/RlcSim.vue'),
     thumb: () => import('./rlc/thumb'),
   },
+  'chladni': {
+    load: () => import('./chladni/ChladniSim.vue'),
+    thumb: () => import('./chladni/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
