@@ -19,7 +19,7 @@ export function spinodals(t: number): [number, number] | null {
   const g = (v: number) => 4 * t * v ** 3 - (3 * v - 1) ** 2
   const bis = (lo: number, hi: number) => {
     let glo = g(lo)
-    for (let k = 0; k < 100; k++) {
+    for (let k = 0; k < 64; k++) {
       const m = (lo + hi) / 2
       const gm = g(m)
       if (gm * glo <= 0) hi = m
@@ -39,7 +39,7 @@ export function outerRoots(p: number, t: number): [number, number] {
   const f = (v: number) => pressure(v, t) - p
   const bis = (lo: number, hi: number) => {
     let flo = f(lo)
-    for (let k = 0; k < 100; k++) {
+    for (let k = 0; k < 64; k++) {
       const m = (lo + hi) / 2
       const fm = f(m)
       if (fm * flo <= 0) hi = m
@@ -76,7 +76,7 @@ export function maxwell(t: number): Coexistence | null {
     const [vl, vg] = outerRoots(p, t)
     return work(vg, t) - work(vl, t) - p * (vg - vl)
   }
-  for (let k = 0; k < 100; k++) {
+  for (let k = 0; k < 64; k++) {
     const m = (lo + hi) / 2
     if (net(m) > 0) lo = m
     else hi = m
