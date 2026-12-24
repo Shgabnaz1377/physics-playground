@@ -204,6 +204,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./rainbow/RainbowSim.vue'),
     thumb: () => import('./rainbow/thumb'),
   },
+  'mandelbrot': {
+    load: () => import('./mandelbrot/MandelbrotSim.vue'),
+    thumb: () => import('./mandelbrot/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

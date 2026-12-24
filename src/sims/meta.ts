@@ -345,6 +345,13 @@ export const simMeta: SimMeta[] = [
     topics: ['refraction', 'dispersion', 'caustics'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'mandelbrot',
+    title: 'The Mandelbrot set and Julia sets',
+    tagline: 'Iterate z² + c and colour by how fast it escapes. Zoom into endless detail, click to see each c\'s orbit and Julia set, and find the logistic map hiding on the real axis.',
+    topics: ['fractals', 'complex dynamics', 'chaos'],
+    area: 'Maths & ML',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

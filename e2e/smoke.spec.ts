@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -807,4 +807,20 @@ test('rainbow: the bows sit at 42° and 51°, and glass makes a smaller bow', as
   await page.goto('/sim/rainbow?medium=glass')
   const m = (await readouts.innerText()).match(/primary ([\d.]+)°/)!
   expect(Number(m[1])).toBeLessThan(25)
+})
+
+test('mandelbrot: the rabbit has period 3, clicking picks c, and scrolling zooms in', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/mandelbrot')
+  await expect(readouts).toContainText('settles on a 3-cycle')
+  await expect(readouts).toContainText('finished', { timeout: 20_000 })
+  const canvas = page.getByRole('img', { name: /The Mandelbrot set centred/ })
+  const box = (await canvas.boundingBox())!
+  // The top-right corner of the whole-set view is well outside the set.
+  await canvas.click({ position: { x: box.width - 5, y: 5 } })
+  await expect(readouts).toContainText('outside the set')
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.wheel(0, -400)
+  await expect(readouts).toContainText(/magnified 2\.\d×/)
+  await expect(page).toHaveURL(/z=/)
 })
