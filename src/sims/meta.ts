@@ -464,6 +464,13 @@ export const simMeta: SimMeta[] = [
     topics: ['fractals', 'random walks', 'pattern formation'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'sky',
+    title: 'Why the sky is blue and sunsets are red',
+    tagline: 'Rayleigh scattering computed colour by colour: a blue noon sky, an orange setting Sun, and a white sky if every colour scattered alike.',
+    topics: ['Rayleigh scattering', 'colour', 'atmosphere'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
