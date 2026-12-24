@@ -236,6 +236,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./chladni/ChladniSim.vue'),
     thumb: () => import('./chladni/thumb'),
   },
+  'rutherford': {
+    load: () => import('./rutherford/RutherfordSim.vue'),
+    thumb: () => import('./rutherford/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

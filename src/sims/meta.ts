@@ -401,6 +401,13 @@ export const simMeta: SimMeta[] = [
     topics: ['standing waves', 'nodes', 'degenerate modes'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'rutherford',
+    title: 'Rutherford scattering: finding the nucleus',
+    tagline: 'Fire alpha particles at gold and watch a few bounce straight back, the surprise that revealed the atomic nucleus.',
+    topics: ['Coulomb scattering', 'cross-sections', 'atomic models'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

@@ -301,4 +301,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'wave', why: 'Standing waves from two travelling ones.' },
     { slug: 'quantum-states', why: 'Nodes again: the shapes of a particle\'s states in a box.' },
   ],
+  'rutherford': [
+    { slug: 'orbits', why: 'The same inverse-square law, attractive: orbits close into ellipses.' },
+    { slug: 'hydrogen', why: 'What the electrons do around the nucleus Rutherford found.' },
+    { slug: 'electric-fields', why: 'The Coulomb field of point charges, drawn.' },
+  ],
 }
