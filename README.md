@@ -70,6 +70,7 @@ All images and animations in this README were captured from the running app by
 | 50 | [Boiling and the critical point](#50-boiling-and-the-critical-point) | A van der Waals gas squeezed in a cylinder: condensation at a flat pressure, Maxwell's equal areas, metastable states and the critical point | Critical inflection, tabulated boiling pressure and equal areas, the dome closing at the critical point, lever rule, ideal-gas limit |
 | 51 | [Thin films](#51-thin-films-soap-bubbles-and-coated-lenses) | A draining soap film, Newton's rings and an antireflection coating in true colour, with the reflected spectrum at a probe | Fresnel limit, black film, quarter-wave peak and bound, perfect and MgF₂ coatings, blue shift with angle, Brewster's angle, colour white and black, Newton's ring radii |
 | 52 | [Magnetic pendulum](#52-magnetic-pendulum-fractal-basins) | A damped pendulum over 2–6 magnets, with every start coloured by the magnet it ends on: fractal basin boundaries | Force is the gradient of the potential, energy kept without friction and only lost with it, settling next to a magnet, the basins' symmetry, dozens of boundary crossings on a short line |
+| 53 | [Kapitza's pendulum](#53-kapitzas-pendulum-balanced-upside-down) | A pendulum held upside down by a fast-shaking pivot, with its effective potential, slow motion and parametric resonance | Floquet stability down and up, the a²ω² > 2gl threshold, the effective potential's minimum at the top, a full simulation upright above the threshold and falling below, Mathieu's first tongue |
 
 ### 1. Wave interference
 
@@ -839,6 +840,20 @@ bob anywhere and watch it follow the same integrator the map uses.
 
 ![The basins of three magnets](docs/media/magnetic-pendulum.png)
 
+### 53. Kapitza's pendulum: balanced upside down
+
+<img src="docs/media/kapitza.gif" alt="An upside-down pendulum held up by a shaking pivot, in slow motion" width="320" align="right" />
+
+Shake a pendulum's pivot fast enough and it stands on its head. The page integrates the full
+equation with the pivot's acceleration, draws the averaged effective potential the slow swing feels,
+and decides stability exactly from the Floquet multipliers over one shaking period. Slow motion shows
+the trick; dropping the frequency below about 16 Hz lets it topple, and shaking a hanging pendulum at
+twice its natural frequency pumps it up by parametric resonance.
+
+<br clear="right" />
+
+![The inverted pendulum with its effective potential and angle trace](docs/media/kapitza.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -920,6 +935,7 @@ src/
     rigid.ts          free rigid bodies: Euler's equations, quaternions, inertia of cuboids, stability
     engine.ts         2D ideal gas, moving piston, heat baths and the Carnot cycle
     induction.ts      dipole flux, Faraday EMF, Lenz drag and a magnet falling through coils and tubes
+    kapitza.ts        Kapitza's pendulum: RK4, Floquet multipliers, effective potential, threshold
     magpend.ts        the magnetic pendulum: velocity Verlet with friction, settling, basins
     mandelbrot.ts     escape time (smoothed), cardioid test, orbits, periods, area
     maxwell.ts        2D FDTD (Yee) solver for Maxwell's equations with materials and an absorbing frame
@@ -970,7 +986,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **376 unit tests** in 60 files (`tests/`), covering the numerical cores and the shared libraries.
+- **381 unit tests** in 61 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1147,7 +1163,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - magpend: the force is minus the gradient of the potential and the centre an equilibrium; energy
     is kept without friction and never rises with it; a bob released by a magnet stays there; the
     basins have the magnets' symmetry; a 0.4-long line crosses basin boundaries more than 20 times.
-- **276 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - kapitza: hanging is stable and inverted unstable without shaking; the Floquet multipliers switch
+    within a few percent of a²ω² = 2gl; the effective potential's top becomes a minimum there; a full
+    simulation stays upright above the threshold and falls below; Mathieu's first resonance at 2ω₀.
+- **281 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

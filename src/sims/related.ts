@@ -286,4 +286,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'mandelbrot', why: 'Another fractal made by asking where each starting point ends up.' },
     { slug: 'lorenz', why: 'Sensitive dependence on initial conditions, in the weather\'s own equations.' },
   ],
+  'kapitza': [
+    { slug: 'resonance', why: 'Driving an oscillator from outside, rather than by shaking its pivot.' },
+    { slug: 'double-pendulum', why: 'Another pendulum that refuses to behave simply.' },
+    { slug: 'magnetic-pendulum', why: 'A pendulum with friction, deciding where to come to rest.' },
+  ],
 }
