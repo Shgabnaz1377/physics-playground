@@ -54,6 +54,7 @@ const PAGES = [
   '/sim/rutherford',
   '/sim/lagrange',
   '/sim/pendulum-wave',
+  '/sim/photoelectric',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

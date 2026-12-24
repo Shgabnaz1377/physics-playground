@@ -248,6 +248,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./pendulumwave/PendulumWaveSim.vue'),
     thumb: () => import('./pendulumwave/thumb'),
   },
+  'photoelectric': {
+    load: () => import('./photoelectric/PhotoelectricSim.vue'),
+    thumb: () => import('./photoelectric/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

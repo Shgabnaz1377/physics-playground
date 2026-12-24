@@ -316,4 +316,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'synchronisation', why: 'Oscillators that do talk to each other, and fall into step.' },
     { slug: 'coupled-oscillators', why: 'Coupled pendulums trading energy back and forth.' },
   ],
+  'photoelectric': [
+    { slug: 'blackbody', why: 'Planck\'s quanta first appeared in the colour of hot things.' },
+    { slug: 'hydrogen', why: 'Photons again: the lines atoms emit and absorb.' },
+    { slug: 'bands', why: 'Why electrons in a metal are free to move in the first place.' },
+  ],
 }

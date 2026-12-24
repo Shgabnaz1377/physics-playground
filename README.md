@@ -76,6 +76,7 @@ All images and animations in this README were captured from the running app by
 | 56 | [Rutherford scattering](#56-rutherford-scattering-finding-the-nucleus) | Alpha particles fired at a nucleus or at Thomson's plum pudding, with the scattering-angle histogram filling on a log scale | Coulomb orbits, impact parameter and tan(θ/2) = d/2b, the 1/sin⁴(θ/2) cross-section, back-scattering as the nucleus's signature |
 | 57 | [Lagrange points](#57-lagrange-points-and-trojan-asteroids) | The restricted three-body problem in the frame turning with a planet: a ring of asteroids, Trojans, horseshoes and the L1 neck, with zero-velocity curves | The five Lagrange points, Coriolis-held stability at L4 and L5 below Routh's limit, the Jacobi constant, tadpole and horseshoe orbits |
 | 58 | [Pendulum waves](#58-pendulum-waves) | A row of pendulums tuned to make n₀, n₀ + 1, … swings per cycle, seen from the side and from above | Phase drift between independent oscillators, the row splitting into 2, 3, … lines and re-forming, the large-swing period from the elliptic integral K |
+| 59 | [The photoelectric effect](#59-the-photoelectric-effect) | Photons striking a metal plate in a vacuum tube, electrons crossing against a retarding voltage, the I–V curve and Millikan's plot for six metals | Photons of energy hf, work functions and threshold wavelengths, K_max = hf − φ, stopping voltage, Planck's constant from the slope h/e |
 
 ### 1. Wave interference
 
@@ -926,6 +927,20 @@ by the same factor, the line still re-forms, later.
 
 ![The pendulums from the side and from above](docs/media/pendulum-wave.png)
 
+### 59. The photoelectric effect
+
+<img src="docs/media/photoelectric.gif" alt="Ultraviolet photons knocking electrons out of a sodium plate" width="320" align="right" />
+
+A lamp shines on a metal plate in a vacuum tube. Each photon that carries more than the metal's work
+function frees an electron, which crosses the gap against or with the collector voltage; a simulated
+ammeter counts arrivals. Below, the current against voltage drops to zero at the stopping voltage
+hf − φ, and Millikan's plot of stopping voltage against frequency gives parallel lines of slope h/e for
+six metals. Red light frees nothing from zinc however bright it is.
+
+<br clear="right" />
+
+![The tube, its I–V curve and Millikan's lines](docs/media/photoelectric.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1019,6 +1034,7 @@ src/
     rutherford.ts     Coulomb scattering: orbits, Runge–Lenz exit angles, cross-sections
     lagrange.ts       restricted three-body problem: Lagrange points, Jacobi constant, RK4
     pendulumwave.ts   tuned pendulum rows, elliptic-integral periods by the AGM
+    photoelectric.ts  photon energies, work functions, stopping voltages, electrons in a gap
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1063,7 +1079,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **402 unit tests** in 66 files (`tests/`), covering the numerical cores and the shared libraries.
+- **407 unit tests** in 67 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1257,7 +1273,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - pendulum-wave: K(k) matches known values; integrated swings keep the exact period at small and
     large angles; the tuned lengths give n₀ + n swings; the row splits in two at half a cycle and
     re-forms at the amplitude-stretched cycle time.
-- **306 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - photoelectric: photon energies and thresholds; red light frees nothing from zinc at any power;
+    Millikan's lines have slope h/e and intercept −φ; a simulated electron crosses exactly when its
+    energy beats the retarding voltage.
+- **311 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
