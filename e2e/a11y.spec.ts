@@ -58,6 +58,7 @@ const PAGES = [
   '/sim/pi-blocks',
   '/sim/driven-pendulum',
   '/sim/tides',
+  '/sim/decay',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

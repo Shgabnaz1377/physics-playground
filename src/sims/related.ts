@@ -336,4 +336,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'lagrange', why: 'Gravity of two bodies at once, seen from the turning frame.' },
     { slug: 'black-hole', why: 'Tidal stretching taken to the extreme.' },
   ],
+  'decay': [
+    { slug: 'quantum-tunnelling', why: 'Alpha decay is a particle tunnelling out of the nucleus.' },
+    { slug: 'random-walks', why: 'More randomness that turns predictable in bulk.' },
+    { slug: 'epidemic', why: 'Another population that changes by chance encounters, with its own equations.' },
+  ],
 }

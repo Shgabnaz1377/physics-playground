@@ -80,6 +80,7 @@ All images and animations in this README were captured from the running app by
 | 60 | [Counting π with colliding blocks](#60-counting-π-with-colliding-blocks) | Two blocks and a wall with exact event-driven elastic collisions, a big counter and the phase-space circle | Momentum and energy conservation, phase space as a circle, reflections composing to rotations, Galperin's digits of π |
 | 61 | [The driven pendulum](#61-the-driven-pendulum-road-to-chaos) | A damped pendulum under a periodic torque, its angle trace with once-a-cycle strobe dots, a progressive bifurcation diagram and the Poincaré section | Linear response, period doubling 1 → 2 → 4 → 8 at Taylor's drive strengths, the Feigenbaum cascade, sensitive dependence, strange attractors |
 | 62 | [Tides](#62-tides-why-two-bulges) | The Earth turning inside its ocean, stretched by the Moon and Sun, with the tidal-force arrows and an equatorial town's tide over sixteen days | The tidal force's 2 : −1 stretch and 1/d³ fall-off, two high tides a lunar day, the Sun's 46% share, spring and neap tides |
+| 63 | [Radioactive decay](#63-radioactive-decay-and-half-lives) | A grid of nuclei each decaying at random, with counted and predicted curves, and an optional A → B → C chain | Memoryless decay, half-lives and the exponential, √N fluctuations, Bateman's chain solution, the daughter's peak, secular equilibrium |
 
 ### 1. Wave interference
 
@@ -986,6 +987,19 @@ see each one's share. It is the equilibrium tide: the forcing, not the ocean's r
 
 ![The stretched ocean and the town's tide through spring and neap](docs/media/tides.png)
 
+### 63. Radioactive decay and half-lives
+
+<img src="docs/media/decay.gif" alt="A grid of nuclei winking out at random" width="320" align="right" />
+
+Every square is a nucleus with a fixed chance of decaying each moment and no memory of its age. The
+counted populations are plotted against N₀e^(−λt), wandering by about √N, and a measured activity is
+compared with λN. Turn on the chain A → B → C and the daughter builds up, peaks where Bateman's solution
+says, and fades; with a long-lived parent it settles into secular equilibrium.
+
+<br clear="right" />
+
+![A decay chain: parent, daughter and stable end product against Bateman's curves](docs/media/decay.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1083,6 +1097,7 @@ src/
     piblocks.ts       exact event-driven elastic collisions of two blocks and a wall
     drivenpendulum.ts damped driven pendulum: RK4, strobe sections, period detection
     tides.ts          tidal accelerations and equilibrium tides from the Moon and Sun
+    decay.ts          memoryless decay of nuclei, Bateman chains, secular equilibrium
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1127,7 +1142,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **416 unit tests** in 70 files (`tests/`), covering the numerical cores and the shared libraries.
+- **420 unit tests** in 71 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1331,7 +1346,9 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - tides: the tidal force stretches 2 : −1 along and across the line to the Moon; the Moon's range
     is 53 cm and the Sun's 46% of it; high water every 12.42 hours; spring tides 2.3 to 2.9 times the
     neaps.
-- **326 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - decay: halving each half-life; Bateman's curves keep the total and the daughter peaks where
+    predicted; secular equilibrium; forty thousand memoryless dice follow the curves within their spread.
+- **331 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
