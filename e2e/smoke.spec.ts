@@ -1039,3 +1039,28 @@ test('lagrange: the potential behind the orbits follows the theme', async ({ pag
   await expect.poll(corner).not.toBe(before)
   expect(Math.abs((await corner()) - before)).toBeGreaterThan(200)
 })
+
+test('the keyboard can point, click and drag on the picture', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/lagrange?start=trojans')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await expect(readouts).toContainText('bodies in orbit 50')
+  const stage = page.getByRole('region', { name: 'Simulation view' })
+  await stage.focus()
+  await expect(page.locator('.kb-cursor')).toBeVisible()
+  // Move the pointer off the planet's path (Shift moves it further), then click there.
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Shift+ArrowUp')
+  await page.keyboard.press('Enter')
+  await expect(readouts).toContainText('bodies in orbit 51')
+
+  // Drag horizontally with G … G to turn the Lorenz attractor.
+  await page.goto('/sim/lorenz')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  const picture = () => page.locator('canvas.main').evaluate((c) => (c as unknown as { toDataURL(): string }).toDataURL())
+  const before = await picture()
+  await stage.focus()
+  await page.keyboard.press('g')
+  for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowRight')
+  await page.keyboard.press('g')
+  await expect.poll(picture).not.toBe(before)
+})

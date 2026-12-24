@@ -1054,7 +1054,8 @@ that is the same for every colour and the sky turns white; pile on more air and 
   while visible.
 - **Keyboard and screen-reader friendly**: native range/select/checkbox controls with labels and value
   text, visible focus rings, a skip link, and `prefers-reduced-motion` support (simulations start paused
-  and thumbnails show a still).
+  and thumbnails show a still). Pictures that respond to the mouse also take the keyboard: focus the
+  picture, move a pointer with the arrow keys, press Enter to click and G to pick up and put down.
 - **Small downloads**: every equation is rendered to HTML by KaTeX at build time, so the 260 kB KaTeX
   library is never sent to the browser. A simulation page loads about 55 kB of gzipped JavaScript.
 - **Light and dark themes** (OS default, persisted toggle). Canvases read their palette from CSS
@@ -1384,7 +1385,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - sky: blue scatters about six times more than red; air mass 1, 2 and about 38; the noon sky is
     bluer than white and the setting Sun redder; grey scattering gives exactly white; forward and
     back scattering are twice the sideways.
-- **343 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **344 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

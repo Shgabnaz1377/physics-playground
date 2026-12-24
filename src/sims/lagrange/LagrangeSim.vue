@@ -342,6 +342,7 @@ function fmtMu(x: number) {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Lagrange points and Trojan asteroids"
     lede="A planet circles a star, and small bodies move in their combined pull. Five points ride along with the planet; two of them hold swarms of Trojans. Click to drop a body."

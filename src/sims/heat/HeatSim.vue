@@ -188,6 +188,7 @@ const toolLabels = {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Heat diffusion"
     lede="The 2D heat equation with drawable walls, hot and cold reservoirs. With only insulating boundaries the total heat stays fixed to machine precision."

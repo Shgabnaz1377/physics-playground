@@ -205,6 +205,7 @@ function sci(x: number): string {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Double pendulum"
     lede="Two copies of a double pendulum, started a hair apart. RK4 keeps the energy almost exactly constant, yet the trajectories separate exponentially: deterministic chaos."

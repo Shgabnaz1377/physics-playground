@@ -361,6 +361,7 @@ const tirAngle = computed(() => {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Thin films: soap bubbles and coated lenses"
     lede="A film thinner than a hair reflects light from its front and back, and the two waves interfere. Watch a soap film drain through its colours, make Newton's rings, and see why coated lenses glint purple."

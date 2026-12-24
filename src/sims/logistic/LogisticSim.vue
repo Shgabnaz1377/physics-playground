@@ -414,6 +414,7 @@ const behaviour = computed(() => {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Logistic map: the road to chaos"
     lede="One line of arithmetic, xₙ₊₁ = r xₙ (1 − xₙ), repeated. As r grows the long-run behaviour goes from a single value to cycles of 2, 4, 8, … and then chaos. Click the diagram to pick r, or drag across it to zoom in."

@@ -412,6 +412,7 @@ const f3 = (x: number) => (Number.isFinite(x) ? (Math.abs(x) < 5e-4 ? '0.000' : 
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Magnetic fields of currents"
     lede="Every current wraps itself in a magnetic field. Add the fields of straight wires, a loop, a pair of coils and a whole solenoid, and check Ampère's law with a loop you can drag anywhere."

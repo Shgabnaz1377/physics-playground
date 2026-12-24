@@ -196,6 +196,7 @@ const regime = computed(() => {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Lorenz attractor"
     :lede="`Lorenz's three-variable model of convection. A cloud of ${p.cloud} points starts in a ball ${(10 ** p.logR).toExponential(0)} across and is smeared over the whole butterfly within seconds. Drag to turn it.`"

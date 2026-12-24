@@ -326,6 +326,7 @@ const viewLabels: Record<View, string> = { strike: 'Strike the drum', mode: 'One
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="The sound of a drum"
     lede="Strike a drum and its skin rings in many shapes at once, each with its own frequency. Unlike a string, those frequencies are not whole multiples of the lowest one. Click the drum to hit it and hear the result."

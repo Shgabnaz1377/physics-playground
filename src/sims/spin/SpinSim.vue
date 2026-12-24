@@ -372,6 +372,7 @@ const modeLabels = { rabi: 'Rabi oscillations', ramsey: 'Ramsey fringes', echo: 
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Spin resonance: Rabi, Ramsey and the echo"
     lede="A cloud of spins on the Bloch sphere, driven by a resonant field. Flip them with Rabi oscillations, read the detuning from Ramsey fringes, and bring a dephased cloud back together with Hahn's spin echo."

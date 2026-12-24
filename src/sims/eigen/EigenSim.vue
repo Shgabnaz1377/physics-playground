@@ -239,6 +239,7 @@ const fmtLevel = (k: number) => `n = ${firstLevel(p.well) + k}`
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Quantum states and revivals"
     :lede="`Exact time evolution in the ${p.well === 'harmonic' ? 'harmonic oscillator' : 'infinite square well'}, by summing energy eigenstates with their phases. |ψ|² is coloured by phase; the bars on the right show how much of each level the state contains. Click the well to put a wave packet there.`"

@@ -4,6 +4,7 @@ import TryThis, { type Experiment } from './TryThis.vue'
 import EmbedCode from './EmbedCode.vue'
 import RelatedSims from './RelatedSims.vue'
 import { useEmbed } from '@/composables/useEmbed'
+import { useKeyboardPointer } from '@/composables/useKeyboardPointer'
 
 defineProps<{
   title: string
@@ -11,6 +12,8 @@ defineProps<{
   fps?: number
   /** Guided experiments: links that load a configuration worth looking at. */
   experiments?: Experiment[]
+  /** The picture responds to the mouse: let the keyboard drive a pointer over it too. */
+  keyboardPointer?: boolean
 }>()
 
 const running = defineModel<boolean>('running', { required: true })
@@ -35,6 +38,12 @@ async function copyLink() {
 
 const stage = ref<HTMLElement | null>(null)
 const body = ref<HTMLElement | null>(null)
+const kb = useKeyboardPointer(stage)
+function cursorStyle() {
+  const el = kb.picture()
+  if (!el) return {}
+  return { left: `${el.offsetLeft + kb.cursor.x}px`, top: `${el.offsetTop + kb.cursor.y}px` }
+}
 
 // Full screen shows the simulation and its controls, for projectors and classrooms.
 const canFullscreen = typeof document !== 'undefined' && !!document.fullscreenEnabled
@@ -161,8 +170,26 @@ onBeforeUnmount(() => {
     </header>
 
     <div ref="body" class="body">
-      <section ref="stage" class="stage" aria-label="Simulation view">
+      <section
+        ref="stage"
+        class="stage"
+        :class="{ pointable: keyboardPointer }"
+        aria-label="Simulation view"
+        :tabindex="keyboardPointer ? 0 : undefined"
+        :aria-describedby="keyboardPointer ? 'pointer-keys' : undefined"
+        @keydown="keyboardPointer && kb.onKeydown($event)"
+        @focus="keyboardPointer && kb.onFocus()"
+        @blur="keyboardPointer && kb.onBlur()"
+      >
         <slot />
+        <span v-if="keyboardPointer" id="pointer-keys" class="sr-only">Arrow keys move a pointer over the picture, Shift moves it further, Enter clicks, G picks up and puts down.</span>
+        <span
+          v-if="keyboardPointer && kb.cursor.shown"
+          class="kb-cursor"
+          :class="{ held: kb.cursor.held }"
+          :style="cursorStyle()"
+          aria-hidden="true"
+        />
         <div v-if="$slots.readouts" class="readouts" aria-live="off">
           <slot name="readouts" />
         </div>
@@ -173,7 +200,7 @@ onBeforeUnmount(() => {
           <slot name="controls" />
         </div>
         <p class="keys">
-          <kbd>Space</kbd> play/pause · <kbd>R</kbd> reset<template v-if="canFullscreen"> · <kbd>F</kbd> full screen</template>
+          <kbd>Space</kbd> play/pause · <kbd>R</kbd> reset<template v-if="canFullscreen"> · <kbd>F</kbd> full screen</template><template v-if="keyboardPointer"> · on the picture, <kbd>←↑→↓</kbd> point, <kbd>Enter</kbd> click, <kbd>G</kbd> drag</template>
         </p>
         <div v-if="isFullscreen" class="fs-transport">
           <button type="button" class="btn primary" @click="running = !running">{{ running ? 'Pause' : 'Play' }}</button>
@@ -258,9 +285,32 @@ h1 {
   margin-top: 0.75rem;
 }
 .stage {
+  position: relative;
   display: grid;
   gap: 0.75rem;
   min-width: 0;
+}
+.stage.pointable:focus {
+  outline: none;
+}
+.stage.pointable:focus-visible :deep(canvas.main) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.kb-cursor {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px #000,
+    inset 0 0 0 1.5px #000;
+  pointer-events: none;
+}
+.kb-cursor.held {
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 .stage :deep(canvas.main) {
   display: block;

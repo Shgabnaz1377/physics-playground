@@ -343,6 +343,7 @@ function fmt(x: number, d = 3): string {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Fluid flow and vortex streets"
     lede="A wind tunnel solved with the lattice Boltzmann method: fluid streams past an obstacle, and above a critical Reynolds number the wake starts to swing and sheds a street of vortices. Drag on the tunnel to draw your own walls."

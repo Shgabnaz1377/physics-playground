@@ -323,6 +323,7 @@ function clearDish() {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Turing patterns: reaction and diffusion"
     lede="Two chemicals spread at different speeds while one feeds on the other. From a few drops, spots, stripes and mazes grow with a spacing nobody put in: the mechanism Alan Turing proposed for leopard spots and zebra stripes."

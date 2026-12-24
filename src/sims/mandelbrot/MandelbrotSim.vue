@@ -255,6 +255,7 @@ const progress = computed(() => {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="The Mandelbrot set and Julia sets"
     lede="Square a complex number, add c, repeat. For some c the numbers stay small forever; the set of those c is the Mandelbrot set. Zoom into its edge for endless detail, and click anywhere to see that c's Julia set."

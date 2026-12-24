@@ -300,6 +300,7 @@ const nfe = computed(() => nearlyFreeGap(lattice.value, 1))
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Electrons in a crystal: energy bands"
     lede="An electron in a perfectly repeating crystal can travel forever at some energies and not at all at others. The allowed energies form bands, and where the last electron sits in them decides whether the crystal is a metal or an insulator."
