@@ -4,6 +4,7 @@ import { useCanvas2D } from '@/composables/useCanvas2D'
 import { useCanvasColors } from '@/composables/useTheme'
 import type { SimEntry, Thumb } from '@/sims/registry'
 import { runWhenIdle } from '@/lib/idleQueue'
+import { shareFrames } from '@/lib/frameShare'
 
 const props = defineProps<{ entry: SimEntry }>()
 
@@ -12,7 +13,7 @@ const colors = useCanvasColors(() => paint())
 const { ctx, size } = useCanvas2D(canvas, () => paint())
 
 let thumb: Thumb | null = null
-let raf = 0
+let stop: (() => void) | null = null
 let last = 0
 let visible = false
 let observer: IntersectionObserver | undefined
@@ -26,19 +27,22 @@ function paint() {
 }
 
 function frame(now: number) {
-  raf = 0
-  if (!thumb || !visible) return
+  if (!thumb || !visible) {
+    stop?.()
+    stop = null
+    return
+  }
   const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60
   last = now
   thumb.step(dt)
   paint()
-  raf = requestAnimationFrame(frame)
 }
 
 function start() {
-  if (reducedMotion || raf || !thumb) return
+  if (reducedMotion || stop || !thumb) return
   last = 0
-  raf = requestAnimationFrame(frame)
+  // All the cards share one frame loop with a time budget, so many on screen never make a long frame.
+  stop = shareFrames(frame)
 }
 
 /**
@@ -87,7 +91,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   disposed = true
   observer?.disconnect()
-  if (raf) cancelAnimationFrame(raf)
+  stop?.()
+  stop = null
   thumb = null
 })
 </script>
