@@ -352,6 +352,13 @@ export const simMeta: SimMeta[] = [
     topics: ['fractals', 'complex dynamics', 'chaos'],
     area: 'Maths & ML',
   },
+  {
+    slug: 'coriolis',
+    title: 'Rotating frames: Coriolis and Foucault',
+    tagline: 'Throw a ball across a turning carousel and watch it fly straight from the ground but curve from the ride. Then see the Earth turn under Foucault\'s pendulum.',
+    topics: ['rotating frames', 'Coriolis force', 'Foucault pendulum'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

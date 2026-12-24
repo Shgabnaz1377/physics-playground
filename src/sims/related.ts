@@ -266,4 +266,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'lorenz', why: 'Another fractal from a simple rule, this time a strange attractor in three dimensions.' },
     { slug: 'sandpile', why: 'A fractal that grows from grains of sand instead of complex numbers.' },
   ],
+  'coriolis': [
+    { slug: 'spinning', why: 'Rotation from the other side: tops and gyroscopes that keep their axis.' },
+    { slug: 'orbits', why: 'Another place where a turning frame helps: orbits seen from a rotating planet.' },
+    { slug: 'brachistochrone', why: 'Pendulums with perfect timing, from Huygens, the same century as Foucault\'s forerunners.' },
+  ],
 }

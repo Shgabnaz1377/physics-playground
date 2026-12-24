@@ -44,6 +44,7 @@ const PAGES = [
   '/sim/polarisation',
   '/sim/rainbow',
   '/sim/mandelbrot',
+  '/sim/coriolis',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
