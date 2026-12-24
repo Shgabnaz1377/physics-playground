@@ -359,6 +359,27 @@ export const simMeta: SimMeta[] = [
     topics: ['rotating frames', 'Coriolis force', 'Foucault pendulum'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'vdw',
+    title: 'Boiling and the critical point',
+    tagline: 'Squeeze a van der Waals gas until it condenses, see Maxwell\'s equal areas, and go round the critical point where liquid and gas become one.',
+    topics: ['phase transitions', 'van der Waals', 'critical point'],
+    area: 'Statistical physics',
+  },
+  {
+    slug: 'thin-films',
+    title: 'Thin films: soap bubbles and coated lenses',
+    tagline: 'Watch a soap film drain through its interference colours to black, make Newton\'s rings, and see why coated lenses glint purple.',
+    topics: ['interference', 'thin films', 'colour'],
+    area: 'Waves & diffusion',
+  },
+  {
+    slug: 'magnetic-pendulum',
+    title: 'Magnetic pendulum: fractal basins',
+    tagline: 'Release a bob over three magnets and see which one catches it. Colour every start by the answer and a fractal appears.',
+    topics: ['chaos', 'fractal basins', 'damped motion'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

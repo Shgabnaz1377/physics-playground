@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(10)
+  await expect(cards).toHaveCount(11)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -835,4 +835,37 @@ test('coriolis: a straight throw misses to the right, and Foucault turns 11° an
   await page.goto('/sim/coriolis?mode=foucault&lat=48.85')
   await expect(readouts).toContainText(/turns 11\.\d+° an hour/)
   await expect(readouts).toContainText('full turn in 31 h')
+})
+
+test('vdw: boiling at a flat pressure, and no boiling above the critical point', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/vdw?t=0.9&v=1.5&sweep=false')
+  await expect(readouts).toContainText('boiling:')
+  await expect(readouts).toContainText('pressure 0.647')
+  await expect(readouts).toContainText('boils at 0.647')
+  await page.goto('/sim/vdw?t=0.9&v=0.5&sweep=false')
+  await expect(readouts).toContainText('all liquid')
+  await page.goto('/sim/vdw?t=1.1&v=1.5&sweep=false')
+  await expect(readouts).toContainText('supercritical fluid')
+})
+
+test('thin-films: a black film at the top, and a coating that cuts glass reflection', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/thin-films?at=0&drain=false')
+  await expect(readouts).toContainText('thickness at the probe 6 nm')
+  await expect(readouts).toContainText(/reflects 0\.\d\d% of green/)
+  await page.goto('/sim/thin-films?mode=coating&n=1.38&at=0.25')
+  await expect(readouts).toContainText('thickness at the probe 100 nm')
+  await expect(readouts).toContainText('reflects 1.2')
+  await page.goto('/sim/thin-films?mode=rings&at=0')
+  await expect(readouts).toContainText('reflects 0.00% of green')
+})
+
+test('magnetic-pendulum: maps the basins and lands next to the nearest magnet', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/magnetic-pendulum?x=0&y=0.95')
+  await expect(readouts).toContainText('comes to rest over the red magnet')
+  await page.goto('/sim/magnetic-pendulum?x=0.82&y=-0.47')
+  await expect(readouts).toContainText('comes to rest over the yellow magnet')
+  await expect(readouts).toContainText('basin map 100% drawn', { timeout: 20000 })
 })

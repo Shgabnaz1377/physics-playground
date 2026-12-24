@@ -271,4 +271,19 @@ export const related: Record<string, Relation[]> = {
     { slug: 'orbits', why: 'Another place where a turning frame helps: orbits seen from a rotating planet.' },
     { slug: 'brachistochrone', why: 'Pendulums with perfect timing, from Huygens, the same century as Foucault\'s forerunners.' },
   ],
+  'vdw': [
+    { slug: 'lennard-jones', why: 'The molecules behind the equation: attract at a distance, repel up close, and condense.' },
+    { slug: 'ising', why: 'Another critical point, with the same divergences and the same universal flavour.' },
+    { slug: 'heat-engine', why: 'More pressure–volume diagrams: the area inside a loop is work.' },
+  ],
+  'thin-films': [
+    { slug: 'diffraction', why: 'Interference again, this time from slits and apertures.' },
+    { slug: 'polarisation', why: 'The Fresnel coefficients differ for the two polarisations; Brewster\'s angle kills one.' },
+    { slug: 'rainbow', why: 'Another way water splits white light into colours.' },
+  ],
+  'magnetic-pendulum': [
+    { slug: 'double-pendulum', why: 'Chaos without friction: two arms, and a start that can never be known well enough.' },
+    { slug: 'mandelbrot', why: 'Another fractal made by asking where each starting point ends up.' },
+    { slug: 'lorenz', why: 'Sensitive dependence on initial conditions, in the weather\'s own equations.' },
+  ],
 }
