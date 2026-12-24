@@ -6,7 +6,8 @@ export const createThumb: ThumbFactory = () => {
   const L = 80
   const lat = new IsingLattice(L, 3)
   lat.setParams(2.3, 0)
-  for (let i = 0; i < 40; i++) lat.sweep()
+  // A few sweeps here; the gallery's warm-up runs more once the page is idle.
+  for (let i = 0; i < 8; i++) lat.sweep()
   const off = document.createElement('canvas')
   off.width = L
   off.height = L

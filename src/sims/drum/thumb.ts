@@ -5,7 +5,7 @@ import { buildLut, DIVERGING_DARK, DIVERGING_LIGHT, lutIndex } from '@/lib/color
 /** A struck circular drum ringing in a few of its modes. */
 export const createThumb: ThumbFactory = () => {
   const S = 72
-  const basis = new DrumBasis(3, 2, 40, 48)
+  const basis = new DrumBasis(3, 2, 40, 48, 96)
   const r = new Float64Array(S * S)
   const th = new Float64Array(S * S)
   for (let j = 0; j < S; j++)

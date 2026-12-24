@@ -25,11 +25,11 @@ export function besselJ(m: number, x: number): number {
 /** The n-th positive zero (n = 1, 2, …) of J_m. */
 export function besselZero(m: number, n: number): number {
   let count = 0
-  let a = m === 0 ? 0.05 : m + 0.05
+  let a = m === 0 ? 0.5 : m + 0.5
   let fa = besselJ(m, a)
-  // J_m has no zero below m (for m ≥ 1), and zeros are ~π apart, so a 0.05 scan can't miss any.
+  // J_m has no zero below m (for m ≥ 1), and its zeros are more than 2.4 apart, so a 0.5 scan can't miss one.
   for (let i = 0; i < 100000; i++) {
-    const b = a + 0.05
+    const b = a + 0.5
     const fb = besselJ(m, b)
     if (fa === 0 || fa * fb < 0) {
       count++
@@ -37,7 +37,7 @@ export function besselZero(m: number, n: number): number {
         let lo = a
         let hi = b
         let flo = fa
-        for (let k = 0; k < 80; k++) {
+        for (let k = 0; k < 56; k++) {
           const mid = 0.5 * (lo + hi)
           const fm = besselJ(m, mid)
           if (flo * fm <= 0) hi = mid
@@ -156,7 +156,14 @@ export class DrumBasis {
   private readonly qv: Float32Array
   private readonly norms: Float64Array
 
-  constructor(mMax: number, nMax: number, nr = 80, nth = 96) {
+  /** `rt` is the size of the radial lookup table: 512 is smooth at any zoom, a thumbnail needs far fewer. */
+  constructor(
+    mMax: number,
+    nMax: number,
+    nr = 80,
+    nth = 96,
+    private readonly rt = 512,
+  ) {
     this.modes = modes(mMax, nMax)
     this.q = discQuadrature(nr, nth)
     this.norms = Float64Array.from(this.modes, modeNorm)
@@ -168,10 +175,17 @@ export class DrumBasis {
     const N = r.length
     const K = this.modes.length
     const out = new Float32Array(K * N)
-    const RT = 512
+    const RT = this.rt
+    // The cos and sin modes of each (m, n) share one radial table.
+    const radials = new Map<string, Float64Array>()
     this.modes.forEach((md, k) => {
-      const radial = new Float64Array(RT + 1)
-      for (let i = 0; i <= RT; i++) radial[i] = besselJ(md.m, (md.j * i) / RT)
+      const key = `${md.m},${md.n}`
+      let radial = radials.get(key)
+      if (!radial) {
+        radial = new Float64Array(RT + 1)
+        for (let i = 0; i <= RT; i++) radial[i] = besselJ(md.m, (md.j * i) / RT)
+        radials.set(key, radial)
+      }
       for (let i = 0; i < N; i++) {
         const ri = r[i]!
         if (ri > 1) continue

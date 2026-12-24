@@ -65,6 +65,8 @@ All images and animations in this README were captured from the running app by
 | 45 | [The brachistochrone](#45-the-brachistochrone-fastest-way-down) | Beads race from A to B down a straight ramp, a circular arc, a drop, a curve you shape and the cycloid; then Huygens' tautochrone bowl beside a round one | Straight-ramp formula, the cycloid through B and its exact time, the cycloid beats every other curve, the tautochrone time from any height against a round bowl, no climbing above the start |
 | 46 | [Polarised light](#46-polarised-light-polarisers-and-wave-plates) | The electric field of a beam drawn in 3D through polarisers and wave plates, with end-on views: Malus's law, three and many polarisers, quarter- and half-wave plates | Malus's law, crossed polarisers, the three-polariser eighth and N-step formula, quarter-wave plate makes circular light, half-wave plate rotates by 2θ, turning direction, no energy gain |
 | 47 | [Rainbows](#47-rainbows-light-in-a-raindrop) | Rays traced through a drop with the colours split, the deviation curve with its turning point, and the sky they paint: primary, reversed secondary and Alexander's dark band, for water or glass | Bow angles against a brute-force search, red outside the primary and inside the secondary, the dark band, the sky brightest at the bow, Fresnel fractions summing to one, traced rays |
+| 48 | [Mandelbrot and Julia sets](#48-the-mandelbrot-set-and-julia-sets) | Zoom and pan the Mandelbrot set, drawn progressively; click any c to see the orbit of 0 and its Julia set | Known members, the cardioid shortcut against iteration, bulb periods and the rabbit, the logistic-map link, the circle Julia set, the area ≈ 1.506 |
+| 49 | [Rotating frames](#49-rotating-frames-coriolis-and-foucault) | A throw across a turning carousel seen from the ground and from the ride, with the aim needed to hit a friend; Foucault's pendulum at any latitude | Rotating-frame equations reproduce the rotated straight line, rightward deflection and Jacobi energy, Foucault against the exact solution, Ω sin φ precession, the aim on a carousel |
 
 ### 1. Wave interference
 
@@ -764,6 +766,34 @@ to glass beads for a 21° bow.
 
 ![Rays through a raindrop beside the primary and secondary bows in the sky](docs/media/rainbow.png)
 
+### 48. The Mandelbrot set and Julia sets
+
+<img src="docs/media/mandelbrot.gif" alt="The Mandelbrot set beside the Julia set of Douady's rabbit" width="320" align="right" />
+
+Iterate z ↦ z² + c from 0. The Mandelbrot set is the set of c for which the orbit stays bounded, and
+points outside it are coloured by smoothed escape time. Scroll to zoom and drag to pan. The picture is
+drawn in a rough pass and then a sharp one, a few rows per frame, so it stays smooth a million times
+deep. Clicking a point draws the orbit of 0 for that c and its Julia set: connected for c inside, dust
+outside. The bulbs' periods, and the logistic map on the real axis, come out of the same iteration.
+
+<br clear="right" />
+
+![Seahorse valley in the Mandelbrot set](docs/media/mandelbrot.png)
+
+### 49. Rotating frames: Coriolis and Foucault
+
+<img src="docs/media/coriolis.gif" alt="A ball thrown across a turning carousel: straight from the ground, curved from the ride" width="320" align="right" />
+
+A ball thrown across a turning carousel is drawn twice. From the ground it flies straight while the
+carousel turns under it; from the ride the same path curves to the right, pushed by the Coriolis and
+centrifugal forces. The page works out how far round the rim it lands and the aim that would reach
+the friend opposite. A second view puts Foucault's pendulum at any latitude, its swing turning at
+Ω sin φ: about 11° an hour in Paris, once a sidereal day at the pole, not at all at the equator.
+
+<br clear="right" />
+
+![The same throw seen from the ground and from the carousel](docs/media/coriolis.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -845,10 +875,12 @@ src/
     rigid.ts          free rigid bodies: Euler's equations, quaternions, inertia of cuboids, stability
     engine.ts         2D ideal gas, moving piston, heat baths and the Carnot cycle
     induction.ts      dipole flux, Faraday EMF, Lenz drag and a magnet falling through coils and tubes
+    mandelbrot.ts     escape time (smoothed), cardioid test, orbits, periods, area
     maxwell.ts        2D FDTD (Yee) solver for Maxwell's equations with materials and an absorbing frame
     bloch.ts          Bloch equations with relaxation, pulse sequences and inhomogeneous ensembles
     mlp.ts            a multilayer perceptron with backpropagation, Adam, weight decay and toy datasets
     schwarzschild.ts  geodesics round a black hole: orbits, light rays and radial infall
+    rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     traffic.ts        the Nagel–Schreckenberg traffic model and its flow–density curve
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
@@ -890,7 +922,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **351 unit tests** in 55 files (`tests/`), covering the numerical cores and the shared libraries.
+- **361 unit tests** in 57 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1049,7 +1081,15 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     extreme deviation; red outside the primary and inside the secondary, the primary about 1.7° wide;
     no once- or twice-reflected light between the bows, and the sky brightest at the bow; Fresnel
     fractions over every path add up to one; traced rays stay on the drop and leave at D.
-- **251 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - mandelbrot: known members and non-members; the cardioid and period-2 shortcut never disagrees with
+    iteration; the bulbs have periods 1, 2, 4 and 3 and the rabbit 3; logistic r = 2.8, 3.2, 3.5 and
+    3.83 give periods 1, 2, 4 and 3 through c = r/2 − r²/4; the c = 0 Julia set is the unit circle; the
+    area comes out between 1.49 and 1.54.
+  - rotating: integrating the rotating-frame equations reproduces the inertial straight line rotated
+    back; deflection is to the right with the Jacobi energy kept; a numerical Foucault pendulum
+    matches the exact solution and its plane turns at Ω sin φ (23.93 h at the pole, 31.8 h in Paris);
+    on a turning carousel you must aim ahead, by opposite angles for opposite spins.
+- **261 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

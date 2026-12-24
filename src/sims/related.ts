@@ -261,4 +261,14 @@ export const related: Record<string, Relation[]> = {
     { slug: 'polarisation', why: 'Fresnel\'s reflection depends on polarisation, which is why rainbow light is strongly polarised.' },
     { slug: 'blackbody', why: 'Where the white sunlight\'s spectrum comes from before the drop splits it.' },
   ],
+  'mandelbrot': [
+    { slug: 'logistic-map', why: 'The real axis of the Mandelbrot set: the same period doubling, on one line.' },
+    { slug: 'lorenz', why: 'Another fractal from a simple rule, this time a strange attractor in three dimensions.' },
+    { slug: 'sandpile', why: 'A fractal that grows from grains of sand instead of complex numbers.' },
+  ],
+  'coriolis': [
+    { slug: 'spinning', why: 'Rotation from the other side: tops and gyroscopes that keep their axis.' },
+    { slug: 'orbits', why: 'Another place where a turning frame helps: orbits seen from a rotating planet.' },
+    { slug: 'brachistochrone', why: 'Pendulums with perfect timing, from Huygens, the same century as Foucault\'s forerunners.' },
+  ],
 }

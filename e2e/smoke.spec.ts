@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(9)
+  await expect(cards).toHaveCount(10)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -807,4 +807,32 @@ test('rainbow: the bows sit at 42° and 51°, and glass makes a smaller bow', as
   await page.goto('/sim/rainbow?medium=glass')
   const m = (await readouts.innerText()).match(/primary ([\d.]+)°/)!
   expect(Number(m[1])).toBeLessThan(25)
+})
+
+test('mandelbrot: the rabbit has period 3, clicking picks c, and scrolling zooms in', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/mandelbrot')
+  await expect(readouts).toContainText('settles on a 3-cycle')
+  await expect(readouts).toContainText('finished', { timeout: 20_000 })
+  const canvas = page.getByRole('img', { name: /The Mandelbrot set centred/ })
+  const box = (await canvas.boundingBox())!
+  // The top-right corner of the whole-set view is well outside the set.
+  await canvas.click({ position: { x: box.width - 5, y: 5 } })
+  await expect(readouts).toContainText('outside the set')
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.wheel(0, -400)
+  await expect(readouts).toContainText(/magnified 2\.\d×/)
+  await expect(page).toHaveURL(/z=/)
+})
+
+test('coriolis: a straight throw misses to the right, and Foucault turns 11° an hour in Paris', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/coriolis')
+  await expect(readouts).toContainText('to their right')
+  await expect(readouts).toContainText(/aim 3\d\.\d° to hit them/)
+  await page.goto('/sim/coriolis?rpm=0')
+  await expect(readouts).toContainText('lands 0° round the rim')
+  await page.goto('/sim/coriolis?mode=foucault&lat=48.85')
+  await expect(readouts).toContainText(/turns 11\.\d+° an hour/)
+  await expect(readouts).toContainText('full turn in 31 h')
 })
