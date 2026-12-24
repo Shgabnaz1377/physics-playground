@@ -71,6 +71,7 @@ All images and animations in this README were captured from the running app by
 | 51 | [Thin films](#51-thin-films-soap-bubbles-and-coated-lenses) | A draining soap film, Newton's rings and an antireflection coating in true colour, with the reflected spectrum at a probe | Fresnel limit, black film, quarter-wave peak and bound, perfect and MgF₂ coatings, blue shift with angle, Brewster's angle, colour white and black, Newton's ring radii |
 | 52 | [Magnetic pendulum](#52-magnetic-pendulum-fractal-basins) | A damped pendulum over 2–6 magnets, with every start coloured by the magnet it ends on: fractal basin boundaries | Force is the gradient of the potential, energy kept without friction and only lost with it, settling next to a magnet, the basins' symmetry, dozens of boundary crossings on a short line |
 | 53 | [Kapitza's pendulum](#53-kapitzas-pendulum-balanced-upside-down) | A pendulum held upside down by a fast-shaking pivot, with its effective potential, slow motion and parametric resonance | Floquet stability down and up, the a²ω² > 2gl threshold, the effective potential's minimum at the top, a full simulation upright above the threshold and falling below, Mathieu's first tongue |
+| 54 | [AC circuits](#54-ac-circuits-rlc-resonance) | A driven series RLC circuit: current flow, traces with the switch-on transient, rotating phasors and the resonance curve | Resonance and phase, half-power points and Q, voltages summing round the loop with Q·V₀ on the capacitor, settling onto the steady state, free ringing |
 
 ### 1. Wave interference
 
@@ -854,6 +855,19 @@ twice its natural frequency pumps it up by parametric resonance.
 
 ![The inverted pendulum with its effective potential and angle trace](docs/media/kapitza.png)
 
+### 54. AC circuits: RLC resonance
+
+<img src="docs/media/rlc.gif" alt="A driven RLC circuit with its traces, phasors and resonance curve" width="320" align="right" />
+
+A resistor, coil and capacitor in series, driven by an alternating source. The circuit is integrated
+from switch-on, so the transient rings and beats before the steady state takes over; charges flow
+round the wire and the capacitor's plates fill and empty. Rotating phasors show V_R, V_L and V_C adding
+head to tail to the source, and the resonance curve marks the drive frequency and the half-power band.
+
+<br clear="right" />
+
+![The circuit, its phasors, traces and resonance curve](docs/media/rlc.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -942,6 +956,7 @@ src/
     bloch.ts          Bloch equations with relaxation, pulse sequences and inhomogeneous ensembles
     mlp.ts            a multilayer perceptron with backpropagation, Adam, weight decay and toy datasets
     schwarzschild.ts  geodesics round a black hole: orbits, light rays and radial infall
+    rlc.ts            series RLC circuits: impedance, phase, Q, half-power points, RK4 transients
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -986,7 +1001,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **381 unit tests** in 61 files (`tests/`), covering the numerical cores and the shared libraries.
+- **386 unit tests** in 62 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1166,7 +1181,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - kapitza: hanging is stable and inverted unstable without shaking; the Floquet multipliers switch
     within a few percent of a²ω² = 2gl; the effective potential's top becomes a minimum there; a full
     simulation stays upright above the threshold and falls below; Mathieu's first resonance at 2ω₀.
-- **281 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - rlc: the current peaks at 1/√(LC) in phase with the source; the half-power points are R/L apart
+    and give Q; the voltages sum round the loop, with Q·V₀ across the capacitor at resonance; the
+    full simulation settles onto the steady state; free ringing at √(ω₀² − (R/2L)²).
+- **286 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

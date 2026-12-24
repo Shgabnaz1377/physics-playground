@@ -387,6 +387,13 @@ export const simMeta: SimMeta[] = [
     topics: ['parametric driving', 'effective potential', 'Floquet stability'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'rlc',
+    title: 'AC circuits: RLC resonance',
+    tagline: 'Tune the drive of a resistor, coil and capacitor through resonance and watch the current peak, lead and lag, with phasors that explain it.',
+    topics: ['AC circuits', 'resonance', 'phasors'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

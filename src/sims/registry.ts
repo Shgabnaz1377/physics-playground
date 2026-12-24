@@ -228,6 +228,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./kapitza/KapitzaSim.vue'),
     thumb: () => import('./kapitza/thumb'),
   },
+  'rlc': {
+    load: () => import('./rlc/RlcSim.vue'),
+    thumb: () => import('./rlc/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
