@@ -286,4 +286,14 @@ export const related: Record<string, Relation[]> = {
     { slug: 'mandelbrot', why: 'Another fractal made by asking where each starting point ends up.' },
     { slug: 'lorenz', why: 'Sensitive dependence on initial conditions, in the weather\'s own equations.' },
   ],
+  'kapitza': [
+    { slug: 'resonance', why: 'Driving an oscillator from outside, rather than by shaking its pivot.' },
+    { slug: 'double-pendulum', why: 'Another pendulum that refuses to behave simply.' },
+    { slug: 'magnetic-pendulum', why: 'A pendulum with friction, deciding where to come to rest.' },
+  ],
+  'rlc': [
+    { slug: 'resonance', why: 'The same equation for a mass on a spring, driven and damped.' },
+    { slug: 'induction', why: 'Where the coil\'s voltage comes from: a changing magnetic flux.' },
+    { slug: 'kapitza', why: 'Driving by changing a parameter instead: parametric resonance.' },
+  ],
 }

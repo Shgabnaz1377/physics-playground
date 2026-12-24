@@ -224,6 +224,14 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./magpend/MagPendSim.vue'),
     thumb: () => import('./magpend/thumb'),
   },
+  'kapitza': {
+    load: () => import('./kapitza/KapitzaSim.vue'),
+    thumb: () => import('./kapitza/thumb'),
+  },
+  'rlc': {
+    load: () => import('./rlc/RlcSim.vue'),
+    thumb: () => import('./rlc/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

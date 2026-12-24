@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(11)
+  await expect(cards).toHaveCount(12)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -868,4 +868,25 @@ test('magnetic-pendulum: maps the basins and lands next to the nearest magnet', 
   await page.goto('/sim/magnetic-pendulum?x=0.82&y=-0.47')
   await expect(readouts).toContainText('comes to rest over the yellow magnet')
   await expect(readouts).toContainText('basin map 100% drawn', { timeout: 20000 })
+})
+
+test('kapitza: upside down is stable above the threshold and not below', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/kapitza')
+  await expect(readouts).toContainText('upside down is stable')
+  await expect(readouts).toContainText('needs at least 15.8 Hz')
+  await page.goto('/sim/kapitza?freq=12')
+  await expect(readouts).toContainText('upside down is unstable')
+  await page.goto('/sim/kapitza?freq=2.25&amp=1.5&start=5&damp=0.05')
+  await expect(readouts).toContainText('parametric resonance')
+})
+
+test('rlc: the current peaks in step at resonance, and leads below it', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/rlc?freq=503')
+  await expect(readouts).toContainText('resonates at 503 Hz')
+  await expect(readouts).toContainText('in step with the voltage')
+  await expect(readouts).toContainText('current 2.000 A')
+  await page.goto('/sim/rlc?freq=200')
+  await expect(readouts).toContainText('leading by')
 })

@@ -380,6 +380,20 @@ export const simMeta: SimMeta[] = [
     topics: ['chaos', 'fractal basins', 'damped motion'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'kapitza',
+    title: "Kapitza's pendulum: balanced upside down",
+    tagline: 'Shake the pivot fast enough and a pendulum stands on its head. Find the threshold and see the effective potential that holds it up.',
+    topics: ['parametric driving', 'effective potential', 'Floquet stability'],
+    area: 'Mechanics & chaos',
+  },
+  {
+    slug: 'rlc',
+    title: 'AC circuits: RLC resonance',
+    tagline: 'Tune the drive of a resistor, coil and capacitor through resonance and watch the current peak, lead and lag, with phasors that explain it.',
+    topics: ['AC circuits', 'resonance', 'phasors'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
