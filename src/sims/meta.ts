@@ -443,6 +443,13 @@ export const simMeta: SimMeta[] = [
     topics: ['period doubling', 'bifurcation', 'strange attractor'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'tides',
+    title: 'Tides: why two bulges',
+    tagline: 'The Moon stretches the oceans into two bulges; the Sun adds spring and neap tides. Watch a town turn through them.',
+    topics: ['tidal forces', 'gravity', 'spring and neap tides'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
