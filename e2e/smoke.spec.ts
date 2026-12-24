@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -225,7 +225,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(7)
+  await expect(cards).toHaveCount(8)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -896,4 +896,14 @@ test('chladni: the sand gathers on the nodal lines', async ({ page }) => {
   await page.goto('/sim/chladni?n=3&m=2')
   await expect(readouts).toContainText('pattern (3, 2) plus')
   await expect(readouts).toContainText(/sand on the nodal lines ([6-9]\d|100)%/, { timeout: 15000 })
+})
+
+test('rutherford: a few alphas bounce back off the nucleus, none off the pudding', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/rutherford?Z=79&E=2&rate=150')
+  await expect(readouts).toContainText('head-on closest approach 113.8 fm')
+  await expect(readouts).toContainText(/turned back past 90° [1-9]\d*/, { timeout: 15000 })
+  await page.goto('/sim/rutherford?model=pudding&rate=150')
+  await expect(readouts).toContainText(/alphas counted [1-9]\d{2,}/, { timeout: 15000 })
+  await expect(readouts).toContainText('turned back past 90° 0')
 })
