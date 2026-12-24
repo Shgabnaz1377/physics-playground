@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -228,7 +228,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(11)
+  await expect(cards).toHaveCount(12)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -1103,4 +1103,15 @@ test('spectra: hydrogen\'s red line at 656 nm, and helium\'s levels four times d
   await expect(readouts).toContainText('visible lines seen: 656.5 nm', { timeout: 15000 })
   await page.goto('/sim/spectra?atom=He')
   await expect(readouts).toContainText('Balmer series limit 91.1 nm')
+})
+
+test('compton: caesium-137\'s edge at 477 keV, and soft X-rays scatter like Thomson', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/compton?energy=662&rate=600')
+  await expect(readouts).toContainText('Compton edge 477.7 keV')
+  await expect(readouts).toContainText('σ 0.256 b')
+  await expect(readouts).toContainText(/last: θ \d+°/)
+  await page.goto('/sim/compton?energy=5')
+  await expect(readouts).toContainText('0.981 × Thomson')
+  await expect(readouts).toContainText('(Klein–Nishina 49.5%)')
 })

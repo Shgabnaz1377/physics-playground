@@ -366,4 +366,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'photoelectric', why: 'Light arriving in quanta of energy hf, the other way round.' },
     { slug: 'blackbody', why: 'The smooth spectrum of a hot body, next to these sharp lines.' },
   ],
+  'compton': [
+    { slug: 'photoelectric', why: 'The other experiment that proved light comes in particles.' },
+    { slug: 'relativity', why: 'The energy and momentum bookkeeping behind the shift.' },
+    { slug: 'rutherford', why: 'Scattering again, this time alpha particles off nuclei.' },
+  ],
 }

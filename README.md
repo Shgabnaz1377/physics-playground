@@ -86,6 +86,7 @@ All images and animations in this README were captured from the running app by
 | 66 | [Rolling down a slope](#66-rolling-down-a-slope) | A solid ball, a cylinder, a hollow ball, a hoop and an ice block race down one slope, with the energy split into motion, spin and heat | a = g sin θ / (1 + k), the finishing order and the √(1 + k) law, energy kept while rolling, the skid threshold, heat lost in a skid |
 | 67 | [Why heat flows from hot to cold](#67-why-heat-flows-from-hot-to-cold) | Two Einstein solids pass quanta at random; the split of the energy against the counted distribution, with temperatures, entropy and an insulating wall | Ω = C(q + N − 1, q) against Pascal's rule, the likeliest split at equal temperatures, 1/T = dS/dq, random swaps settling into the counted distribution |
 | 68 | [Atomic spectra: the lines of hydrogen](#68-atomic-spectra-the-lines-of-hydrogen) | Excited atoms cascade down Bohr's energy levels and each jump adds a line to a growing spectrum, for hydrogen, deuterium and one-electron helium and lithium ions | Rydberg's formula with the recoil-corrected constant, the measured hydrogen lines, the 13.6 eV ground state, Z² scaling and the 0.18 nm deuterium shift |
+| 69 | [Compton scattering: light bouncing off electrons](#69-compton-scattering-light-bouncing-off-electrons) | Photons scatter off a free electron at Klein–Nishina angles; the counted pattern settles on the curve while the electron and photon energy spectra build up to the Compton edge | the wavelength shift λ_C(1 − cos θ), momentum conservation, the 477 keV edge of caesium-137, the Thomson limit, σ = 0.256 b at 662 keV, the sampled angles |
 
 ### 1. Wave interference
 
@@ -1078,6 +1079,21 @@ the wavelengths are exact (vacuum).
 
 ![Hydrogen's energy levels above its spectrum, with the four visible Balmer lines](docs/media/spectra.png)
 
+### 69. Compton scattering: light bouncing off electrons
+
+<img src="docs/media/compton.gif" alt="Photons flying off a central electron in all directions around an egg-shaped curve, with recoiling electrons" width="320" align="right" />
+
+Photons of a chosen energy hit a free electron at rest and bounce off at random angles drawn from
+the Klein–Nishina formula. Conserving energy and momentum fixes what each one keeps,
+E' = E / (1 + (E/mₑc²)(1 − cos θ)), so its wavelength grows by λ_C(1 − cos θ). The scene traces
+dσ/dΩ around the electron and the counted photons settle onto it; below, the energy spectrum of the
+recoil electrons climbs to the Compton edge seen in every gamma-ray detector. Soft X-rays scatter
+the classical Thomson way, as much back as forwards; MeV gamma rays mostly glance forwards.
+
+<br clear="right" />
+
+![Photons scattering off an electron at 662 keV, with the electron spectrum and its Compton edge](docs/media/compton.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1182,6 +1198,7 @@ src/
     rolling.ts        rolling and skidding down a slope: accelerations, the skid threshold, energy split
     einstein.ts       Einstein solids: counting arrangements, the split distribution, random swaps
     spectra.ts        hydrogen-like levels, Rydberg wavelengths, series limits, random cascades
+    compton.ts        Compton shift, Klein–Nishina cross-sections, electron recoil, angle sampling
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1226,7 +1243,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **514 unit tests** in 77 files (`tests/`), covering the numerical cores and the shared libraries.
+- **520 unit tests** in 78 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1444,7 +1461,8 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     size at equal temperatures; 1/T = dS/dq; random swaps settle into the counted distribution, and
     heat flows only when the solids touch.
 - **Atomic spectra** (`spectra.test.ts`): the measured hydrogen lines (H-α 656.47 nm, Lyman-α 121.57 nm, Balmer limit 364.7 nm), photon energies equal to level differences, Z² scaling, the deuterium shift, and cascades that only step down.
-- **359 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **Compton scattering** (`compton.test.ts`): the wavelength shift at every energy, momentum conservation with the recoiling electron, the 477 keV Compton edge of caesium-137, the Thomson limit and σ = 0.256 b at 662 keV against the integral of dσ/dΩ, and angles sampled with the Klein–Nishina odds.
+- **364 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

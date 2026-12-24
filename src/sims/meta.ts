@@ -492,6 +492,13 @@ export const simMeta: SimMeta[] = [
     topics: ['spectral lines', 'energy levels', 'photons'],
     area: 'Quantum',
   },
+  {
+    slug: 'compton',
+    title: 'Compton scattering: light bouncing off electrons',
+    tagline: 'Photons bounce off a free electron, lose energy to its recoil and come out redder; the Klein–Nishina pattern and the Compton edge build up from random scatters.',
+    topics: ['photons', 'relativity', 'scattering'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
