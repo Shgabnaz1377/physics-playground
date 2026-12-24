@@ -326,4 +326,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'projectile', why: 'More classical mechanics, with drag this time.' },
     { slug: 'mandelbrot', why: 'Another surprise appearance of π in a simple rule.' },
   ],
+  'driven-pendulum': [
+    { slug: 'logistic-map', why: 'The same period-doubling cascade and Feigenbaum ratio, in one line of algebra.' },
+    { slug: 'double-pendulum', why: 'Chaos without any drive: two pendulums joined.' },
+    { slug: 'resonance', why: 'The calm, linear end of driving an oscillator.' },
+  ],
 }

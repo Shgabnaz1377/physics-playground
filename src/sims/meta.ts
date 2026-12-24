@@ -436,6 +436,13 @@ export const simMeta: SimMeta[] = [
     topics: ['elastic collisions', 'phase space', 'conservation laws'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'driven-pendulum',
+    title: 'The driven pendulum: road to chaos',
+    tagline: 'Push a damped pendulum harder and its swing doubles its period again and again, then turns chaotic, painting a strange attractor.',
+    topics: ['period doubling', 'bifurcation', 'strange attractor'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

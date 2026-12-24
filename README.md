@@ -78,6 +78,7 @@ All images and animations in this README were captured from the running app by
 | 58 | [Pendulum waves](#58-pendulum-waves) | A row of pendulums tuned to make n₀, n₀ + 1, … swings per cycle, seen from the side and from above | Phase drift between independent oscillators, the row splitting into 2, 3, … lines and re-forming, the large-swing period from the elliptic integral K |
 | 59 | [The photoelectric effect](#59-the-photoelectric-effect) | Photons striking a metal plate in a vacuum tube, electrons crossing against a retarding voltage, the I–V curve and Millikan's plot for six metals | Photons of energy hf, work functions and threshold wavelengths, K_max = hf − φ, stopping voltage, Planck's constant from the slope h/e |
 | 60 | [Counting π with colliding blocks](#60-counting-π-with-colliding-blocks) | Two blocks and a wall with exact event-driven elastic collisions, a big counter and the phase-space circle | Momentum and energy conservation, phase space as a circle, reflections composing to rotations, Galperin's digits of π |
+| 61 | [The driven pendulum](#61-the-driven-pendulum-road-to-chaos) | A damped pendulum under a periodic torque, its angle trace with once-a-cycle strobe dots, a progressive bifurcation diagram and the Poincaré section | Linear response, period doubling 1 → 2 → 4 → 8 at Taylor's drive strengths, the Feigenbaum cascade, sensitive dependence, strange attractors |
 
 ### 1. Wave interference
 
@@ -956,6 +957,20 @@ tan θ = √(m₁/m₂), and the bouncing stops once a half-turn is used up.
 
 ![The blocks after 29 collisions and the zigzag across the energy circle](docs/media/pi-blocks.png)
 
+### 61. The driven pendulum: road to chaos
+
+<img src="docs/media/driven-pendulum.gif" alt="A driven pendulum swinging with period two, its trace and bifurcation diagram" width="320" align="right" />
+
+A damped pendulum pushed by a torque γω₀² cos ωt, with Taylor's ω₀ = 1.5ω and β = ω₀/4 so that the
+drive strength γ is the only knob. The angle trace marks the pendulum once per drive cycle; below, a
+bifurcation diagram for γ from 1.03 to 1.10 fills in column by column, showing the period doubling
+1 → 2 → 4 → 8 and the smear of chaos, and the Poincaré section of the current drive turns from a few
+dots into a folded strange attractor.
+
+<br clear="right" />
+
+![The chaotic pendulum, its bifurcation diagram and strange attractor](docs/media/driven-pendulum.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1051,6 +1066,7 @@ src/
     pendulumwave.ts   tuned pendulum rows, elliptic-integral periods by the AGM
     photoelectric.ts  photon energies, work functions, stopping voltages, electrons in a gap
     piblocks.ts       exact event-driven elastic collisions of two blocks and a wall
+    drivenpendulum.ts damped driven pendulum: RK4, strobe sections, period detection
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1095,7 +1111,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **410 unit tests** in 68 files (`tests/`), covering the numerical cores and the shared libraries.
+- **413 unit tests** in 69 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1294,7 +1310,9 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     energy beats the retarding voltage.
   - pi-blocks: the counts for one to six digits are 3, 31, 314, 3141, 31415 and 314159; they match
     the phase-space angle argument; energy is kept and both blocks end moving away.
-- **316 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - driven-pendulum: a small drive gives the linear steady amplitude; periods 1, 2, 4 and 8 at
+    Taylor's drive strengths and chaos at γ = 1.105; nearby starts separate only when chaotic.
+- **321 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

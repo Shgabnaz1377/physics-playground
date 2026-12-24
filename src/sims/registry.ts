@@ -256,6 +256,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./piblocks/PiBlocksSim.vue'),
     thumb: () => import('./piblocks/thumb'),
   },
+  'driven-pendulum': {
+    load: () => import('./drivenpendulum/DrivenPendulumSim.vue'),
+    thumb: () => import('./drivenpendulum/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
