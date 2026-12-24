@@ -84,6 +84,7 @@ All images and animations in this README were captured from the running app by
 | 64 | [Diffusion-limited aggregation](#64-diffusion-limited-aggregation) | Random walkers sticking to a growing lattice cluster, coloured by arrival, with a live fractal-dimension fit | Tip screening and branching instability, mass–radius scaling N ∝ r^D with D ≈ 1.71, the effect of a sticking probability |
 | 65 | [Why the sky is blue](#65-why-the-sky-is-blue-and-sunsets-are-red) | The whole sky computed by single Rayleigh scattering, colour by colour, with the Sun's colour and three spectra; play a sunset | Rayleigh's 1/λ⁴, air mass and the reddened Sun, the 1 + cos²θ phase function, why clouds are white |
 | 66 | [Rolling down a slope](#66-rolling-down-a-slope) | A solid ball, a cylinder, a hollow ball, a hoop and an ice block race down one slope, with the energy split into motion, spin and heat | a = g sin θ / (1 + k), the finishing order and the √(1 + k) law, energy kept while rolling, the skid threshold, heat lost in a skid |
+| 67 | [Why heat flows from hot to cold](#67-why-heat-flows-from-hot-to-cold) | Two Einstein solids pass quanta at random; the split of the energy against the counted distribution, with temperatures, entropy and an insulating wall | Ω = C(q + N − 1, q) against Pascal's rule, the likeliest split at equal temperatures, 1/T = dS/dq, random swaps settling into the counted distribution |
 
 ### 1. Wave interference
 
@@ -1044,6 +1045,22 @@ body up, into heat in the skid. Bodies that skid all arrive together, whatever t
 
 ![Some bodies skidding on a 40° slope](docs/media/rolling.png)
 
+### 67. Why heat flows from hot to cold
+
+<img src="docs/media/entropy.gif" alt="Two grids of oscillators, one hot and one cold, sharing quanta until they match" width="320" align="right" />
+
+Two Einstein solids, each a grid of quantum oscillators holding whole quanta of energy. At every step
+an oscillator hands a quantum to another picked at random, as likely one way as back. Start with all
+the energy in one solid and it still flows into the other and stays shared, because the split with
+the most arrangements, Ω_A Ω_B, wins overwhelmingly. The plot follows the energy in A against the
+likeliest split and its spread, with the counted distribution beside it; readouts give both
+temperatures, the entropy S = k ln Ω and the chance of all the energy returning. Small solids
+fluctuate; an insulating wall stops the flow.
+
+<br clear="right" />
+
+![Energy shared between a hot and a cold solid](docs/media/entropy.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1146,6 +1163,7 @@ src/
     dla.ts            lattice diffusion-limited aggregation, mass–radius dimension
     sky.ts            Rayleigh optical depth, air mass, single-scattering sky radiance
     rolling.ts        rolling and skidding down a slope: accelerations, the skid threshold, energy split
+    einstein.ts       Einstein solids: counting arrangements, the split distribution, random swaps
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1190,7 +1208,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **501 unit tests** in 75 files (`tests/`), covering the numerical cores and the shared libraries.
+- **507 unit tests** in 76 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1404,7 +1422,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - rolling: a = g sin θ / (1 + k) for every roller; ball, cylinder, hollow ball, hoop in that order
     with times as √(1 + k); rolling keeps the energy and a hoop splits it evenly; the skid threshold,
     and a skid's lost energy is exactly the heat.
-- **349 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - entropy: Ω(N, q) against Pascal's rule; the likeliest split shares the energy in proportion to
+    size at equal temperatures; 1/T = dS/dq; random swaps settle into the counted distribution, and
+    heat flows only when the solids touch.
+- **354 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

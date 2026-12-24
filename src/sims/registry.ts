@@ -280,6 +280,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./rolling/RollingSim.vue'),
     thumb: () => import('./rolling/thumb'),
   },
+  'entropy': {
+    load: () => import('./einstein/EinsteinSim.vue'),
+    thumb: () => import('./einstein/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

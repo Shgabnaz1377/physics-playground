@@ -356,4 +356,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'spinning', why: 'More about moments of inertia, and what spinning bodies do.' },
     { slug: 'projectile', why: 'Motion under gravity alone, with nothing to spin up.' },
   ],
+  'entropy': [
+    { slug: 'heat-engine', why: 'Putting heat that flows from hot to cold to work.' },
+    { slug: 'ising', why: 'Counting states and temperature again, in a magnet.' },
+    { slug: 'random-walks', why: 'The random hops behind the flow, one particle at a time.' },
+  ],
 }

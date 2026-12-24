@@ -478,6 +478,13 @@ export const simMeta: SimMeta[] = [
     topics: ['moment of inertia', 'rolling', 'friction'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'entropy',
+    title: 'Why heat flows from hot to cold',
+    tagline: 'Two Einstein solids swap quanta at random; counting the ways explains entropy, temperature and the second law.',
+    topics: ['entropy', 'temperature', 'second law'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

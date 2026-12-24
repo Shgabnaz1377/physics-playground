@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -1077,4 +1077,19 @@ test('rolling: the ball beats the hoop by √(1.4/2), and skidders arrive togeth
   await expect(readouts).toContainText('the solid cylinder, hollow ball and hoop skid')
   await expect(readouts).toContainText('hoop 0.95 s (skids)')
   await expect(readouts).toContainText('hollow ball 0.95 s (skids)')
+})
+
+test('entropy: heat flows to the cold solid and settles at the likeliest split', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/entropy?contact=false&rate=5000')
+  await expect(readouts).toContainText('the wall insulates')
+  await page.waitForTimeout(800)
+  await expect(readouts).toContainText('A 300 quanta')
+  await expect(readouts).toContainText('likeliest split 180 ±')
+  await page.goto('/sim/entropy?rate=5000')
+  await expect
+    .poll(async () => Number(/A (\d+) quanta/.exec((await readouts.textContent()) ?? '')![1]), { timeout: 15000 })
+    .toBeLessThan(215)
+  const text = (await readouts.textContent()) ?? ''
+  expect(text).toMatch(/entropy S\/k = ln ΩAΩB = [\d.]+ \(up/)
 })
