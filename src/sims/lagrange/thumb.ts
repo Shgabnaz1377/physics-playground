@@ -5,24 +5,28 @@ import { advance, lagrangePoints, type Body } from '@/physics/lagrange'
 export const createThumb: ThumbFactory = () => {
   const mu = 0.001
   const L = lagrangePoints(mu)
-  const orbit = (b: Body, T: number, n: number) => {
-    const pts: number[] = []
-    for (let i = 0; i < n; i++) {
-      advance(mu, b, T / n, 0.05)
-      pts.push(b.x, b.y)
+  // Orbits are traced a little each frame, so the gallery never pays for them all at once.
+  const orbit = (b: Body, T: number, n: number) => ({ b, h: T / n, n, pts: [] as number[] })
+  const grow = (o: ReturnType<typeof orbit>, k: number) => {
+    for (let i = 0; i < k && o.pts.length < 2 * o.n; i++) {
+      advance(mu, o.b, o.h, 0.15)
+      o.pts.push(o.b.x, o.b.y)
     }
-    return pts
   }
   const [x4, y4] = L[3]!
   const r4 = Math.hypot(x4, y4)
-  const tad = orbit({ x: (x4 * (r4 + 0.004)) / r4, y: (y4 * (r4 + 0.004)) / r4, vx: 0, vy: 0 }, 150, 300)
-  const horse = orbit({ x: L[2]![0] - 0.0007, y: 0, vx: 0, vy: 0 }, 900, 600)
+  const tadO = orbit({ x: (x4 * (r4 + 0.004)) / r4, y: (y4 * (r4 + 0.004)) / r4, vx: 0, vy: 0 }, 150, 300)
+  const horseO = orbit({ x: L[2]![0] - 0.0007, y: 0, vx: 0, vy: 0 }, 900, 600)
   let t = 0
   return {
     step(dt) {
       t += dt
+      grow(tadO, 10)
+      grow(horseO, 20)
     },
     draw(ctx, w, h, colors) {
+      const tad = tadO.pts
+      const horse = horseO.pts
       ctx.fillStyle = colors.bg
       ctx.fillRect(0, 0, w, h)
       const s = Math.min(w, h) * 0.42
@@ -38,6 +42,7 @@ export const createThumb: ThumbFactory = () => {
       line(horse, colors.series[1]!)
       line(tad, colors.accent)
       const dot = (pts: number[], k: number, col: string) => {
+        if (pts.length < 2) return
         const i = 2 * (Math.floor(k) % (pts.length / 2))
         ctx.fillStyle = col
         ctx.beginPath()

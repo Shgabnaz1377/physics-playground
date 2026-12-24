@@ -429,6 +429,13 @@ export const simMeta: SimMeta[] = [
     topics: ['photons', 'work function', 'Planck constant'],
     area: 'Quantum',
   },
+  {
+    slug: 'pi-blocks',
+    title: 'Counting π with colliding blocks',
+    tagline: 'Two blocks and a wall: with masses in ratios of 100, the number of elastic collisions spells out the digits of π.',
+    topics: ['elastic collisions', 'phase space', 'conservation laws'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

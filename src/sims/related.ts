@@ -321,4 +321,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'hydrogen', why: 'Photons again: the lines atoms emit and absorb.' },
     { slug: 'bands', why: 'Why electrons in a metal are free to move in the first place.' },
   ],
+  'pi-blocks': [
+    { slug: 'lennard-jones', why: 'Many bodies colliding at once: a gas from elastic collisions.' },
+    { slug: 'projectile', why: 'More classical mechanics, with drag this time.' },
+    { slug: 'mandelbrot', why: 'Another surprise appearance of π in a simple rule.' },
+  ],
 }
