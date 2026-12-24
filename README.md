@@ -60,6 +60,8 @@ All images and animations in this README were captured from the running app by
 | 40 | [Bell's theorem: entangled spins](#40-bells-theorem-entangled-spins) | A CHSH Bell test with random settings per pair, run on entangled singlet pairs or on a local hidden-variable model, with the correlation curve and S with its error | Both correlations by sampling, 2√2 against 2 at the CHSH angles, hidden variables never above 2 over 20 000 random settings, no signalling |
 | 41 | [Projectiles and air drag](#41-projectiles-and-air-drag) | Six real balls thrown with quadratic drag (RK4), beside the same throw in a vacuum, with terminal speed and the range against launch angle | Vacuum range, time, height and landing speed; terminal speed; shorter range and lower best angle with drag; fourth-order convergence; energy lost equals work done by drag |
 | 42 | [k-means clustering](#42-k-means-clustering) | Lloyd's algorithm step by step on five datasets, with nearest-centre regions, centre trails, the inertia per iteration and a tally of how often fresh starts find the best clustering | Inertia never rises, converged runs are fixed points, k-means++ beats random seeding, best inertia falls with k, the k = 1 case |
+| 43 | [Turing patterns](#43-turing-patterns-reaction-and-diffusion) | Gray–Scott reaction–diffusion: dividing spots, mazes, coral, holes and turbulence from a few drops, with a clickable map of feed and kill rates that shades where the flat mixture is Turing-unstable | Bare dish is a fixed point, diffusion conserves food, uniform states and the saddle-node line, Turing growth only with unequal diffusion (formula and simulation), spots divide, mazes fill, symmetry kept |
+| 44 | [Epidemics](#44-epidemics-sir-on-a-grid) | SIR on a grid of people with local and random contacts, against the mean-field curves; vaccination and the herd-immunity threshold | Final-size equation, mean-field peak and end, fully mixed simulation within 2 % of the mean field, local contacts slower and smaller, vaccination above and below the threshold, counts consistent |
 
 ### 1. Wave interference
 
@@ -688,6 +690,34 @@ k-means cannot do.
 
 ![k-means on five blobs, stuck in a local minimum after a random start](docs/media/kmeans.png)
 
+### 43. Turing patterns: reaction and diffusion
+
+<img src="docs/media/turing.gif" alt="Spots of catalyst growing and dividing until they fill the dish" width="320" align="right" />
+
+The Gray–Scott model: a food chemical fed in at rate F and a catalyst that eats it and is removed at
+rate F + k, with the food diffusing twice as fast. From a few drops grow spots that divide, mazes,
+coral, holes or never-settling turbulence, all with a spacing set by the equations. Drag on the dish
+to add catalyst. A map of F against k marks each pattern, the curve where a flat mixture with catalyst
+first exists, and the band where that mixture breaks into ripples by itself (Turing's instability).
+
+<br clear="right" />
+
+![Dividing spots filling the dish in the Gray–Scott model](docs/media/turing.png)
+
+### 44. Epidemics: SIR on a grid
+
+<img src="docs/media/epidemic.gif" alt="Patches of infection spreading and burning out across a grid of people" width="320" align="right" />
+
+A town of people on a grid. Each day every infectious person makes four contacts, with a neighbour or
+(with a chosen probability) with a random stranger, and recovers with a fixed daily chance. The daily
+counts are plotted against the Kermack–McKendrick SIR curves. Local contacts make slow fronts and
+smaller epidemics, a few strangers bring back the fast mean-field outbreak, and vaccinating past
+1 − 1/R0 stops one before it starts. Click to infect people.
+
+<br clear="right" />
+
+![An epidemic spreading from a few seeds across the grid](docs/media/epidemic.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -731,9 +761,11 @@ src/
     ode.ts            allocation-free RK4
     pendulum.ts       double-pendulum equations of motion, energies, normal modes
     ising.ts          Metropolis lattice, Onsager exact solution, elliptic K via AGM
+    grayscott.ts      Gray–Scott reaction–diffusion, uniform states, Turing growth rates
     heat.ts           conservative FTCS, walls and reservoirs, presets
     lj.ts             Lennard-Jones MD: Verlet, cell list, thermostat, Maxwell-Boltzmann
     optim.ts          loss surfaces, SGD / momentum / RMSProp / Adam
+    epidemic.ts       SIR: mean-field equations, final size, agent model on a grid
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
@@ -809,7 +841,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **326 unit tests** in 50 files (`tests/`), covering the numerical cores and the shared libraries.
+- **336 unit tests** in 52 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -947,7 +979,16 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     centre at its cluster's mean; k-means++ finds the five blobs in over 80 % of starts, 30 or more
     starts ahead of random seeding out of 200; the best inertia falls with k and is zero with one
     centre per point; with k = 1 the centre is the mean and the inertia n times the variance.
-- **226 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - grayscott: the bare dish is a fixed point and diffusion alone conserves food; the uniform states
+    are zeros of the reaction and exist only above the saddle-node line; at F = 0.058, k = 0.062 the
+    flat state is stable at q = 0 but grows ripples near q = 0.5, and with equal diffusion it is stable
+    for every q, in the formula and in the simulation; spots divide, mazes fill the dish, and a
+    symmetric seed stays symmetric.
+  - epidemic: the final-size equation and herd-immunity threshold; mean-field curves conserve people,
+    peak at 1 − (1 + ln R0)/R0 and end at the final size; a fully mixed town of 14 400 ends within 2 %
+    of the mean field; neighbour-only contacts give a smaller, more than twice as slow epidemic;
+    vaccinating 70 % at R0 = 2.5 stops it and 40 % shrinks it as predicted; counts always match the grid.
+- **236 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

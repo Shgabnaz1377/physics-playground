@@ -38,6 +38,8 @@ const PAGES = [
   '/sim/black-hole',
   '/sim/sandpile',
   '/sim/traffic', '/sim/bands', '/sim/mcmc', '/sim/currents', '/sim/drum', '/sim/bell', '/sim/projectile', '/sim/kmeans',
+  '/sim/turing',
+  '/sim/epidemic',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
