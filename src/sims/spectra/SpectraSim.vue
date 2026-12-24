@@ -190,12 +190,17 @@ function arrow(c: CanvasRenderingContext2D, x: number, ya: number, xb: number, y
   c.stroke()
 }
 
+let stripKey = ''
 function drawStrip() {
   const c = sctx.value
   if (!c || ssize.width < 10) return
   const w = ssize.width
   const h = ssize.height
   const col = colors.value
+  // The spectrum only changes when a photon arrives, so skip the frames in between.
+  const k = `${photons.value},${w},${h},${ssize.dpr},${col.bg},${col.fg},${p.atom},${p.top}`
+  if (k === stripKey) return
+  stripKey = k
   c.fillStyle = col.bg
   c.fillRect(0, 0, w, h)
   let max = 1
