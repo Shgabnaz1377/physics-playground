@@ -45,6 +45,7 @@ const PAGES = [
   '/sim/rainbow',
   '/sim/mandelbrot',
   '/sim/coriolis',
+  '/sim/vdw',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

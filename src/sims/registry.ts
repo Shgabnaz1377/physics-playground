@@ -211,7 +211,11 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
   'coriolis': {
     load: () => import('./coriolis/CoriolisSim.vue'),
     thumb: () => import('./coriolis/thumb'),
+  },  'vdw': {
+    load: () => import('./vdw/VdwSim.vue'),
+    thumb: () => import('./vdw/thumb'),
   },
+
 }
 
 /** Every simulation in the gallery, in display order. */

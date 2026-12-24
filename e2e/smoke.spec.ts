@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -835,4 +835,16 @@ test('coriolis: a straight throw misses to the right, and Foucault turns 11° an
   await page.goto('/sim/coriolis?mode=foucault&lat=48.85')
   await expect(readouts).toContainText(/turns 11\.\d+° an hour/)
   await expect(readouts).toContainText('full turn in 31 h')
+})
+
+test('vdw: boiling at a flat pressure, and no boiling above the critical point', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/vdw?t=0.9&v=1.5&sweep=false')
+  await expect(readouts).toContainText('boiling:')
+  await expect(readouts).toContainText('pressure 0.647')
+  await expect(readouts).toContainText('boils at 0.647')
+  await page.goto('/sim/vdw?t=0.9&v=0.5&sweep=false')
+  await expect(readouts).toContainText('all liquid')
+  await page.goto('/sim/vdw?t=1.1&v=1.5&sweep=false')
+  await expect(readouts).toContainText('supercritical fluid')
 })

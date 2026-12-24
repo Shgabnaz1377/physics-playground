@@ -359,6 +359,13 @@ export const simMeta: SimMeta[] = [
     topics: ['rotating frames', 'Coriolis force', 'Foucault pendulum'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'vdw',
+    title: 'Boiling and the critical point',
+    tagline: 'Squeeze a van der Waals gas until it condenses, see Maxwell\'s equal areas, and go round the critical point where liquid and gas become one.',
+    topics: ['phase transitions', 'van der Waals', 'critical point'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

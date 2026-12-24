@@ -67,6 +67,7 @@ All images and animations in this README were captured from the running app by
 | 47 | [Rainbows](#47-rainbows-light-in-a-raindrop) | Rays traced through a drop with the colours split, the deviation curve with its turning point, and the sky they paint: primary, reversed secondary and Alexander's dark band, for water or glass | Bow angles against a brute-force search, red outside the primary and inside the secondary, the dark band, the sky brightest at the bow, Fresnel fractions summing to one, traced rays |
 | 48 | [Mandelbrot and Julia sets](#48-the-mandelbrot-set-and-julia-sets) | Zoom and pan the Mandelbrot set, drawn progressively; click any c to see the orbit of 0 and its Julia set | Known members, the cardioid shortcut against iteration, bulb periods and the rabbit, the logistic-map link, the circle Julia set, the area ≈ 1.506 |
 | 49 | [Rotating frames](#49-rotating-frames-coriolis-and-foucault) | A throw across a turning carousel seen from the ground and from the ride, with the aim needed to hit a friend; Foucault's pendulum at any latitude | Rotating-frame equations reproduce the rotated straight line, rightward deflection and Jacobi energy, Foucault against the exact solution, Ω sin φ precession, the aim on a carousel |
+| 50 | [Boiling and the critical point](#50-boiling-and-the-critical-point) | A van der Waals gas squeezed in a cylinder: condensation at a flat pressure, Maxwell's equal areas, metastable states and the critical point | Critical inflection, tabulated boiling pressure and equal areas, the dome closing at the critical point, lever rule, ideal-gas limit |
 
 ### 1. Wave interference
 
@@ -794,6 +795,20 @@ the friend opposite. A second view puts Foucault's pendulum at any latitude, its
 
 ![The same throw seen from the ground and from the carousel](docs/media/coriolis.png)
 
+### 50. Boiling and the critical point
+
+<img src="docs/media/vdw.gif" alt="A van der Waals gas squeezed until it condenses, on the pressure–volume diagram" width="320" align="right" />
+
+A gas in a cylinder is squeezed and released. On the pressure–volume diagram its van der Waals
+isotherm has a loop below the critical temperature; the real fluid skips it, boiling at the flat
+pressure that Maxwell's rule fixes by equal areas, shaded above and below. The cylinder shows the
+liquid layer growing by the lever rule, and the phase diagram shows the boiling curve ending at the
+critical point. Above it, liquid and gas are one fluid and the squeeze is smooth.
+
+<br clear="right" />
+
+![Maxwell's equal areas on a van der Waals isotherm](docs/media/vdw.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -883,6 +898,7 @@ src/
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     traffic.ts        the Nagel–Schreckenberg traffic model and its flow–density curve
+    vdw.ts            the van der Waals gas: Maxwell's construction, spinodals, lever rule
   sims/<name>/        One folder per simulation: Vue component, URL param specs,
                       drawing helpers and the gallery thumbnail
   sims/ising/ising.worker.ts   Metropolis sweeps off the main thread
@@ -922,7 +938,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **361 unit tests** in 57 files (`tests/`), covering the numerical cores and the shared libraries.
+- **366 unit tests** in 58 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1089,7 +1105,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     back; deflection is to the right with the Jacobi energy kept; a numerical Foucault pendulum
     matches the exact solution and its plane turns at Ω sin φ (23.93 h at the pole, 31.8 h in Paris);
     on a turning carousel you must aim ahead, by opposite angles for opposite spins.
-- **261 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - vdw: the critical point is an inflection; Maxwell's line gives the tabulated boiling pressure
+    (0.647 at 0.9 T_c) with equal areas; the coexistence region closes at the critical point as the
+    boiling pressure rises; the lever rule; the ideal-gas limit at large volume.
+- **266 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

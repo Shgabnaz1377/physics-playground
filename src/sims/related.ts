@@ -271,4 +271,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'orbits', why: 'Another place where a turning frame helps: orbits seen from a rotating planet.' },
     { slug: 'brachistochrone', why: 'Pendulums with perfect timing, from Huygens, the same century as Foucault\'s forerunners.' },
   ],
+  'vdw': [
+    { slug: 'lennard-jones', why: 'The molecules behind the equation: attract at a distance, repel up close, and condense.' },
+    { slug: 'ising', why: 'Another critical point, with the same divergences and the same universal flavour.' },
+    { slug: 'heat-engine', why: 'More pressure–volume diagrams: the area inside a loop is work.' },
+  ],
 }
