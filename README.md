@@ -74,6 +74,7 @@ All images and animations in this README were captured from the running app by
 | 54 | [AC circuits](#54-ac-circuits-rlc-resonance) | A driven series RLC circuit: current flow, traces with the switch-on transient, rotating phasors and the resonance curve | Resonance and phase, half-power points and Q, voltages summing round the loop with Q·V₀ on the capacitor, settling onto the steady state, free ringing |
 | 55 | [Chladni figures](#55-chladni-figures-sand-on-a-singing-plate) | Sand on a vibrating square plate gathers on the nodal lines of the chosen standing wave | Standing waves and nodes, degenerate modes mixing two ways at one pitch, frequency growing as n² + m² |
 | 56 | [Rutherford scattering](#56-rutherford-scattering-finding-the-nucleus) | Alpha particles fired at a nucleus or at Thomson's plum pudding, with the scattering-angle histogram filling on a log scale | Coulomb orbits, impact parameter and tan(θ/2) = d/2b, the 1/sin⁴(θ/2) cross-section, back-scattering as the nucleus's signature |
+| 57 | [Lagrange points](#57-lagrange-points-and-trojan-asteroids) | The restricted three-body problem in the frame turning with a planet: a ring of asteroids, Trojans, horseshoes and the L1 neck, with zero-velocity curves | The five Lagrange points, Coriolis-held stability at L4 and L5 below Routh's limit, the Jacobi constant, tadpole and horseshoe orbits |
 
 ### 1. Wave interference
 
@@ -896,6 +897,20 @@ Switch to Thomson's plum pudding and the same charge, spread out, turns nothing 
 
 ![The beam scattering off a gold nucleus, and the angle histogram on Rutherford's curve](docs/media/rutherford.png)
 
+### 57. Lagrange points and Trojan asteroids
+
+<img src="docs/media/lagrange.gif" alt="A horseshoe orbit and a tadpole orbit round L4, in the frame turning with the planet" width="320" align="right" />
+
+A planet circles a star and small bodies move in their combined pull, seen in the frame that turns
+with the planet. The background shades the effective potential and draws its zero-velocity curves at
+the levels of L1, L2 and L3. A ring of asteroids is cleared from the planet's lane except for the
+Trojan swarms at L4 and L5, which scatter once the mass ratio passes Routh's limit. Click to drop a
+body anywhere, or watch the same motion from the stars.
+
+<br clear="right" />
+
+![A ring of asteroids cleared by a Jupiter-mass planet](docs/media/lagrange.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -987,6 +1002,7 @@ src/
     rlc.ts            series RLC circuits: impedance, phase, Q, half-power points, RK4 transients
     chladni.ts        Chladni plate modes and shaken sand
     rutherford.ts     Coulomb scattering: orbits, Runge–Lenz exit angles, cross-sections
+    lagrange.ts       restricted three-body problem: Lagrange points, Jacobi constant, RK4
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1031,7 +1047,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **395 unit tests** in 64 files (`tests/`), covering the numerical cores and the shared libraries.
+- **398 unit tests** in 65 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1219,7 +1235,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - rutherford: integrated orbits match tan(θ/2) = d/2b and conserve energy; the Runge–Lenz vector
     gives the exit angle mid-flight; beam fractions integrate the cross-section; the plum pudding never
     turns an alpha back.
-- **296 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - lagrange: all five points balance, with the Earth–Moon L1, L2 and L3 where they should be and L1
+    closing in as the Hill radius; the Jacobi constant is conserved; Trojans stay put below Routh's
+    limit and scatter above it.
+- **301 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

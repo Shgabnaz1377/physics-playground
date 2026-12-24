@@ -306,4 +306,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'hydrogen', why: 'What the electrons do around the nucleus Rutherford found.' },
     { slug: 'electric-fields', why: 'The Coulomb field of point charges, drawn.' },
   ],
+  'lagrange': [
+    { slug: 'orbits', why: 'Two bodies alone: Kepler\'s ellipses.' },
+    { slug: 'coriolis', why: 'The same Coriolis force, on a turntable and the Earth.' },
+    { slug: 'kapitza', why: 'Another point balanced on a hill and held there by motion.' },
+  ],
 }

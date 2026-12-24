@@ -240,6 +240,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./rutherford/RutherfordSim.vue'),
     thumb: () => import('./rutherford/thumb'),
   },
+  'lagrange': {
+    load: () => import('./lagrange/LagrangeSim.vue'),
+    thumb: () => import('./lagrange/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
