@@ -52,6 +52,7 @@ const PAGES = [
   '/sim/rlc',
   '/sim/chladni',
   '/sim/rutherford',
+  '/sim/lagrange',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

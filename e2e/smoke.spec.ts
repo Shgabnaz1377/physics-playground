@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(12)
+  await expect(cards).toHaveCount(13)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -906,4 +906,16 @@ test('rutherford: a few alphas bounce back off the nucleus, none off the pudding
   await page.goto('/sim/rutherford?model=pudding&rate=150')
   await expect(readouts).toContainText(/alphas counted [1-9]\d{2,}/, { timeout: 15000 })
   await expect(readouts).toContainText('turned back past 90° 0')
+})
+
+test('lagrange: Trojans stay below Routh\'s limit, and a click adds a body', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/lagrange?start=trojans&speed=60')
+  await expect(readouts).toContainText('L4 and L5 stable')
+  await expect(readouts).toContainText(/time ([3-9]|\d{2,})\.\d planet orbits/, { timeout: 15000 })
+  await expect(readouts).toContainText('bodies in orbit 50')
+  await page.locator('canvas.main').click({ position: { x: 30, y: 30 } })
+  await expect(readouts).toContainText(/bodies in orbit 5[01]/)
+  await page.goto('/sim/lagrange?start=trojans&logMu=-1')
+  await expect(readouts).toContainText('L4 and L5 unstable')
 })

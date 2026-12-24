@@ -408,6 +408,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Coulomb scattering', 'cross-sections', 'atomic models'],
     area: 'Quantum',
   },
+  {
+    slug: 'lagrange',
+    title: 'Lagrange points and Trojan asteroids',
+    tagline: 'A planet sweeps its orbit clear but two swarms survive 60° ahead and behind: the restricted three-body problem.',
+    topics: ['three-body problem', 'rotating frames', 'stability'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
