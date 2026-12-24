@@ -324,6 +324,13 @@ export const simMeta: SimMeta[] = [
     topics: ['epidemiology', 'SIR model', 'herd immunity'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'brachistochrone',
+    title: 'The brachistochrone: fastest way down',
+    tagline: 'Race beads down five slides, or draw your own: the cycloid always wins. Then let go of beads at different heights in a cycloid bowl and watch them arrive together.',
+    topics: ['calculus of variations', 'energy conservation', 'cycloid'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

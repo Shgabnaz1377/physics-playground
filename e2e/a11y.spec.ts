@@ -40,6 +40,7 @@ const PAGES = [
   '/sim/traffic', '/sim/bands', '/sim/mcmc', '/sim/currents', '/sim/drum', '/sim/bell', '/sim/projectile', '/sim/kmeans',
   '/sim/turing',
   '/sim/epidemic',
+  '/sim/brachistochrone',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

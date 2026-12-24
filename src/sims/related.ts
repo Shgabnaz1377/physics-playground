@@ -246,4 +246,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'random-walks', why: 'Chance spreading on a lattice, one step at a time.' },
     { slug: 'sandpile', why: 'Another cascade on a grid, where one event can set off many more.' },
   ],
+  'brachistochrone': [
+    { slug: 'projectile', why: 'Another race against gravity, where the best launch angle is the question.' },
+    { slug: 'optics', why: 'Bernoulli solved it with light: Snell\'s law and Fermat\'s principle of least time.' },
+    { slug: 'double-pendulum', why: 'Pendulums again, where large swings lead to chaos rather than perfect timing.' },
+  ],
 }

@@ -192,6 +192,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./epidemic/EpidemicSim.vue'),
     thumb: () => import('./epidemic/thumb'),
   },
+  'brachistochrone': {
+    load: () => import('./brachistochrone/BrachistochroneSim.vue'),
+    thumb: () => import('./brachistochrone/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

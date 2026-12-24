@@ -62,6 +62,7 @@ All images and animations in this README were captured from the running app by
 | 42 | [k-means clustering](#42-k-means-clustering) | Lloyd's algorithm step by step on five datasets, with nearest-centre regions, centre trails, the inertia per iteration and a tally of how often fresh starts find the best clustering | Inertia never rises, converged runs are fixed points, k-means++ beats random seeding, best inertia falls with k, the k = 1 case |
 | 43 | [Turing patterns](#43-turing-patterns-reaction-and-diffusion) | Gray–Scott reaction–diffusion: dividing spots, mazes, coral, holes and turbulence from a few drops, with a clickable map of feed and kill rates that shades where the flat mixture is Turing-unstable | Bare dish is a fixed point, diffusion conserves food, uniform states and the saddle-node line, Turing growth only with unequal diffusion (formula and simulation), spots divide, mazes fill, symmetry kept |
 | 44 | [Epidemics](#44-epidemics-sir-on-a-grid) | SIR on a grid of people with local and random contacts, against the mean-field curves; vaccination and the herd-immunity threshold | Final-size equation, mean-field peak and end, fully mixed simulation within 2 % of the mean field, local contacts slower and smaller, vaccination above and below the threshold, counts consistent |
+| 45 | [The brachistochrone](#45-the-brachistochrone-fastest-way-down) | Beads race from A to B down a straight ramp, a circular arc, a drop, a curve you shape and the cycloid; then Huygens' tautochrone bowl beside a round one | Straight-ramp formula, the cycloid through B and its exact time, the cycloid beats every other curve, the tautochrone time from any height against a round bowl, no climbing above the start |
 
 ### 1. Wave interference
 
@@ -718,6 +719,20 @@ smaller epidemics, a few strangers bring back the fast mean-field outbreak, and 
 
 ![An epidemic spreading from a few seeds across the grid](docs/media/epidemic.png)
 
+### 45. The brachistochrone: fastest way down
+
+<img src="docs/media/brachistochrone.gif" alt="Five beads racing from A to B down different curves; the cycloid wins" width="320" align="right" />
+
+Bernoulli's 1696 puzzle: which frictionless slide gets a bead from A to B fastest? Five beads race down
+a straight ramp, a circular arc, a drop-then-run, a Bézier curve you shape by dragging its handles, and
+the cycloid, which always wins. Its time is computed exactly as θ√(r/g). A second view puts beads at
+four heights in a cycloid bowl, where they all reach the bottom together (Huygens' tautochrone), next
+to a round bowl where they don't.
+
+<br clear="right" />
+
+![The race from A to B, with the cycloid in the lead](docs/media/brachistochrone.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -773,6 +788,7 @@ src/
     projectile.ts     projectiles with quadratic drag (RK4), terminal speed, best launch angle
     bell.ts           Bell/CHSH tests: singlet pairs, a local hidden-variable model, tallies
     biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
+    brachistochrone.ts  beads on polylines (exact per piece), cycloid, tautochrone
     mcmc.ts           Metropolis and Hamiltonian Monte Carlo, leapfrog, effective sample size
     bands.ts          Kronig–Penney bands, Bloch waves, gaps and the Fermi level
     orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
@@ -841,7 +857,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **336 unit tests** in 52 files (`tests/`), covering the numerical cores and the shared libraries.
+- **341 unit tests** in 53 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -988,7 +1004,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     peak at 1 − (1 + ln R0)/R0 and end at the final size; a fully mixed town of 14 400 ends within 2 %
     of the mean field; neighbour-only contacts give a smaller, more than twice as slow epidemic;
     vaccinating 70 % at R0 = 2.5 stops it and 40 % shrinks it as predicted; counts always match the grid.
-- **236 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - brachistochrone: a straight ramp takes exactly √(2L/(g sin α)) with v² = 2gy throughout; the
+    sampled cycloid ends at B and matches θ√(r/g); it beats the ramp, the arc, the drop and sample
+    Bézier curves; five release heights in the cycloid bowl all take π√(r/g), while a round bowl from
+    90° takes 18 % longer; a bead never passes a point above its start.
+- **241 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
