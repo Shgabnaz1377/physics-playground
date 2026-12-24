@@ -268,6 +268,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./decay/DecaySim.vue'),
     thumb: () => import('./decay/thumb'),
   },
+  'dla': {
+    load: () => import('./dla/DlaSim.vue'),
+    thumb: () => import('./dla/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
