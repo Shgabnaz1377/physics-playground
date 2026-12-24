@@ -85,6 +85,7 @@ All images and animations in this README were captured from the running app by
 | 65 | [Why the sky is blue](#65-why-the-sky-is-blue-and-sunsets-are-red) | The whole sky computed by single Rayleigh scattering, colour by colour, with the Sun's colour and three spectra; play a sunset | Rayleigh's 1/λ⁴, air mass and the reddened Sun, the 1 + cos²θ phase function, why clouds are white |
 | 66 | [Rolling down a slope](#66-rolling-down-a-slope) | A solid ball, a cylinder, a hollow ball, a hoop and an ice block race down one slope, with the energy split into motion, spin and heat | a = g sin θ / (1 + k), the finishing order and the √(1 + k) law, energy kept while rolling, the skid threshold, heat lost in a skid |
 | 67 | [Why heat flows from hot to cold](#67-why-heat-flows-from-hot-to-cold) | Two Einstein solids pass quanta at random; the split of the energy against the counted distribution, with temperatures, entropy and an insulating wall | Ω = C(q + N − 1, q) against Pascal's rule, the likeliest split at equal temperatures, 1/T = dS/dq, random swaps settling into the counted distribution |
+| 68 | [Atomic spectra: the lines of hydrogen](#68-atomic-spectra-the-lines-of-hydrogen) | Excited atoms cascade down Bohr's energy levels and each jump adds a line to a growing spectrum, for hydrogen, deuterium and one-electron helium and lithium ions | Rydberg's formula with the recoil-corrected constant, the measured hydrogen lines, the 13.6 eV ground state, Z² scaling and the 0.18 nm deuterium shift |
 
 ### 1. Wave interference
 
@@ -1061,6 +1062,22 @@ fluctuate; an insulating wall stops the flow.
 
 ![Energy shared between a hot and a cold solid](docs/media/entropy.png)
 
+### 68. Atomic spectra: the lines of hydrogen
+
+<img src="docs/media/spectra.gif" alt="An energy-level ladder with an electron dropping between levels, above a spectrum building up sharp coloured lines" width="320" align="right" />
+
+Atoms are kicked up to a random level and fall back down step by step, each jump giving off a photon
+whose wavelength follows from Rydberg's formula, 1/λ = R Z² (1/m² − 1/n²), with R corrected for the
+recoil of the nucleus. The spectrum fills in as it goes: the four visible Balmer lines of hydrogen,
+the ultraviolet Lyman series and the infrared Paschen and beyond, each crowding towards its series
+limit. Switch to deuterium for the 0.18 nm shift that revealed it, or to He⁺ and Li²⁺ for levels Z²
+times deeper. Each lower level is picked with equal odds, so line brightness is only a rough guide;
+the wavelengths are exact (vacuum).
+
+<br clear="right" />
+
+![Hydrogen's energy levels above its spectrum, with the four visible Balmer lines](docs/media/spectra.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1164,6 +1181,7 @@ src/
     sky.ts            Rayleigh optical depth, air mass, single-scattering sky radiance
     rolling.ts        rolling and skidding down a slope: accelerations, the skid threshold, energy split
     einstein.ts       Einstein solids: counting arrangements, the split distribution, random swaps
+    spectra.ts        hydrogen-like levels, Rydberg wavelengths, series limits, random cascades
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1208,7 +1226,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **507 unit tests** in 76 files (`tests/`), covering the numerical cores and the shared libraries.
+- **514 unit tests** in 77 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1425,7 +1443,8 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - entropy: Ω(N, q) against Pascal's rule; the likeliest split shares the energy in proportion to
     size at equal temperatures; 1/T = dS/dq; random swaps settle into the counted distribution, and
     heat flows only when the solids touch.
-- **354 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **Atomic spectra** (`spectra.test.ts`): the measured hydrogen lines (H-α 656.47 nm, Lyman-α 121.57 nm, Balmer limit 364.7 nm), photon energies equal to level differences, Z² scaling, the deuterium shift, and cascades that only step down.
+- **359 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

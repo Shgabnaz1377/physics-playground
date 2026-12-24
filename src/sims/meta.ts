@@ -485,6 +485,13 @@ export const simMeta: SimMeta[] = [
     topics: ['entropy', 'temperature', 'second law'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'spectra',
+    title: 'Atomic spectra: the lines of hydrogen',
+    tagline: 'Electrons fall down the energy ladder and each jump gives off one exact colour: the Lyman, Balmer and Paschen series, helium and deuterium.',
+    topics: ['spectral lines', 'energy levels', 'photons'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

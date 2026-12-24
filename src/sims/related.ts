@@ -361,4 +361,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'ising', why: 'Counting states and temperature again, in a magnet.' },
     { slug: 'random-walks', why: 'The random hops behind the flow, one particle at a time.' },
   ],
+  'spectra': [
+    { slug: 'hydrogen', why: 'The orbitals behind each energy level.' },
+    { slug: 'photoelectric', why: 'Light arriving in quanta of energy hf, the other way round.' },
+    { slug: 'blackbody', why: 'The smooth spectrum of a hot body, next to these sharp lines.' },
+  ],
 }
