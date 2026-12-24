@@ -188,6 +188,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./turing/TuringSim.vue'),
     thumb: () => import('./turing/thumb'),
   },
+  'epidemic': {
+    load: () => import('./epidemic/EpidemicSim.vue'),
+    thumb: () => import('./epidemic/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

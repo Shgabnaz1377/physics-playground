@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -757,4 +757,18 @@ test('turing: spots divide, and clicking the parameter map picks F and k', async
   expect(f).toBeGreaterThan(0.068)
   expect(k).toBeLessThan(0.046)
   await expect(page.getByRole('combobox', { name: 'Pattern', exact: true })).toHaveValue('custom')
+})
+
+test('epidemic: a fully mixed outbreak ends near the mean-field size, and herd immunity stops one', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/epidemic?mixing=1&size=100&rate=60')
+  await expect(readouts).toContainText('over after', { timeout: 30_000 })
+  const m = (await readouts.innerText()).match(/ever infected (\d+)% of the unvaccinated \(mean field (\d+)%\)/)!
+  // Five seeds can occasionally fizzle out at random; otherwise the size is close to the prediction.
+  if (Number(m[1]) > 20) expect(Math.abs(Number(m[1]) - Number(m[2]))).toBeLessThan(6)
+  await page.goto('/sim/epidemic?mixing=1&size=100&rate=60&vaccinated=0.75')
+  await expect(readouts).toContainText('reached by vaccination')
+  await expect(readouts).toContainText('over after', { timeout: 30_000 })
+  const v = (await readouts.innerText()).match(/ever infected (\d+)%/)!
+  expect(Number(v[1])).toBeLessThan(5)
 })

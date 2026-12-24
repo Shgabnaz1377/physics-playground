@@ -61,6 +61,7 @@ All images and animations in this README were captured from the running app by
 | 41 | [Projectiles and air drag](#41-projectiles-and-air-drag) | Six real balls thrown with quadratic drag (RK4), beside the same throw in a vacuum, with terminal speed and the range against launch angle | Vacuum range, time, height and landing speed; terminal speed; shorter range and lower best angle with drag; fourth-order convergence; energy lost equals work done by drag |
 | 42 | [k-means clustering](#42-k-means-clustering) | Lloyd's algorithm step by step on five datasets, with nearest-centre regions, centre trails, the inertia per iteration and a tally of how often fresh starts find the best clustering | Inertia never rises, converged runs are fixed points, k-means++ beats random seeding, best inertia falls with k, the k = 1 case |
 | 43 | [Turing patterns](#43-turing-patterns-reaction-and-diffusion) | Gray–Scott reaction–diffusion: dividing spots, mazes, coral, holes and turbulence from a few drops, with a clickable map of feed and kill rates that shades where the flat mixture is Turing-unstable | Bare dish is a fixed point, diffusion conserves food, uniform states and the saddle-node line, Turing growth only with unequal diffusion (formula and simulation), spots divide, mazes fill, symmetry kept |
+| 44 | [Epidemics](#44-epidemics-sir-on-a-grid) | SIR on a grid of people with local and random contacts, against the mean-field curves; vaccination and the herd-immunity threshold | Final-size equation, mean-field peak and end, fully mixed simulation within 2 % of the mean field, local contacts slower and smaller, vaccination above and below the threshold, counts consistent |
 
 ### 1. Wave interference
 
@@ -703,6 +704,20 @@ first exists, and the band where that mixture breaks into ripples by itself (Tur
 
 ![Dividing spots filling the dish in the Gray–Scott model](docs/media/turing.png)
 
+### 44. Epidemics: SIR on a grid
+
+<img src="docs/media/epidemic.gif" alt="Patches of infection spreading and burning out across a grid of people" width="320" align="right" />
+
+A town of people on a grid. Each day every infectious person makes four contacts, with a neighbour or
+(with a chosen probability) with a random stranger, and recovers with a fixed daily chance. The daily
+counts are plotted against the Kermack–McKendrick SIR curves. Local contacts make slow fronts and
+smaller epidemics, a few strangers bring back the fast mean-field outbreak, and vaccinating past
+1 − 1/R0 stops one before it starts. Click to infect people.
+
+<br clear="right" />
+
+![An epidemic spreading from a few seeds across the grid](docs/media/epidemic.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -750,6 +765,7 @@ src/
     heat.ts           conservative FTCS, walls and reservoirs, presets
     lj.ts             Lennard-Jones MD: Verlet, cell list, thermostat, Maxwell-Boltzmann
     optim.ts          loss surfaces, SGD / momentum / RMSProp / Adam
+    epidemic.ts       SIR: mean-field equations, final size, agent model on a grid
     fourier.ts        arc-length resampling, DFT, epicycles, Parseval error
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
@@ -825,7 +841,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **331 unit tests** in 51 files (`tests/`), covering the numerical cores and the shared libraries.
+- **336 unit tests** in 52 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -968,7 +984,11 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     flat state is stable at q = 0 but grows ripples near q = 0.5, and with equal diffusion it is stable
     for every q, in the formula and in the simulation; spots divide, mazes fill the dish, and a
     symmetric seed stays symmetric.
-- **231 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - epidemic: the final-size equation and herd-immunity threshold; mean-field curves conserve people,
+    peak at 1 − (1 + ln R0)/R0 and end at the final size; a fully mixed town of 14 400 ends within 2 %
+    of the mean field; neighbour-only contacts give a smaller, more than twice as slow epidemic;
+    vaccinating 70 % at R0 = 2.5 stops it and 40 % shrinks it as predicted; counts always match the grid.
+- **236 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

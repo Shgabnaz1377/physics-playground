@@ -241,4 +241,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'sandpile', why: 'Another pattern with a size nobody chose, grown by a simple local rule.' },
     { slug: 'ising', why: 'Order appearing out of a uniform state, here from competing energy and entropy.' },
   ],
+  'epidemic': [
+    { slug: 'percolation', why: 'The same threshold question with no time in it: when does a cluster span the grid?' },
+    { slug: 'random-walks', why: 'Chance spreading on a lattice, one step at a time.' },
+    { slug: 'sandpile', why: 'Another cascade on a grid, where one event can set off many more.' },
+  ],
 }

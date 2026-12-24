@@ -317,6 +317,13 @@ export const simMeta: SimMeta[] = [
     topics: ['pattern formation', 'reaction–diffusion', 'instability'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'epidemic',
+    title: 'Epidemics: SIR on a grid',
+    tagline: 'Infection spreads through a town of people on a grid. Watch fronts form, compare with the SIR equations, and vaccinate past the herd-immunity threshold.',
+    topics: ['epidemiology', 'SIR model', 'herd immunity'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
