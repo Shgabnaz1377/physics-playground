@@ -77,6 +77,7 @@ All images and animations in this README were captured from the running app by
 | 57 | [Lagrange points](#57-lagrange-points-and-trojan-asteroids) | The restricted three-body problem in the frame turning with a planet: a ring of asteroids, Trojans, horseshoes and the L1 neck, with zero-velocity curves | The five Lagrange points, Coriolis-held stability at L4 and L5 below Routh's limit, the Jacobi constant, tadpole and horseshoe orbits |
 | 58 | [Pendulum waves](#58-pendulum-waves) | A row of pendulums tuned to make n₀, n₀ + 1, … swings per cycle, seen from the side and from above | Phase drift between independent oscillators, the row splitting into 2, 3, … lines and re-forming, the large-swing period from the elliptic integral K |
 | 59 | [The photoelectric effect](#59-the-photoelectric-effect) | Photons striking a metal plate in a vacuum tube, electrons crossing against a retarding voltage, the I–V curve and Millikan's plot for six metals | Photons of energy hf, work functions and threshold wavelengths, K_max = hf − φ, stopping voltage, Planck's constant from the slope h/e |
+| 60 | [Counting π with colliding blocks](#60-counting-π-with-colliding-blocks) | Two blocks and a wall with exact event-driven elastic collisions, a big counter and the phase-space circle | Momentum and energy conservation, phase space as a circle, reflections composing to rotations, Galperin's digits of π |
 
 ### 1. Wave interference
 
@@ -941,6 +942,20 @@ six metals. Red light frees nothing from zinc however bright it is.
 
 ![The tube, its I–V curve and Millikan's lines](docs/media/photoelectric.png)
 
+### 60. Counting π with colliding blocks
+
+<img src="docs/media/pi-blocks.gif" alt="A small block rattling between a wall and a heavy block, with the collision counter" width="320" align="right" />
+
+A big block slides into a small one resting near a wall, on a frictionless floor with perfectly elastic
+collisions. With a mass ratio of 100^(k−1) the collisions number the first k digits of π: 3, 31, 314,
+up to 314,159 for ten billion to one. Collisions are handled exactly, event by event. The phase-space
+plot in √m·v coordinates shows why: energy is a circle, each pair of bounces turns the state by 2θ with
+tan θ = √(m₁/m₂), and the bouncing stops once a half-turn is used up.
+
+<br clear="right" />
+
+![The blocks after 29 collisions and the zigzag across the energy circle](docs/media/pi-blocks.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1035,6 +1050,7 @@ src/
     lagrange.ts       restricted three-body problem: Lagrange points, Jacobi constant, RK4
     pendulumwave.ts   tuned pendulum rows, elliptic-integral periods by the AGM
     photoelectric.ts  photon energies, work functions, stopping voltages, electrons in a gap
+    piblocks.ts       exact event-driven elastic collisions of two blocks and a wall
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1079,7 +1095,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **407 unit tests** in 67 files (`tests/`), covering the numerical cores and the shared libraries.
+- **410 unit tests** in 68 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1276,7 +1292,9 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - photoelectric: photon energies and thresholds; red light frees nothing from zinc at any power;
     Millikan's lines have slope h/e and intercept −φ; a simulated electron crosses exactly when its
     energy beats the retarding voltage.
-- **311 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - pi-blocks: the counts for one to six digits are 3, 31, 314, 3141, 31415 and 314159; they match
+    the phase-space angle argument; energy is kept and both blocks end moving away.
+- **316 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

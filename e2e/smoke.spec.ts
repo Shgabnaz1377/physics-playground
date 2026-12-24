@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(13)
+  await expect(cards).toHaveCount(14)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -939,4 +939,13 @@ test('photoelectric: red light frees nothing, and the stopping voltage turns ele
   await expect(readouts).toContainText('fastest electrons 1.24 eV, stopped by −1.24 V')
   await page.goto('/sim/photoelectric?metal=potassium&nm=350&V=-1.3')
   await expect(readouts).toContainText('current 0.0 electrons/s')
+})
+
+test('pi-blocks: the collisions spell out π', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/pi-blocks?digits=3&speed=3')
+  await expect(readouts).toContainText('finished', { timeout: 15000 })
+  await expect(readouts).toContainText('collisions 314')
+  await page.goto('/sim/pi-blocks?digits=6&speed=3')
+  await expect(readouts).toContainText('collisions 314,159', { timeout: 15000 })
 })

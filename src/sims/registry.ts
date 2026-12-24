@@ -252,6 +252,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./photoelectric/PhotoelectricSim.vue'),
     thumb: () => import('./photoelectric/thumb'),
   },
+  'pi-blocks': {
+    load: () => import('./piblocks/PiBlocksSim.vue'),
+    thumb: () => import('./piblocks/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

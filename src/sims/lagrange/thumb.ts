@@ -8,7 +8,7 @@ export const createThumb: ThumbFactory = () => {
   const orbit = (b: Body, T: number, n: number) => {
     const pts: number[] = []
     for (let i = 0; i < n; i++) {
-      advance(mu, b, T / n, 0.05)
+      advance(mu, b, T / n, 0.15)
       pts.push(b.x, b.y)
     }
     return pts
