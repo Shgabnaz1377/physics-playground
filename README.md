@@ -69,6 +69,7 @@ All images and animations in this README were captured from the running app by
 | 49 | [Rotating frames](#49-rotating-frames-coriolis-and-foucault) | A throw across a turning carousel seen from the ground and from the ride, with the aim needed to hit a friend; Foucault's pendulum at any latitude | Rotating-frame equations reproduce the rotated straight line, rightward deflection and Jacobi energy, Foucault against the exact solution, Ω sin φ precession, the aim on a carousel |
 | 50 | [Boiling and the critical point](#50-boiling-and-the-critical-point) | A van der Waals gas squeezed in a cylinder: condensation at a flat pressure, Maxwell's equal areas, metastable states and the critical point | Critical inflection, tabulated boiling pressure and equal areas, the dome closing at the critical point, lever rule, ideal-gas limit |
 | 51 | [Thin films](#51-thin-films-soap-bubbles-and-coated-lenses) | A draining soap film, Newton's rings and an antireflection coating in true colour, with the reflected spectrum at a probe | Fresnel limit, black film, quarter-wave peak and bound, perfect and MgF₂ coatings, blue shift with angle, Brewster's angle, colour white and black, Newton's ring radii |
+| 52 | [Magnetic pendulum](#52-magnetic-pendulum-fractal-basins) | A damped pendulum over 2–6 magnets, with every start coloured by the magnet it ends on: fractal basin boundaries | Force is the gradient of the potential, energy kept without friction and only lost with it, settling next to a magnet, the basins' symmetry, dozens of boundary crossings on a short line |
 
 ### 1. Wave interference
 
@@ -824,6 +825,20 @@ lens and the faint purple of a magnesium fluoride lens coating.
 
 ![A soap film's interference colours and the spectrum at one point](docs/media/thin-films.png)
 
+### 52. Magnetic pendulum: fractal basins
+
+<img src="docs/media/magnetic-pendulum.gif" alt="A pendulum's trail over three magnets, on a map of fractal basins" width="320" align="right" />
+
+An iron bob swings over a few magnets until friction stops it over one. Every pixel of the map is a
+start, coloured by the magnet it ends on and shaded by how long it wandered; the map is filled in
+progressively, coarse to fine, a few thousand starts a frame. Near the magnets the basins are smooth;
+further out they braid into fractal stripes where a nudge changes the ending. Click to release the
+bob anywhere and watch it follow the same integrator the map uses.
+
+<br clear="right" />
+
+![The basins of three magnets](docs/media/magnetic-pendulum.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -905,6 +920,7 @@ src/
     rigid.ts          free rigid bodies: Euler's equations, quaternions, inertia of cuboids, stability
     engine.ts         2D ideal gas, moving piston, heat baths and the Carnot cycle
     induction.ts      dipole flux, Faraday EMF, Lenz drag and a magnet falling through coils and tubes
+    magpend.ts        the magnetic pendulum: velocity Verlet with friction, settling, basins
     mandelbrot.ts     escape time (smoothed), cardioid test, orbits, periods, area
     maxwell.ts        2D FDTD (Yee) solver for Maxwell's equations with materials and an absorbing frame
     bloch.ts          Bloch equations with relaxation, pulse sequences and inhomogeneous ensembles
@@ -954,7 +970,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **371 unit tests** in 59 files (`tests/`), covering the numerical cores and the shared libraries.
+- **376 unit tests** in 60 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1128,7 +1144,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     quarter-wave film reaches the two-surface maximum and never exceeds it; √n_glass at a quarter
     wave is a perfect coating and MgF₂ cuts 4.3% to 1.3%; colours shift blue with angle; Brewster's
     angle; a mirror is white; Newton's dark rings fall at √(kλR).
-- **271 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - magpend: the force is minus the gradient of the potential and the centre an equilibrium; energy
+    is kept without friction and never rises with it; a bob released by a magnet stays there; the
+    basins have the magnets' symmetry; a 0.4-long line crosses basin boundaries more than 20 times.
+- **276 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

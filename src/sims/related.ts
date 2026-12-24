@@ -281,4 +281,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'polarisation', why: 'The Fresnel coefficients differ for the two polarisations; Brewster\'s angle kills one.' },
     { slug: 'rainbow', why: 'Another way water splits white light into colours.' },
   ],
+  'magnetic-pendulum': [
+    { slug: 'double-pendulum', why: 'Chaos without friction: two arms, and a start that can never be known well enough.' },
+    { slug: 'mandelbrot', why: 'Another fractal made by asking where each starting point ends up.' },
+    { slug: 'lorenz', why: 'Sensitive dependence on initial conditions, in the weather\'s own equations.' },
+  ],
 }

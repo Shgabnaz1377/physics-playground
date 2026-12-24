@@ -373,6 +373,13 @@ export const simMeta: SimMeta[] = [
     topics: ['interference', 'thin films', 'colour'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'magnetic-pendulum',
+    title: 'Magnetic pendulum: fractal basins',
+    tagline: 'Release a bob over three magnets and see which one catches it. Colour every start by the answer and a fractal appears.',
+    topics: ['chaos', 'fractal basins', 'damped motion'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

@@ -220,6 +220,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./thinfilm/ThinFilmSim.vue'),
     thumb: () => import('./thinfilm/thumb'),
   },
+  'magnetic-pendulum': {
+    load: () => import('./magpend/MagPendSim.vue'),
+    thumb: () => import('./magpend/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

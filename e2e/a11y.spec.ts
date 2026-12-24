@@ -47,6 +47,7 @@ const PAGES = [
   '/sim/coriolis',
   '/sim/vdw',
   '/sim/thin-films',
+  '/sim/magnetic-pendulum',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
