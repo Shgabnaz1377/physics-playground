@@ -246,4 +246,19 @@ export const related: Record<string, Relation[]> = {
     { slug: 'random-walks', why: 'Chance spreading on a lattice, one step at a time.' },
     { slug: 'sandpile', why: 'Another cascade on a grid, where one event can set off many more.' },
   ],
+  'brachistochrone': [
+    { slug: 'projectile', why: 'Another race against gravity, where the best launch angle is the question.' },
+    { slug: 'optics', why: 'Bernoulli solved it with light: Snell\'s law and Fermat\'s principle of least time.' },
+    { slug: 'double-pendulum', why: 'Pendulums again, where large swings lead to chaos rather than perfect timing.' },
+  ],
+  'polarisation': [
+    { slug: 'em-waves', why: 'Where the transverse field comes from: Maxwell\'s equations and travelling waves.' },
+    { slug: 'optics', why: 'Light as rays through lenses, before its direction of vibration matters.' },
+    { slug: 'quantum-states', why: 'One photon\'s polarisation is a qubit: the same two-component states, now as probabilities.' },
+  ],
+  'rainbow': [
+    { slug: 'optics', why: 'Snell\'s law and ray tracing through lenses, the same rules in a different shape.' },
+    { slug: 'polarisation', why: 'Fresnel\'s reflection depends on polarisation, which is why rainbow light is strongly polarised.' },
+    { slug: 'blackbody', why: 'Where the white sunlight\'s spectrum comes from before the drop splits it.' },
+  ],
 }

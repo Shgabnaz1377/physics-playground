@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -240,7 +240,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(8)
+  await expect(cards).toHaveCount(9)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -771,4 +771,40 @@ test('epidemic: a fully mixed outbreak ends near the mean-field size, and herd i
   await expect(readouts).toContainText('over after', { timeout: 30_000 })
   const v = (await readouts.innerText()).match(/ever infected (\d+)%/)!
   expect(Number(v[1])).toBeLessThan(5)
+})
+
+test('brachistochrone: the cycloid wins the race, and the cycloid bowl keeps time', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/brachistochrone?bx=2')
+  await expect(readouts).toContainText('1. cycloid')
+  await expect(readouts).toContainText(/exact cycloid time θ√\(r\/g\) = 0\.\d{4} s/)
+  // Dragging B further across slows every curve down.
+  const before = Number((await readouts.innerText()).match(/= (0\.\d+) s/)![1])
+  await page.goto('/sim/brachistochrone?bx=3.5')
+  await expect(readouts).toContainText('below B')
+  const after = Number((await readouts.innerText()).match(/= ([\d.]+) s/)![1])
+  expect(after).toBeGreaterThan(before)
+  await page.goto('/sim/brachistochrone?mode=tautochrone')
+  await expect(readouts).toContainText('all four reach the bottom at 0.709 s')
+})
+
+test('polarisation: three polarisers pass an eighth, and a quarter-wave plate at 45° makes circular light', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/polarisation?setup=three&a1=45')
+  await expect(readouts).toContainText('at the end 12.5% of the source, linear at 90°')
+  await page.goto('/sim/polarisation?setup=three&a1=0')
+  await expect(readouts).toContainText('at the end 0.000% of the source')
+  await page.goto('/sim/polarisation?setup=quarter&a1=45&a2=30')
+  await expect(readouts).toContainText('after the plate: circular')
+  await expect(readouts).toContainText('at the end 25.0% of the source')
+})
+
+test('rainbow: the bows sit at 42° and 51°, and glass makes a smaller bow', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/rainbow')
+  await expect(readouts).toContainText(/primary 4[12]\.\d°/)
+  await expect(readouts).toContainText(/secondary 5[01]\.\d°/)
+  await page.goto('/sim/rainbow?medium=glass')
+  const m = (await readouts.innerText()).match(/primary ([\d.]+)°/)!
+  expect(Number(m[1])).toBeLessThan(25)
 })

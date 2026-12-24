@@ -62,6 +62,9 @@ All images and animations in this README were captured from the running app by
 | 42 | [k-means clustering](#42-k-means-clustering) | Lloyd's algorithm step by step on five datasets, with nearest-centre regions, centre trails, the inertia per iteration and a tally of how often fresh starts find the best clustering | Inertia never rises, converged runs are fixed points, k-means++ beats random seeding, best inertia falls with k, the k = 1 case |
 | 43 | [Turing patterns](#43-turing-patterns-reaction-and-diffusion) | Gray–Scott reaction–diffusion: dividing spots, mazes, coral, holes and turbulence from a few drops, with a clickable map of feed and kill rates that shades where the flat mixture is Turing-unstable | Bare dish is a fixed point, diffusion conserves food, uniform states and the saddle-node line, Turing growth only with unequal diffusion (formula and simulation), spots divide, mazes fill, symmetry kept |
 | 44 | [Epidemics](#44-epidemics-sir-on-a-grid) | SIR on a grid of people with local and random contacts, against the mean-field curves; vaccination and the herd-immunity threshold | Final-size equation, mean-field peak and end, fully mixed simulation within 2 % of the mean field, local contacts slower and smaller, vaccination above and below the threshold, counts consistent |
+| 45 | [The brachistochrone](#45-the-brachistochrone-fastest-way-down) | Beads race from A to B down a straight ramp, a circular arc, a drop, a curve you shape and the cycloid; then Huygens' tautochrone bowl beside a round one | Straight-ramp formula, the cycloid through B and its exact time, the cycloid beats every other curve, the tautochrone time from any height against a round bowl, no climbing above the start |
+| 46 | [Polarised light](#46-polarised-light-polarisers-and-wave-plates) | The electric field of a beam drawn in 3D through polarisers and wave plates, with end-on views: Malus's law, three and many polarisers, quarter- and half-wave plates | Malus's law, crossed polarisers, the three-polariser eighth and N-step formula, quarter-wave plate makes circular light, half-wave plate rotates by 2θ, turning direction, no energy gain |
+| 47 | [Rainbows](#47-rainbows-light-in-a-raindrop) | Rays traced through a drop with the colours split, the deviation curve with its turning point, and the sky they paint: primary, reversed secondary and Alexander's dark band, for water or glass | Bow angles against a brute-force search, red outside the primary and inside the secondary, the dark band, the sky brightest at the bow, Fresnel fractions summing to one, traced rays |
 
 ### 1. Wave interference
 
@@ -718,6 +721,49 @@ smaller epidemics, a few strangers bring back the fast mean-field outbreak, and 
 
 ![An epidemic spreading from a few seeds across the grid](docs/media/epidemic.png)
 
+### 45. The brachistochrone: fastest way down
+
+<img src="docs/media/brachistochrone.gif" alt="Five beads racing from A to B down different curves; the cycloid wins" width="320" align="right" />
+
+Bernoulli's 1696 puzzle: which frictionless slide gets a bead from A to B fastest? Five beads race down
+a straight ramp, a circular arc, a drop-then-run, a Bézier curve you shape by dragging its handles, and
+the cycloid, which always wins. Its time is computed exactly as θ√(r/g). A second view puts beads at
+four heights in a cycloid bowl, where they all reach the bottom together (Huygens' tautochrone), next
+to a round bowl where they don't.
+
+<br clear="right" />
+
+![The race from A to B, with the cycloid in the lead](docs/media/brachistochrone.png)
+
+### 46. Polarised light: polarisers and wave plates
+
+<img src="docs/media/polarisation.gif" alt="A light wave turned from linear to circular by a quarter-wave plate" width="320" align="right" />
+
+The electric field of a light beam is drawn in perspective as it passes polarisers and wave plates,
+with an end-on view after each element. Unpolarised light loses half at the first polariser. The page
+covers Malus's law, the third polariser that lets light through two crossed ones, and forty small steps
+that turn the light by 90° almost for free. A quarter-wave plate turns linear light circular or
+elliptical, and a half-wave plate rotates it. It uses Jones calculus throughout.
+
+<br clear="right" />
+
+![A quarter-wave plate turning linear light circular, with end-on views](docs/media/polarisation.png)
+
+### 47. Rainbows: light in a raindrop
+
+<img src="docs/media/rainbow.gif" alt="Sunlight split into colours inside a raindrop, and the rainbow it makes in the sky" width="320" align="right" />
+
+Descartes' rainbow. Rays enter a drop at every height and leave after one or two internal reflections.
+Near one special ray the exit angle stops changing, so light piles up there: 42° from the antisolar
+point for one reflection and 51° for two. A second panel paints the sky with your back to the Sun,
+adding up rays for twelve wavelengths with Fresnel weights. It shows red outside the primary, the
+reversed secondary, and the darker band between them. Lower the Sun for a full half circle, or switch
+to glass beads for a 21° bow.
+
+<br clear="right" />
+
+![Rays through a raindrop beside the primary and secondary bows in the sky](docs/media/rainbow.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -770,9 +816,11 @@ src/
     quantum.ts        Crank–Nicolson Schrödinger solver, absorbing layers, transfer-matrix T(E)
     drum.ts           circular-membrane modes: Bessel functions and zeros, strikes, projection
     kmeans.ts         k-means: Lloyd's algorithm, random and k-means++ seeding, datasets
+    polarisation.ts   Jones calculus: polarisers, wave plates, Stokes parameters, ellipse
     projectile.ts     projectiles with quadratic drag (RK4), terminal speed, best launch angle
     bell.ts           Bell/CHSH tests: singlet pairs, a local hidden-variable model, tallies
     biot.ts           Biot–Savart fields of wires and loops (elliptic integrals), Ampère's law, field lines
+    brachistochrone.ts  beads on polylines (exact per piece), cycloid, tautochrone
     mcmc.ts           Metropolis and Hamiltonian Monte Carlo, leapfrog, effective sample size
     bands.ts          Kronig–Penney bands, Bloch waves, gaps and the Fermi level
     orbits.ts         N-body gravity; Euler, RK4, leapfrog and Yoshida; Kepler, figure-eight, Trojans
@@ -787,6 +835,7 @@ src/
     doppler.ts        moving-source wavefronts, arrival times, retarded time, Doppler formula, Mach angle
     hydrogen.ts       hydrogen eigenstates: Laguerre radial functions, real spherical harmonics, |ψ|² sampling
     lbm.ts            lattice Boltzmann D2Q9: fused stream and collide, bounce-back and mirror walls, wall forces
+    rainbow.ts        Descartes deviation, rainbow angles, Fresnel weights, sky profile
     relativity.ts     Lorentz boosts, intervals, proper time along worldlines, light signals, twin paradox
     kuramoto.ts       Kuramoto oscillators: mean-field RK4, quantile frequencies, critical coupling, steady r
     percolation.ts    union–find clusters on square and triangular lattices, Newman–Ziff thresholds
@@ -841,7 +890,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **336 unit tests** in 52 files (`tests/`), covering the numerical cores and the shared libraries.
+- **351 unit tests** in 55 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -988,7 +1037,19 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     peak at 1 − (1 + ln R0)/R0 and end at the final size; a fully mixed town of 14 400 ends within 2 %
     of the mean field; neighbour-only contacts give a smaller, more than twice as slow epidemic;
     vaccinating 70 % at R0 = 2.5 stops it and 40 % shrinks it as predicted; counts always match the grid.
-- **236 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - brachistochrone: a straight ramp takes exactly √(2L/(g sin α)) with v² = 2gy throughout; the
+    sampled cycloid ends at B and matches θ√(r/g); it beats the ramp, the arc, the drop and sample
+    Bézier curves; five release heights in the cycloid bowl all take π√(r/g), while a round bowl from
+    90° takes 18 % longer; a bead never passes a point above its start.
+  - polarisation: Malus's law and crossed polarisers; the three-polariser eighth and ½ cos^{2N}(90°/N)
+    for N steps, rising towards ½; a quarter-wave plate at 45° gives circular light and two make a
+    half-wave plate; a half-wave plate turns linear light by 2θ without loss; circular light turns
+    the way its sign says and a polariser passes half of it at any angle; nothing passive adds energy.
+  - rainbow: primary at 42° and secondary at 51° for n = 4/3, matching a brute-force search for the
+    extreme deviation; red outside the primary and inside the secondary, the primary about 1.7° wide;
+    no once- or twice-reflected light between the bows, and the sky brightest at the bow; Fresnel
+    fractions over every path add up to one; traced rays stay on the drop and leave at D.
+- **251 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

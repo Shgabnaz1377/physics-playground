@@ -324,6 +324,27 @@ export const simMeta: SimMeta[] = [
     topics: ['epidemiology', 'SIR model', 'herd immunity'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'brachistochrone',
+    title: 'The brachistochrone: fastest way down',
+    tagline: 'Race beads down five slides, or draw your own: the cycloid always wins. Then let go of beads at different heights in a cycloid bowl and watch them arrive together.',
+    topics: ['calculus of variations', 'energy conservation', 'cycloid'],
+    area: 'Mechanics & chaos',
+  },
+  {
+    slug: 'polarisation',
+    title: 'Polarised light: polarisers and wave plates',
+    tagline: 'Watch the electric field of a light beam through polarisers and wave plates: Malus\'s law, the three-polariser surprise, and linear light turned circular.',
+    topics: ['polarisation', 'Jones calculus', 'optics'],
+    area: 'Waves & diffusion',
+  },
+  {
+    slug: 'rainbow',
+    title: 'Rainbows: light in a raindrop',
+    tagline: 'Trace sunlight through a raindrop and see why the rays bunch at 42°: the primary bow, the reversed secondary, the dark band between, and the sky they paint.',
+    topics: ['refraction', 'dispersion', 'caustics'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
