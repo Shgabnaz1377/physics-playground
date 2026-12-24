@@ -57,6 +57,7 @@ const PAGES = [
   '/sim/photoelectric',
   '/sim/pi-blocks',
   '/sim/driven-pendulum',
+  '/sim/tides',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

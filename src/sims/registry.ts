@@ -260,6 +260,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./drivenpendulum/DrivenPendulumSim.vue'),
     thumb: () => import('./drivenpendulum/thumb'),
   },
+  'tides': {
+    load: () => import('./tides/TidesSim.vue'),
+    thumb: () => import('./tides/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

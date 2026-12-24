@@ -331,4 +331,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'double-pendulum', why: 'Chaos without any drive: two pendulums joined.' },
     { slug: 'resonance', why: 'The calm, linear end of driving an oscillator.' },
   ],
+  'tides': [
+    { slug: 'orbits', why: 'The orbits that carry the Moon round and the Earth round the Sun.' },
+    { slug: 'lagrange', why: 'Gravity of two bodies at once, seen from the turning frame.' },
+    { slug: 'black-hole', why: 'Tidal stretching taken to the extreme.' },
+  ],
 }

@@ -79,6 +79,7 @@ All images and animations in this README were captured from the running app by
 | 59 | [The photoelectric effect](#59-the-photoelectric-effect) | Photons striking a metal plate in a vacuum tube, electrons crossing against a retarding voltage, the I–V curve and Millikan's plot for six metals | Photons of energy hf, work functions and threshold wavelengths, K_max = hf − φ, stopping voltage, Planck's constant from the slope h/e |
 | 60 | [Counting π with colliding blocks](#60-counting-π-with-colliding-blocks) | Two blocks and a wall with exact event-driven elastic collisions, a big counter and the phase-space circle | Momentum and energy conservation, phase space as a circle, reflections composing to rotations, Galperin's digits of π |
 | 61 | [The driven pendulum](#61-the-driven-pendulum-road-to-chaos) | A damped pendulum under a periodic torque, its angle trace with once-a-cycle strobe dots, a progressive bifurcation diagram and the Poincaré section | Linear response, period doubling 1 → 2 → 4 → 8 at Taylor's drive strengths, the Feigenbaum cascade, sensitive dependence, strange attractors |
+| 62 | [Tides](#62-tides-why-two-bulges) | The Earth turning inside its ocean, stretched by the Moon and Sun, with the tidal-force arrows and an equatorial town's tide over sixteen days | The tidal force's 2 : −1 stretch and 1/d³ fall-off, two high tides a lunar day, the Sun's 46% share, spring and neap tides |
 
 ### 1. Wave interference
 
@@ -971,6 +972,20 @@ dots into a folded strange attractor.
 
 ![The chaotic pendulum, its bifurcation diagram and strange attractor](docs/media/driven-pendulum.png)
 
+### 62. Tides: why two bulges
+
+<img src="docs/media/tides.gif" alt="The Earth turning inside its tidally stretched ocean as the Moon moves round" width="320" align="right" />
+
+Seen from above the pole, the Earth turns inside an ocean stretched into two bulges by the Moon and the
+Sun, drawn with the tidal-force arrows on a ring around it. An equatorial town fixed to the Earth meets
+high water about every 12 hours 25 minutes; its tide is plotted over sixteen days, swelling into spring
+tides at new and full moon and shrinking to neaps at the quarters. Switch the Moon or the Sun off to
+see each one's share. It is the equilibrium tide: the forcing, not the ocean's real response.
+
+<br clear="right" />
+
+![The stretched ocean and the town's tide through spring and neap](docs/media/tides.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1067,6 +1082,7 @@ src/
     photoelectric.ts  photon energies, work functions, stopping voltages, electrons in a gap
     piblocks.ts       exact event-driven elastic collisions of two blocks and a wall
     drivenpendulum.ts damped driven pendulum: RK4, strobe sections, period detection
+    tides.ts          tidal accelerations and equilibrium tides from the Moon and Sun
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1111,7 +1127,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **413 unit tests** in 69 files (`tests/`), covering the numerical cores and the shared libraries.
+- **416 unit tests** in 70 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1312,7 +1328,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     the phase-space angle argument; energy is kept and both blocks end moving away.
   - driven-pendulum: a small drive gives the linear steady amplitude; periods 1, 2, 4 and 8 at
     Taylor's drive strengths and chaos at γ = 1.105; nearby starts separate only when chaotic.
-- **321 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - tides: the tidal force stretches 2 : −1 along and across the line to the Moon; the Moon's range
+    is 53 cm and the Sun's 46% of it; high water every 12.42 hours; spring tides 2.3 to 2.9 times the
+    neaps.
+- **326 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
