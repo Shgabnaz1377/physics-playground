@@ -311,4 +311,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'coriolis', why: 'The same Coriolis force, on a turntable and the Earth.' },
     { slug: 'kapitza', why: 'Another point balanced on a hill and held there by motion.' },
   ],
+  'pendulum-wave': [
+    { slug: 'double-pendulum', why: 'Join two pendulums and the motion turns truly chaotic.' },
+    { slug: 'synchronisation', why: 'Oscillators that do talk to each other, and fall into step.' },
+    { slug: 'coupled-oscillators', why: 'Coupled pendulums trading energy back and forth.' },
+  ],
 }

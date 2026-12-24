@@ -75,6 +75,7 @@ All images and animations in this README were captured from the running app by
 | 55 | [Chladni figures](#55-chladni-figures-sand-on-a-singing-plate) | Sand on a vibrating square plate gathers on the nodal lines of the chosen standing wave | Standing waves and nodes, degenerate modes mixing two ways at one pitch, frequency growing as n² + m² |
 | 56 | [Rutherford scattering](#56-rutherford-scattering-finding-the-nucleus) | Alpha particles fired at a nucleus or at Thomson's plum pudding, with the scattering-angle histogram filling on a log scale | Coulomb orbits, impact parameter and tan(θ/2) = d/2b, the 1/sin⁴(θ/2) cross-section, back-scattering as the nucleus's signature |
 | 57 | [Lagrange points](#57-lagrange-points-and-trojan-asteroids) | The restricted three-body problem in the frame turning with a planet: a ring of asteroids, Trojans, horseshoes and the L1 neck, with zero-velocity curves | The five Lagrange points, Coriolis-held stability at L4 and L5 below Routh's limit, the Jacobi constant, tadpole and horseshoe orbits |
+| 58 | [Pendulum waves](#58-pendulum-waves) | A row of pendulums tuned to make n₀, n₀ + 1, … swings per cycle, seen from the side and from above | Phase drift between independent oscillators, the row splitting into 2, 3, … lines and re-forming, the large-swing period from the elliptic integral K |
 
 ### 1. Wave interference
 
@@ -911,6 +912,20 @@ body anywhere, or watch the same motion from the stars.
 
 ![A ring of asteroids cleared by a Jupiter-mass planet](docs/media/lagrange.png)
 
+### 58. Pendulum waves
+
+<img src="docs/media/pendulum-wave.gif" alt="A row of pendulums rippling through wave patterns" width="320" align="right" />
+
+Fifteen pendulums whose lengths are tuned so that each makes one more swing per cycle than the last.
+Released together, they roll through a travelling wave, split into two, three and more lines, look
+random, and fall back into line after one cycle. Each is integrated with the full sin θ equation, so
+wide swings slow down by 2K(sin θ₀/2)/π, computed with the arithmetic–geometric mean; since all slow
+by the same factor, the line still re-forms, later.
+
+<br clear="right" />
+
+![The pendulums from the side and from above](docs/media/pendulum-wave.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1003,6 +1018,7 @@ src/
     chladni.ts        Chladni plate modes and shaken sand
     rutherford.ts     Coulomb scattering: orbits, Runge–Lenz exit angles, cross-sections
     lagrange.ts       restricted three-body problem: Lagrange points, Jacobi constant, RK4
+    pendulumwave.ts   tuned pendulum rows, elliptic-integral periods by the AGM
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1047,7 +1063,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **398 unit tests** in 65 files (`tests/`), covering the numerical cores and the shared libraries.
+- **402 unit tests** in 66 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1238,7 +1254,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - lagrange: all five points balance, with the Earth–Moon L1, L2 and L3 where they should be and L1
     closing in as the Hill radius; the Jacobi constant is conserved; Trojans stay put below Routh's
     limit and scatter above it.
-- **301 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - pendulum-wave: K(k) matches known values; integrated swings keep the exact period at small and
+    large angles; the tuned lengths give n₀ + n swings; the row splits in two at half a cycle and
+    re-forms at the amplitude-stretched cycle time.
+- **306 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

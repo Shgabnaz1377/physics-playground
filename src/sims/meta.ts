@@ -415,6 +415,13 @@ export const simMeta: SimMeta[] = [
     topics: ['three-body problem', 'rotating frames', 'stability'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'pendulum-wave',
+    title: 'Pendulum waves',
+    tagline: 'A row of tuned pendulums drifts through waves, snakes and seeming chaos, then falls back in line on cue.',
+    topics: ['pendulums', 'phase', 'elliptic integrals'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
