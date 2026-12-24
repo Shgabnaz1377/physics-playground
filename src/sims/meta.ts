@@ -450,6 +450,13 @@ export const simMeta: SimMeta[] = [
     topics: ['tidal forces', 'gravity', 'spring and neap tides'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'decay',
+    title: 'Radioactive decay and half-lives',
+    tagline: 'Thousands of nuclei each roll memoryless dice and together fall along an exponential; add a daughter for Bateman\'s decay chain.',
+    topics: ['half-life', 'randomness', 'decay chains'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

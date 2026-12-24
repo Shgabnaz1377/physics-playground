@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -225,7 +225,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(9)
+  await expect(cards).toHaveCount(10)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -969,4 +969,14 @@ test('tides: spring tides at new moon, neaps a week later', async ({ page }) => 
   await expect(readouts).toContainText('spring tides')
   await expect(readouts).toContainText('first quarter', { timeout: 20000 })
   await expect(readouts).toContainText('neap tides')
+})
+
+test('decay: about half the nuclei are left after one half-life', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/decay?T1=8&N=10000&speed=2')
+  await expect(readouts).toContainText(/\(1\.0\d half-lives\)/, { timeout: 15000 })
+  const text = await readouts.textContent()
+  const left = Number(/parent left (\d+)/.exec(text ?? '')![1])
+  expect(left).toBeGreaterThan(4500)
+  expect(left).toBeLessThan(5500)
 })

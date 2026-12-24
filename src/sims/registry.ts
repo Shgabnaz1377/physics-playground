@@ -264,6 +264,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./tides/TidesSim.vue'),
     thumb: () => import('./tides/thumb'),
   },
+  'decay': {
+    load: () => import('./decay/DecaySim.vue'),
+    thumb: () => import('./decay/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
