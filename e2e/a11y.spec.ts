@@ -50,6 +50,7 @@ const PAGES = [
   '/sim/magnetic-pendulum',
   '/sim/kapitza',
   '/sim/rlc',
+  '/sim/chladni',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

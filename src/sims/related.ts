@@ -296,4 +296,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'induction', why: 'Where the coil\'s voltage comes from: a changing magnetic flux.' },
     { slug: 'kapitza', why: 'Driving by changing a parameter instead: parametric resonance.' },
   ],
+  'chladni': [
+    { slug: 'drum', why: 'The same idea on a round drum, where you can hear the modes.' },
+    { slug: 'wave', why: 'Standing waves from two travelling ones.' },
+    { slug: 'quantum-states', why: 'Nodes again: the shapes of a particle\'s states in a box.' },
+  ],
 }

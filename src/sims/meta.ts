@@ -394,6 +394,13 @@ export const simMeta: SimMeta[] = [
     topics: ['AC circuits', 'resonance', 'phasors'],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'chladni',
+    title: 'Chladni figures: sand on a singing plate',
+    tagline: 'Shake sand on a vibrating plate and watch it gather on the nodal lines, drawing the shape of each standing wave.',
+    topics: ['standing waves', 'nodes', 'degenerate modes'],
+    area: 'Waves & diffusion',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
