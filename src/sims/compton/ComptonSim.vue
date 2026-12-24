@@ -140,23 +140,30 @@ function drawScene() {
     else c.lineTo(x, y)
   }
   c.stroke()
-  // Scattered photons and recoiling electrons.
+  // Scattered photons and recoiling electrons, batched into one path per colour.
+  const SHADES = 12
+  const shade: Path2D[] = Array.from({ length: SHADES }, () => new Path2D())
+  const rings = new Path2D()
   for (const f of flyers) {
     const x = cx + f.r * Math.cos(f.dir)
     const y = cy - f.r * Math.sin(f.dir)
+    if (x < -4 || x > w + 4 || y < -4 || y > h + 4) continue
     if (f.photon) {
-      c.fillStyle = photonColour(f.keep)
-      c.beginPath()
-      c.arc(x, y, 3, 0, 2 * Math.PI)
-      c.fill()
+      const path = shade[Math.min(SHADES - 1, Math.floor(f.keep * SHADES))]!
+      path.moveTo(x + 3, y)
+      path.arc(x, y, 3, 0, 2 * Math.PI)
     } else {
-      c.strokeStyle = col.muted
-      c.lineWidth = 1.5
-      c.beginPath()
-      c.arc(x, y, 2.5, 0, 2 * Math.PI)
-      c.stroke()
+      rings.moveTo(x + 2.5, y)
+      rings.arc(x, y, 2.5, 0, 2 * Math.PI)
     }
   }
+  c.strokeStyle = col.muted
+  c.lineWidth = 1.5
+  c.stroke(rings)
+  shade.forEach((path, i) => {
+    c.fillStyle = photonColour((i + 0.5) / SHADES)
+    c.fill(path)
+  })
   // What has been counted so far, on the same scale: the counts in each band of angle, turned
   // into dσ/dΩ by dividing by the solid angle of the band.
   if (scattered.value > 50) {
