@@ -196,11 +196,10 @@ function drawPhasors(c: CanvasRenderingContext2D, ox: number, oy: number, w0: nu
     c.lineTo(x1 - 9 * hx - 4 * hy, y1 - 9 * hy + 4 * hx)
     c.lineTo(x1 - 9 * hx + 4 * hy, y1 - 9 * hy - 4 * hx)
     c.fill()
-    c.font = '12px system-ui, sans-serif'
-    c.textAlign = 'center'
-    c.fillText(label, x1 + 18 * hx, y1 + 18 * hy + 4)
+    labels.push({ text: label, x: x1 + 18 * hx, y: y1 + 18 * hy + 4, colour })
     return [x1, y1] as const
   }
+  const labels: { text: string; x: number; y: number; colour: string }[] = []
   c.strokeStyle = col.grid
   c.lineWidth = 1
   c.beginPath()
@@ -211,6 +210,17 @@ function drawPhasors(c: CanvasRenderingContext2D, ox: number, oy: number, w0: nu
   const [bx, by] = arrow(ax, ay, vl, a + Math.PI / 2, col.series[2], 'V_L')
   arrow(bx, by, vc, a - Math.PI / 2, col.series[3], 'V_C')
   arrow(cx, cy, V0, w.value * s.t, col.fg, 'source')
+  // Labels last, nudged apart where arrow tips meet.
+  c.font = '12px system-ui, sans-serif'
+  c.textAlign = 'center'
+  labels.forEach((l, i) => {
+    for (let k = 0; k < i; k++) {
+      const o = labels[k]!
+      if (Math.abs(o.x - l.x) < 44 && Math.abs(o.y - l.y) < 14) l.y = o.y + (l.y >= o.y ? 14 : -14)
+    }
+    c.fillStyle = l.colour
+    c.fillText(l.text, l.x, l.y)
+  })
   c.fillStyle = col.fg
   c.font = '600 12px system-ui, sans-serif'
   c.textAlign = 'center'
