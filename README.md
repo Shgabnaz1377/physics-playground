@@ -82,6 +82,7 @@ All images and animations in this README were captured from the running app by
 | 62 | [Tides](#62-tides-why-two-bulges) | The Earth turning inside its ocean, stretched by the Moon and Sun, with the tidal-force arrows and an equatorial town's tide over sixteen days | The tidal force's 2 : −1 stretch and 1/d³ fall-off, two high tides a lunar day, the Sun's 46% share, spring and neap tides |
 | 63 | [Radioactive decay](#63-radioactive-decay-and-half-lives) | A grid of nuclei each decaying at random, with counted and predicted curves, and an optional A → B → C chain | Memoryless decay, half-lives and the exponential, √N fluctuations, Bateman's chain solution, the daughter's peak, secular equilibrium |
 | 64 | [Diffusion-limited aggregation](#64-diffusion-limited-aggregation) | Random walkers sticking to a growing lattice cluster, coloured by arrival, with a live fractal-dimension fit | Tip screening and branching instability, mass–radius scaling N ∝ r^D with D ≈ 1.71, the effect of a sticking probability |
+| 65 | [Why the sky is blue](#65-why-the-sky-is-blue-and-sunsets-are-red) | The whole sky computed by single Rayleigh scattering, colour by colour, with the Sun's colour and three spectra; play a sunset | Rayleigh's 1/λ⁴, air mass and the reddened Sun, the 1 + cos²θ phase function, why clouds are white |
 
 ### 1. Wave interference
 
@@ -1014,6 +1015,20 @@ fractal dimension, settling near 1.7, and a lower chance of sticking thickens th
 
 ![A twelve-thousand-particle aggregate](docs/media/dla.png)
 
+### 65. Why the sky is blue and sunsets are red
+
+<img src="docs/media/sky.gif" alt="A computed sky panorama with the Sun low over the horizon" width="320" align="right" />
+
+A panorama of the whole sky, from directly away from the Sun round to it and up to the zenith, each
+point computed by single Rayleigh scattering in a flat atmosphere and turned into a colour with the
+CIE colour-matching functions. Spectra show sunlight above the air, the Sun from the ground and the sky
+overhead. Lower the Sun and it reddens as it crosses up to 38 times as much air; switch to scattering
+that is the same for every colour and the sky turns white; pile on more air and the noon sky pales.
+
+<br clear="right" />
+
+![The sky with the Sun four degrees up](docs/media/sky.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1113,6 +1128,7 @@ src/
     tides.ts          tidal accelerations and equilibrium tides from the Moon and Sun
     decay.ts          memoryless decay of nuclei, Bateman chains, secular equilibrium
     dla.ts            lattice diffusion-limited aggregation, mass–radius dimension
+    sky.ts            Rayleigh optical depth, air mass, single-scattering sky radiance
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1157,7 +1173,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **423 unit tests** in 72 files (`tests/`), covering the numerical cores and the shared libraries.
+- **428 unit tests** in 73 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1365,7 +1381,10 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     predicted; secular equilibrium; forty thousand memoryless dice follow the curves within their spread.
   - dla: the cluster is connected, its mass–radius dimension lies between 1.55 and 1.85, and
     slippery walkers pack it tighter.
-- **336 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - sky: blue scatters about six times more than red; air mass 1, 2 and about 38; the noon sky is
+    bluer than white and the setting Sun redder; grey scattering gives exactly white; forward and
+    back scattering are twice the sideways.
+- **341 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

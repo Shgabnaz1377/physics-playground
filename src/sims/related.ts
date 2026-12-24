@@ -346,4 +346,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'percolation', why: 'Another random fractal, with a dimension of its own.' },
     { slug: 'sandpile', why: 'Fractal structure that nobody tuned, from simple rules.' },
   ],
+  'sky': [
+    { slug: 'rainbow', why: 'Sunlight through raindrops instead of molecules.' },
+    { slug: 'blackbody', why: 'Where the Sun\'s spectrum comes from.' },
+    { slug: 'thin-films', why: 'Colour from interference, computed the same way.' },
+  ],
 }
