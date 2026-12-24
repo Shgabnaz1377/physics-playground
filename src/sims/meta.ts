@@ -422,6 +422,13 @@ export const simMeta: SimMeta[] = [
     topics: ['pendulums', 'phase', 'elliptic integrals'],
     area: 'Waves & diffusion',
   },
+  {
+    slug: 'photoelectric',
+    title: 'The photoelectric effect',
+    tagline: 'Light knocks electrons out of metal, but only if its colour is right: Einstein\'s photons and Millikan\'s measurement of Planck\'s constant.',
+    topics: ['photons', 'work function', 'Planck constant'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'
