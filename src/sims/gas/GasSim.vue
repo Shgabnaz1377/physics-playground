@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawLegend, layoutLegend } from '@/lib/legend'
 import { ref, shallowRef, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import { experiments } from './experiments'
@@ -114,12 +115,23 @@ function drawHistogram() {
   const col = colors.value
   const padL = 36
   const padR = 10
-  const padT = 24
+  const dv = vmax / BINS
+  const T = Math.max(tAvg, 1e-3)
+  c.font = '11px ui-sans-serif, system-ui, sans-serif'
+  const legend = layoutLegend(
+    c,
+    'Speed distribution |v|',
+    [
+      { label: 'simulation', color: col.series[0], block: true },
+      { label: `Maxwell–Boltzmann at T = ${T.toFixed(2)}`, color: col.series[1] },
+    ],
+    padL,
+    w - padR,
+  )
+  const padT = 24 + legend.extra
   const padB = 22
   const pw = w - padL - padR
   const ph = h - padT - padB
-  const dv = vmax / BINS
-  const T = Math.max(tAvg, 1e-3)
   const peak = maxwellBoltzmann2D(Math.sqrt(T), T)
   let ymax = peak * 1.25
   for (let k = 0; k < BINS; k++) ymax = Math.max(ymax, histogram[k]! / dv)
@@ -152,22 +164,7 @@ function drawHistogram() {
   c.textBaseline = 'top'
   const ticks = Math.floor(vmax)
   for (let v = 0; v <= ticks; v++) c.fillText(String(v), X(v), h - padB + 6)
-  c.textAlign = 'left'
-  c.textBaseline = 'middle'
-  c.fillStyle = col.fg
-  c.fillText('Speed distribution |v|', padL, 10)
-  let lx = padL + c.measureText('Speed distribution |v|').width + 14
-  c.fillStyle = col.series[0]
-  c.fillRect(lx, 6, 10, 8)
-  lx += 14
-  c.fillStyle = col.muted
-  c.fillText('simulation', lx, 10)
-  lx += c.measureText('simulation').width + 12
-  c.fillStyle = col.series[1]
-  c.fillRect(lx, 8, 10, 3)
-  lx += 14
-  c.fillStyle = col.muted
-  c.fillText(`Maxwell–Boltzmann at T = ${T.toFixed(2)}`, lx, 10)
+  drawLegend(c, legend, padL, col.fg, col.muted)
 }
 
 const { fps, invalidate } = useAnimationLoop(running, { step, draw })

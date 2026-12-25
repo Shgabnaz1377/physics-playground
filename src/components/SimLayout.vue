@@ -68,20 +68,51 @@ async function toggleFullscreen() {
 }
 
 /**
- * Download the main canvas as a PNG. Low-resolution canvases (the Ising lattice is drawn at one
- * pixel per spin) are scaled up without smoothing so the saved image stays sharp.
+ * Download the picture as a PNG. Low-resolution canvases (the Ising lattice is drawn at one pixel
+ * per spin) are scaled up without smoothing so the saved image stays sharp. When the stage holds
+ * more than one canvas (a spectrum under a scene, a plot beside a lattice), they are saved together,
+ * laid out as they are on screen.
  */
 function saveImage() {
-  const src = stage.value?.querySelector<HTMLCanvasElement>('canvas.main')
-  if (!src) return
-  const scale = Math.max(1, Math.ceil(1200 / src.width))
-  const out = document.createElement('canvas')
-  out.width = src.width * scale
-  out.height = src.height * scale
-  const c = out.getContext('2d')
-  if (!c) return
-  c.imageSmoothingEnabled = false
-  c.drawImage(src, 0, 0, out.width, out.height)
+  const root = stage.value
+  const src = root?.querySelector<HTMLCanvasElement>('canvas.main')
+  if (!root || !src) return
+  const all = Array.from(root.querySelectorAll<HTMLCanvasElement>('canvas')).filter(
+    (c) => c.width > 0 && c.height > 0 && c.getClientRects().length > 0,
+  )
+  let out: HTMLCanvasElement
+  if (all.length <= 1) {
+    const scale = Math.max(1, Math.ceil(1200 / src.width))
+    out = document.createElement('canvas')
+    out.width = src.width * scale
+    out.height = src.height * scale
+    const c = out.getContext('2d')
+    if (!c) return
+    c.imageSmoothingEnabled = false
+    c.drawImage(src, 0, 0, out.width, out.height)
+  } else {
+    const rects = all.map((c) => c.getBoundingClientRect())
+    const left = Math.min(...rects.map((r) => r.left))
+    const top = Math.min(...rects.map((r) => r.top))
+    const right = Math.max(...rects.map((r) => r.right))
+    const bottom = Math.max(...rects.map((r) => r.bottom))
+    const main = rects[all.indexOf(src)]!
+    // Keep the main canvas at its own resolution, at least the screen's, and at least 1200 px wide.
+    const k = Math.max(window.devicePixelRatio || 1, src.width / Math.max(1, main.width), 1200 / (right - left))
+    out = document.createElement('canvas')
+    out.width = Math.round((right - left) * k)
+    out.height = Math.round((bottom - top) * k)
+    const c = out.getContext('2d')
+    if (!c) return
+    c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--canvas-bg').trim() || '#fff'
+    c.fillRect(0, 0, out.width, out.height)
+    all.forEach((cv, i) => {
+      const r = rects[i]!
+      // Pixel-art canvases (fewer pixels than they are drawn at) stay crisp.
+      c.imageSmoothingEnabled = cv.width >= r.width * k * 0.9
+      c.drawImage(cv, (r.left - left) * k, (r.top - top) * k, r.width * k, r.height * k)
+    })
+  }
   const slug = window.location.pathname.split('/').filter(Boolean).pop() ?? 'simulation'
   const a = document.createElement('a')
   a.download = `${slug}.png`

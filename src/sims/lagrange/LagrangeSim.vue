@@ -136,19 +136,23 @@ let trailFrame = 0
 
 // The potential's landscape and its zero-velocity curves, drawn once per mass ratio and size.
 const bg = document.createElement('canvas')
+const bgSmall = document.createElement('canvas')
 let bgKey = ''
 let view = { s: 1, cx: 0, cy: 0 }
 
 function background(w: number, h: number) {
-  const key = `${p.logMu},${w},${h}`
+  // Worked out at CSS resolution, then scaled once into a layer at the screen's resolution, so each
+  // frame copies it pixel for pixel instead of scaling it.
+  const dpr = size.dpr
+  const key = `${p.logMu},${w},${h},${dpr},${colors.value.dark}`
   if (key === bgKey) return
   bgKey = key
   const k = 1
-  const W = Math.ceil(w / k)
-  const H = Math.ceil(h / k)
-  bg.width = W
-  bg.height = H
-  const g = bg.getContext('2d')!
+  const W = Math.ceil(w)
+  const H = Math.ceil(h)
+  bgSmall.width = W
+  bgSmall.height = H
+  const g = bgSmall.getContext('2d')!
   const img = g.createImageData(W, H)
   const m = mu.value
   const levels = points.value.slice(0, 3).map(([x, y]) => 2 * omega(m, x, y))
@@ -186,6 +190,11 @@ function background(w: number, h: number) {
     }
   }
   g.putImageData(img, 0, 0)
+  bg.width = Math.round(w * dpr)
+  bg.height = Math.round(h * dpr)
+  const big = bg.getContext('2d')!
+  big.imageSmoothingEnabled = true
+  big.drawImage(bgSmall, 0, 0, bg.width, bg.height)
 }
 
 function draw() {
@@ -211,8 +220,10 @@ function draw() {
     c.fillRect(0, 0, w, h)
   } else {
     background(w, h)
-    c.imageSmoothingEnabled = true
-    c.drawImage(bg, 0, 0, w, h)
+    c.save()
+    c.setTransform(1, 0, 0, 1, 0, 0)
+    c.drawImage(bg, 0, 0)
+    c.restore()
   }
   const m = mu.value
   // The planet's orbit.

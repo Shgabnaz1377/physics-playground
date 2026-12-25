@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawLegend, layoutLegend } from '@/lib/legend'
 import { ref, watch } from 'vue'
 import { useCanvas2D } from '@/composables/useCanvas2D'
 import { useCanvasColors } from '@/composables/useTheme'
@@ -81,7 +82,15 @@ function draw() {
 
   const padL = 46
   const padR = 8
-  const padT = 22
+  c.font = '11px ui-sans-serif, system-ui, sans-serif'
+  const legend = layoutLegend(
+    c,
+    props.title,
+    props.series.map((s) => ({ label: s.label, color: col.series[s.color % 4]! })),
+    padL,
+    w - padR,
+  )
+  const padT = 22 + legend.extra
   const padB = 8
   const pw = w - padL - padR
   const ph = h - padT - padB
@@ -104,15 +113,24 @@ function draw() {
   }
 
   c.setLineDash([4, 4])
-  for (const r of props.refLines) {
-    const y = Y(tf(r.y))
+  // Labels sit above their line; one too close to the label before it goes below its line instead.
+  let lastLabel = -Infinity
+  const refs = props.refLines
+    .map((r) => ({ ...r, sy: Y(tf(r.y)) }))
+    // A line outside a fixed y range is left out rather than drawn over the axes or off the canvas.
+    .filter((r) => r.sy >= padT - 1 && r.sy <= h - padB + 1)
+    .sort((a, b) => a.sy - b.sy)
+  for (const r of refs) {
+    const y = r.sy
     c.strokeStyle = col.muted
     c.beginPath()
     c.moveTo(padL, y)
     c.lineTo(w - padR, y)
     c.stroke()
     c.textAlign = 'right'
-    c.fillText(r.label, w - padR - 2, y - 8)
+    const ly = Math.abs(y - 8 - lastLabel) < 13 ? y + 8 : y - 8
+    c.fillText(r.label, w - padR - 2, ly)
+    lastLabel = ly
   }
   c.setLineDash([])
 
@@ -140,18 +158,7 @@ function draw() {
     c.stroke()
   }
 
-  c.textAlign = 'left'
-  c.fillStyle = col.fg
-  c.fillText(props.title, padL, 10)
-  let x = padL + c.measureText(props.title).width + 14
-  for (const s of props.series) {
-    c.fillStyle = col.series[s.color % 4]!
-    c.fillRect(x, 7, 10, 3)
-    x += 14
-    c.fillStyle = col.muted
-    c.fillText(s.label, x, 10)
-    x += c.measureText(s.label).width + 12
-  }
+  drawLegend(c, legend, padL, col.fg, col.muted)
 }
 
 watch(

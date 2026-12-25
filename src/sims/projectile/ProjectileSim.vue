@@ -61,11 +61,18 @@ function at(f: Flight, time: number): [number, number, number, number] {
   return [x, y, vx, vy]
 }
 
-function niceStep(span: number): number {
+/** A round tick step: about six ticks over the span, and never closer than `min`. */
+function niceStep(span: number, min = 0): number {
   const raw = span / 6
   const mag = 10 ** Math.floor(Math.log10(raw))
   const m = raw / mag
-  return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * mag
+  let step = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * mag
+  // Up the 1, 2, 5 ladder until the ticks are far enough apart.
+  for (let i = 0; step < min && i < 30; i++) {
+    const d = step / 10 ** Math.floor(Math.log10(step) + 1e-9)
+    step *= d < 1.5 ? 2 : d < 3.5 ? 2.5 : 2
+  }
+  return step
 }
 
 function drawPath(c: CanvasRenderingContext2D, path: Float64Array, X: (x: number) => number, Y: (y: number) => number) {
@@ -105,15 +112,16 @@ function draw() {
   c.font = '11px system-ui, sans-serif'
   c.textAlign = 'center'
   c.textBaseline = 'top'
-  const step = niceStep(xMax)
-  for (let x = 0; X(x) < w - 10; x += step) {
+  // Ticks far enough apart for their labels, which matters on a phone.
+  const step = niceStep(xMax, (c.measureText(`${Math.round(xMax)} m`).width + 12) / s)
+  for (let i = 0, x = 0; X(x) < w - 10; x = ++i * step) {
     c.fillRect(X(x), Y(0), 1, 4)
     c.fillText(`${+x.toFixed(2)} m`, X(x), Y(0) + 6)
   }
   c.textAlign = 'right'
   c.textBaseline = 'middle'
-  const ystep = niceStep(yMax)
-  for (let y = ystep; y <= yMax && Y(y) > 10; y += ystep) {
+  const ystep = niceStep(yMax, 18 / s)
+  for (let i = 1, y = ystep; y <= yMax && Y(y) > 10; y = ++i * ystep) {
     c.fillText(`${+y.toFixed(2)} m`, left - 6, Y(y))
     c.fillRect(left - 3, Y(y), 3, 1)
   }

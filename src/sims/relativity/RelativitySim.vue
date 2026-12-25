@@ -171,6 +171,7 @@ const picks = ref<Event[]>(p.scene === 'free' ? [[1, -1.5], [2, 1.5]] : [])
 let shown = p.frame
 let now = 0
 let view = { cx: 0, cy: 5, s: 30 }
+let fitted = false
 
 function step(dt: number) {
   shown += (p.frame - shown) * Math.min(1, dt * 6)
@@ -212,10 +213,12 @@ function fit(sc: Scene, w: number, h: number) {
     xl = Math.min(xl, x)
     xh = Math.max(xh, x)
   }
-  const s = Math.min((h - 40) / (th - tl + 1e-9), (w - 80) / (xh - xl + 1e-9), 90)
+  // Room above and below for the axis titles and the labels of events at the edges.
+  const s = Math.min((h - 64) / (th - tl + 1e-9), (w - 80) / (xh - xl + 1e-9), 90)
   const target = { cx: (xl + xh) / 2, cy: (tl + th) / 2, s }
-  // Ease the view so that a change of frame glides rather than jumps.
-  const k = 0.2
+  // Ease the view so that a change of frame glides rather than jumps; the first view is placed at once.
+  const k = fitted ? 0.2 : 1
+  fitted = true
   view = {
     cx: view.cx + (target.cx - view.cx) * k,
     cy: view.cy + (target.cy - view.cy) * k,
@@ -404,11 +407,13 @@ function draw() {
       c.beginPath()
       c.arc(X, Yc, 6, 0, 2 * Math.PI)
       c.fill()
-      c.fillStyle = col.fg
       c.textBaseline = 'bottom'
-      // First clock labelled on the left, the second on the right, so that the labels never collide.
-      c.textAlign = idx === 0 ? 'right' : 'left'
-      c.fillText(`${k.label} ${properTimeAt(k.path, e[0]).toFixed(1)} y`, X + (idx === 0 ? -9 : 9), Yc - 4)
+      // Readings at the two ends of the "now" line, in each clock's colour, so they never sit on the
+      // worldlines or the labelled events in the middle.
+      c.textAlign = idx === 0 ? 'left' : 'right'
+      c.font = '600 12px system-ui, sans-serif'
+      c.fillText(`${k.label} ${properTimeAt(k.path, e[0]).toFixed(1)} y`, idx === 0 ? 6 : w - 6, Y - 3)
+      c.font = '12px system-ui, sans-serif'
       c.textAlign = 'left'
     })
   }

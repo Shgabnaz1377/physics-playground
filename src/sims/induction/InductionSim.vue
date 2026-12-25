@@ -210,7 +210,7 @@ function draw() {
   c.fillStyle = '#3b6fd9'
   c.fillRect(cx - mw / 2, my, mw, mh / 2)
   c.fillStyle = '#fff'
-  c.font = `bold ${Math.max(9, Math.min(14, mw * 0.6))}px system-ui, sans-serif`
+  c.font = `bold ${Math.max(8, Math.min(14, mw * 0.6, mh * 0.42))}px system-ui, sans-serif`
   c.textAlign = 'center'
   c.textBaseline = 'middle'
   c.fillText('N', cx, my - mh / 4)

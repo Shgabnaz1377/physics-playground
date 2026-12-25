@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import RangeControl from '@/components/RangeControl.vue'
 import ToggleControl from '@/components/ToggleControl.vue'
@@ -59,17 +59,26 @@ function restart() {
 
 /** The flow–density curve: exact for p = 0, simulated for the chosen p. */
 let curveTimer: ReturnType<typeof setTimeout> | undefined
+// Built in slices of about 12 ms, so it never holds up the page (it took over a second at once on a
+// slow phone); the curve fills in from left to right.
 function buildCurve() {
   clearTimeout(curveTimer)
-  curveTimer = setTimeout(() => {
-    for (let i = 0; i < CURVE; i++) {
+  let i = 0
+  // Points not yet worked out are left blank rather than showing the previous setting's.
+  curveP.fill(NaN)
+  const slice = () => {
+    const t0 = performance.now()
+    for (; i < CURVE && performance.now() - t0 < 12; i++) {
       const rho = (i + 1) / (CURVE + 1)
       curve0[i] = deterministicFlow(rho, p.vmax)
       curveP[i] = averageFlow(300, rho, p.vmax, p.p, 300, 300, 5)
     }
     plotVersion.value++
-  }, 120)
+    if (i < CURVE) curveTimer = setTimeout(slice, 0)
+  }
+  curveTimer = setTimeout(slice, 120)
 }
+onBeforeUnmount(() => clearTimeout(curveTimer))
 
 function speedColor(v: number, vmax: number): [number, number, number] {
   // Stopped red, through amber, to fast green.

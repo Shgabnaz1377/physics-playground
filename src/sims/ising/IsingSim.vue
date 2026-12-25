@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawLegend, layoutLegend } from '@/lib/legend'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import { experiments } from './experiments'
@@ -138,7 +139,19 @@ function drawPhase() {
   c.fillRect(0, 0, w, h)
   const padL = 36
   const padR = 10
-  const padT = 24
+  c.font = '11px ui-sans-serif, system-ui, sans-serif'
+  const legend = layoutLegend(
+    c,
+    'Temperature scan vs Onsager (lines)',
+    [
+      { label: '⟨|m|⟩', color: col.series[0], block: true },
+      { label: '−⟨e⟩/2', color: col.series[1], block: true },
+      { label: 'χ (scaled)', color: col.series[2], block: true },
+    ],
+    padL,
+    w - padR,
+  )
+  const padT = 24 + legend.extra
   const padB = 24
   const T0 = 0.8
   const T1 = 3.7
@@ -205,25 +218,7 @@ function drawPhase() {
     dot(X(q.T), Y((0.9 * q.chi) / chiMax), col.series[2])
   }
 
-  c.textAlign = 'left'
-  c.textBaseline = 'middle'
-  const legend: Array<[string, string]> = [
-    ['⟨|m|⟩', col.series[0]],
-    ['−⟨e⟩/2', col.series[1]],
-    ['χ (scaled)', col.series[2]],
-  ]
-  let lx = padL
-  c.fillStyle = col.fg
-  c.fillText('Temperature scan vs Onsager (lines)', lx, 10)
-  lx += c.measureText('Temperature scan vs Onsager (lines)').width + 14
-  for (const [label, color] of legend) {
-    c.fillStyle = color
-    c.fillRect(lx, 7, 10, 4)
-    lx += 14
-    c.fillStyle = col.muted
-    c.fillText(label, lx, 10)
-    lx += c.measureText(label).width + 12
-  }
+  drawLegend(c, legend, padL, col.fg, col.muted)
 }
 
 watch(() => [p.size, p.start], init)

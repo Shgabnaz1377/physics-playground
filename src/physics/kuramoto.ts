@@ -89,30 +89,44 @@ export function criticalCoupling(dist: Distribution, w: number): number {
  */
 export function steadyR(dist: Distribution, w: number, K: number): number {
   if (dist === 'lorentzian') return K <= 2 * w ? 0 : Math.sqrt(1 - (2 * w) / K)
-  const g = (om: number) =>
-    dist === 'gaussian' ? Math.exp(-(om * om) / (2 * w * w)) / (w * Math.sqrt(2 * Math.PI)) : Math.abs(om) <= w ? 1 / (2 * w) : 0
-  const rhs = (r: number) => {
-    // K ∫_{−π/2}^{π/2} cos²θ g(K r sin θ) dθ, by the midpoint rule.
-    const m = 2000
-    let s = 0
-    for (let i = 0; i < m; i++) {
-      const th = -Math.PI / 2 + ((i + 0.5) * Math.PI) / m
-      s += Math.cos(th) ** 2 * g(K * r * Math.sin(th))
+  // r solves r = K r ∫_{−π/2}^{π/2} cos²θ g(K r sin θ) dθ; rhs(r) is that integral times K.
+  let rhs: (r: number) => number
+  if (dist === 'uniform') {
+    // g = 1/2w on |ω| ≤ w: the integral runs over |sin θ| ≤ w/(K r), in closed form.
+    rhs = (r) => {
+      const t = Math.asin(Math.min(1, w / (K * r)))
+      return (K / (2 * w)) * (t + Math.sin(t) * Math.cos(t))
     }
-    return (K * s * Math.PI) / m
+  } else {
+    // The integrand is smooth and vanishes at both ends, so a modest midpoint rule is plenty.
+    const c2 = new Float64Array(STEADY_M)
+    const sn = new Float64Array(STEADY_M)
+    for (let i = 0; i < STEADY_M; i++) {
+      const th = -Math.PI / 2 + ((i + 0.5) * Math.PI) / STEADY_M
+      c2[i] = Math.cos(th) ** 2
+      sn[i] = Math.sin(th)
+    }
+    const norm = 1 / (w * Math.sqrt(2 * Math.PI))
+    rhs = (r) => {
+      const a = (K * r) / w
+      let s = 0
+      for (let i = 0; i < STEADY_M; i++) s += c2[i]! * Math.exp(-0.5 * (a * sn[i]!) ** 2)
+      return (K * norm * s * Math.PI) / STEADY_M
+    }
   }
   if (rhs(1e-9) <= 1) return 0
   // rhs(r) decreases from > 1 towards 0; find where it crosses 1.
   let lo = 1e-9
   let hi = 1
   if (rhs(hi) >= 1) return 1
-  for (let k = 0; k < 60; k++) {
+  for (let k = 0; k < 50; k++) {
     const mid = (lo + hi) / 2
     if (rhs(mid) > 1) lo = mid
     else hi = mid
   }
   return (lo + hi) / 2
 }
+const STEADY_M = 256
 
 /** The order parameter r e^{iψ}, returned as [r, ψ]. */
 export function order(theta: Float64Array): [number, number] {

@@ -132,11 +132,17 @@ function fitRace() {
   const x1 = Math.max(...xs) + 0.1
   const y0 = Math.min(...ys) - 0.1
   const y1 = Math.max(...ys) + 0.1
-  const w = size.width
-  const hgt = size.height
-  scale = Math.min(w / (x1 - x0), hgt / (y1 - y0))
-  ox = (w - scale * (x1 - x0)) / 2 - scale * x0
-  oy = (hgt - scale * (y1 - y0)) / 2 - scale * y0
+  // Keep the finish-time list (top left) clear: beside the tracks or above them, whichever leaves them larger.
+  const listW = 165
+  const listH = 16 * racers.value.length + 12
+  const beside = Math.min((size.width - listW) / (x1 - x0), size.height / (y1 - y0))
+  const above = Math.min(size.width / (x1 - x0), (size.height - listH) / (y1 - y0))
+  const [left, top] = beside >= above ? [listW, 0] : [0, listH]
+  const w = size.width - left
+  const hgt = size.height - top
+  scale = Math.max(1e-3, Math.max(beside, above))
+  ox = left + (w - scale * (x1 - x0)) / 2 - scale * x0
+  oy = top + (hgt - scale * (y1 - y0)) / 2 - scale * y0
 }
 const sx = (x: number) => ox + x * scale
 const sy = (y: number) => oy + y * scale

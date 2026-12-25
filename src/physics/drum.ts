@@ -22,15 +22,45 @@ export function besselJ(m: number, x: number): number {
   return sum / n
 }
 
+/**
+ * J_m(x) by Miller's backward recurrence, normalised with J_0 + 2(J_2 + J_4 + …) = 1: a few dozen
+ * multiplications instead of the integral's hundred cosines, for filling large tables.
+ */
+export function besselJFast(m: number, x: number): number {
+  const ax = Math.abs(x)
+  if (ax < 1e-12) return m === 0 ? 1 : 0
+  const top = 2 * Math.ceil((Math.max(m, ax) + 20 + Math.sqrt(40 * Math.max(m, ax))) / 2)
+  let next = 0
+  let cur = 1e-30
+  let sum = 0
+  let jm = 0
+  for (let k = top; k > 0; k--) {
+    const prev = ((2 * k) / ax) * cur - next
+    next = cur
+    cur = prev
+    // cur is now j_{k-1}.
+    if (k - 1 === m) jm = cur
+    if ((k - 1) % 2 === 0) sum += k - 1 === 0 ? cur : 2 * cur
+    if (Math.abs(cur) > 1e250) {
+      cur *= 1e-250
+      next *= 1e-250
+      sum *= 1e-250
+      jm *= 1e-250
+    }
+  }
+  const v = jm / sum
+  return x < 0 && m % 2 === 1 ? -v : v
+}
+
 /** The n-th positive zero (n = 1, 2, …) of J_m. */
 export function besselZero(m: number, n: number): number {
   let count = 0
   let a = m === 0 ? 0.5 : m + 0.5
-  let fa = besselJ(m, a)
+  let fa = besselJFast(m, a)
   // J_m has no zero below m (for m ≥ 1), and its zeros are more than 2.4 apart, so a 0.5 scan can't miss one.
   for (let i = 0; i < 100000; i++) {
     const b = a + 0.5
-    const fb = besselJ(m, b)
+    const fb = besselJFast(m, b)
     if (fa === 0 || fa * fb < 0) {
       count++
       if (count === n) {
@@ -39,7 +69,7 @@ export function besselZero(m: number, n: number): number {
         let flo = fa
         for (let k = 0; k < 56; k++) {
           const mid = 0.5 * (lo + hi)
-          const fm = besselJ(m, mid)
+          const fm = besselJFast(m, mid)
           if (flo * fm <= 0) hi = mid
           else {
             lo = mid
@@ -176,16 +206,29 @@ export class DrumBasis {
     const K = this.modes.length
     const out = new Float32Array(K * N)
     const RT = this.rt
-    // The cos and sin modes of each (m, n) share one radial table.
+    // The cos and sin modes of each (m, n) share one radial table, and every mode with the same m
+    // shares the angular factors cos(mθ), sin(mθ), computed once per point.
     const radials = new Map<string, Float64Array>()
+    const angular = new Map<string, Float64Array>()
+    const angleOf = (m: number, kind: string) => {
+      const key = `${m}${kind}`
+      let a = angular.get(key)
+      if (!a) {
+        a = new Float64Array(N)
+        for (let i = 0; i < N; i++) a[i] = kind === 'c' ? Math.cos(m * th[i]!) : Math.sin(m * th[i]!)
+        angular.set(key, a)
+      }
+      return a
+    }
     this.modes.forEach((md, k) => {
       const key = `${md.m},${md.n}`
       let radial = radials.get(key)
       if (!radial) {
         radial = new Float64Array(RT + 1)
-        for (let i = 0; i <= RT; i++) radial[i] = besselJ(md.m, (md.j * i) / RT)
+        for (let i = 0; i <= RT; i++) radial[i] = besselJFast(md.m, (md.j * i) / RT)
         radials.set(key, radial)
       }
+      const angle = md.m === 0 ? null : angleOf(md.m, md.kind)
       for (let i = 0; i < N; i++) {
         const ri = r[i]!
         if (ri > 1) continue
@@ -193,8 +236,7 @@ export class DrumBasis {
         const i0 = Math.min(RT - 1, Math.floor(x))
         const f = x - i0
         const rad = radial[i0]! * (1 - f) + radial[i0 + 1]! * f
-        const ang = md.m === 0 ? 1 : md.kind === 'c' ? Math.cos(md.m * th[i]!) : Math.sin(md.m * th[i]!)
-        out[k * N + i] = rad * ang
+        out[k * N + i] = angle ? rad * angle[i]! : rad
       }
     })
     return out

@@ -144,6 +144,24 @@ test('Save image downloads a PNG of the simulation', async ({ page }) => {
   expect(file.suggestedFilename()).toBe('ising.png')
 })
 
+test('Save image keeps every picture of a simulation, laid out as on screen', async ({ page }) => {
+  await page.goto('/sim/spectra')
+  const main = (await page.locator('canvas.main').boundingBox())!
+  const strip = (await page.locator('canvas.strip').boundingBox())!
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Save image' }).click()
+  const file = await download
+  expect(file.suggestedFilename()).toBe('spectra.png')
+  const path = await file.path()
+  const { readFileSync } = await import('node:fs')
+  const png = readFileSync(path)
+  // Width and height from the PNG header.
+  const w = png.readUInt32BE(16)
+  const h = png.readUInt32BE(20)
+  const expected = (strip.y + strip.height - main.y) / main.width
+  expect(h / w).toBeCloseTo(expected, 2)
+})
+
 test('a Try this link loads its configuration, and Back restores the previous one', async ({ page }) => {
   await page.goto('/sim/ising')
   await page.getByRole('link', { name: 'Above Tc: disorder' }).click()
@@ -154,6 +172,8 @@ test('a Try this link loads its configuration, and Back restores the previous on
 })
 
 test('every simulation offers at least three experiments', async ({ page }) => {
+  // One page load per simulation: give the loop room as the collection grows.
+  test.setTimeout(120_000)
   for (const slug of SIMS) {
     await page.goto(`/sim/${slug}`)
     const items = page.getByRole('region', { name: 'Try this' }).getByRole('link')
@@ -1208,4 +1228,63 @@ test('buffon: thousands of needles put π within its error bar', async ({ page }
   expect(Math.abs(Number(est) - Math.PI)).toBeLessThan(5 * Number(err))
   await page.goto('/sim/buffon?length=3')
   await expect(readouts).toContainText('(theory 89.3%)')
+})
+
+test('a simulation stops asking for frames once you leave it', async ({ page }) => {
+  // Page scripts as strings: this file is type-checked without the DOM library.
+  await page.addInitScript({
+    content: `window.frames_ = 0
+      const raf = window.requestAnimationFrame.bind(window)
+      window.requestAnimationFrame = (cb) => { window.frames_++; return raf(cb) }`,
+  })
+  const go = (url: string) =>
+    page.evaluate(`history.pushState({}, '', ${JSON.stringify(url)}); dispatchEvent(new PopStateEvent('popstate'))`)
+  const perSecond = () =>
+    page.evaluate<number>(
+      `new Promise((resolve) => { const start = window.frames_; setTimeout(() => resolve(window.frames_ - start), 1000) })`,
+    )
+  await page.goto('/')
+  await expect(page.locator('a[href="/sim/mandelbrot"]').first()).toBeVisible()
+  await page.waitForTimeout(500)
+  const gallery = await perSecond()
+  // The Mandelbrot view draws every frame while it runs; leave it, by way of another simulation.
+  await go('/sim/mandelbrot')
+  await expect(page.locator('canvas.main')).toBeVisible()
+  await page.waitForTimeout(300)
+  await go('/sim/ising')
+  await expect(page.getByLabel('Temperature T')).toBeVisible()
+  await go('/')
+  await expect(page.locator('a[href="/sim/mandelbrot"]').first()).toBeVisible()
+  await page.waitForTimeout(500)
+  expect(await perSecond()).toBeLessThan(gallery + 20)
+})
+
+test('a simulation sleeps while its picture is scrolled out of view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 })
+  await page.addInitScript({
+    content: `window.frames_ = 0
+      const raf = window.requestAnimationFrame.bind(window)
+      window.requestAnimationFrame = (cb) => { window.frames_++; return raf(cb) }`,
+  })
+  const perSecond = () =>
+    page.evaluate<number>(
+      `new Promise((resolve) => { const start = window.frames_; setTimeout(() => resolve(window.frames_ - start), 1000) })`,
+    )
+  await page.goto('/sim/ising')
+  await expect(page.locator('canvas.main')).toBeVisible()
+  const sweeps = page.locator('.readouts').first()
+  expect(await perSecond()).toBeGreaterThan(20)
+  await page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
+  await page.waitForTimeout(300)
+  expect(await perSecond()).toBeLessThan(5)
+  // It carries on when it comes back.
+  await page.evaluate('window.scrollTo(0, 0)')
+  const before = await sweeps.innerText()
+  await expect.poll(() => sweeps.innerText()).not.toBe(before)
+})
+
+test('a hand-edited link with an unusable value is corrected in the address bar', async ({ page }) => {
+  await page.goto('/sim/ising?T=abc&size=64')
+  await expect(page.getByLabel('Temperature T')).toHaveValue('2.27')
+  await expect(page).toHaveURL(/\/sim\/ising\?size=64$/)
 })
