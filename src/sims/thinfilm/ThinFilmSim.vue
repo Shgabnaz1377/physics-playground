@@ -348,13 +348,20 @@ const order = computed(() => {
   // Half-waves of optical path: 2 n d cos θ_t / λ at 550 nm.
   const L = layers.value
   const st = (L.nOut * Math.sin(L.theta ?? 0)) / L.nFilm
+  if (st >= 1) return Number.NaN
   return (2 * L.nFilm * probeD.value * Math.sqrt(1 - st * st)) / 550
+})
+/** Critical angle in the outer medium, degrees: beyond it nothing enters the film. */
+const tirAngle = computed(() => {
+  const L = layers.value
+  return L.nFilm < L.nOut ? Math.asin(L.nFilm / L.nOut) / DEG : 90
 })
 </script>
 
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Thin films: soap bubbles and coated lenses"
     lede="A film thinner than a hair reflects light from its front and back, and the two waves interfere. Watch a soap film drain through its colours, make Newton's rings, and see why coated lenses glint purple."
@@ -372,7 +379,10 @@ const order = computed(() => {
 
     <template #readouts>
       <span>thickness at the probe <b>{{ probeD.toFixed(0) }} nm</b></span>
-      <span>path difference <b>{{ order.toFixed(2) }} λ</b> at 550 nm</span>
+      <template v-if="Number.isFinite(order)">
+        <span>path difference <b>{{ order.toFixed(2) }} λ</b> at 550 nm</span>
+      </template>
+      <span v-else>past {{ tirAngle.toFixed(1) }}° the light is totally reflected inside the glass, so the fringes vanish</span>
       <span>reflects <b>{{ (R550 * 100).toFixed(2) }}%</b> of green light</span>
       <span>brightest at <b>{{ brightest }}</b></span>
       <span v-if="p.mode === 'coating'">average over the visible <b>{{ (avgVisible * 100).toFixed(2) }}%</b> (bare glass 4.26%)</span>

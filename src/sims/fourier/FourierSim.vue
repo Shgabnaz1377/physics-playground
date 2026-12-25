@@ -173,6 +173,7 @@ const refLines = computed<RefLine[]>(() => [{ y: Math.max(currentError.value, 1e
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Fourier epicycles"
     lede="Any closed curve is a sum of rotating circles. Pick a shape or draw your own, then change how many terms of its Fourier series are kept."

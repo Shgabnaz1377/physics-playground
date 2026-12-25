@@ -276,6 +276,46 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./sky/SkySim.vue'),
     thumb: () => import('./sky/thumb'),
   },
+  'rolling': {
+    load: () => import('./rolling/RollingSim.vue'),
+    thumb: () => import('./rolling/thumb'),
+  },
+  'entropy': {
+    load: () => import('./einstein/EinsteinSim.vue'),
+    thumb: () => import('./einstein/thumb'),
+  },
+  'spectra': {
+    load: () => import('./spectra/SpectraSim.vue'),
+    thumb: () => import('./spectra/thumb'),
+  },
+  'compton': {
+    load: () => import('./compton/ComptonSim.vue'),
+    thumb: () => import('./compton/thumb'),
+  },
+  'fermions-bosons': {
+    load: () => import('./quantumstats/QuantumStatsSim.vue'),
+    thumb: () => import('./quantumstats/thumb'),
+  },
+  'stern-gerlach': {
+    load: () => import('./sterngerlach/SternGerlachSim.vue'),
+    thumb: () => import('./sterngerlach/thumb'),
+  },
+  'top': {
+    load: () => import('./top/TopSim.vue'),
+    thumb: () => import('./top/thumb'),
+  },
+  'transmission-line': {
+    load: () => import('./tline/TLineSim.vue'),
+    thumb: () => import('./tline/thumb'),
+  },
+  'resistor-grid': {
+    load: () => import('./resistors/ResistorSim.vue'),
+    thumb: () => import('./resistors/thumb'),
+  },
+  'buffon': {
+    load: () => import('./buffon/BuffonSim.vue'),
+    thumb: () => import('./buffon/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

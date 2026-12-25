@@ -202,6 +202,7 @@ const fmtPct = (x: number) => `${(100 * x).toFixed(1)} %`
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Coupled oscillators and the FPUT paradox"
     :lede="`A chain of ${p.n} masses joined by springs, with the displacements drawn sideways. With slightly nonlinear springs, energy that starts in one normal mode spreads out, and then, against every expectation of 1955, comes back. Click the chain to pluck a mass.`"

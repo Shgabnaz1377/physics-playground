@@ -278,6 +278,7 @@ const landsOn = computed(() => (landedRef.value < 0 ? 'none yet' : `the ${NAMES[
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Magnetic pendulum: fractal basins"
     lede="An iron bob swings over a few magnets until friction stops it over one. Which one? Colour every starting point by the answer and the map turns into a fractal: a tiny nudge can change the ending."

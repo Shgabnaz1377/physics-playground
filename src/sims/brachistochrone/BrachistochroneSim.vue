@@ -335,6 +335,7 @@ const fmt = (x: number) => (Number.isFinite(x) ? `${x.toFixed(3)} s` : 'never ar
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="The brachistochrone: fastest way down"
     lede="Which slide gets a bead from A to B quickest? Not the straight line. Race five curves, draw your own, and see why the cycloid always wins, and why it also keeps perfect time."

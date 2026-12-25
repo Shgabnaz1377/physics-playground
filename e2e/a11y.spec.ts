@@ -61,14 +61,26 @@ const PAGES = [
   '/sim/decay',
   '/sim/dla',
   '/sim/sky',
+  '/sim/rolling',
+  '/sim/entropy',
+  '/sim/spectra',
+  '/sim/compton',
+  '/sim/fermions-bosons',
+  '/sim/stern-gerlach',
+  '/sim/top',
+  '/sim/transmission-line',
+  '/sim/resistor-grid',
+  '/sim/buffon',
   '/sim/quantum-tunnelling?embed=1',
 ]
 
-// Automated WCAG 2.1 AA checks (axe-core) on every page, in both themes.
+// Automated WCAG 2.1 AA checks (axe-core) on every page, in both themes: the light theme on a
+// desktop screen and the dark theme on a phone, where wide equations have to scroll.
 for (const theme of ['light', 'dark'] as const) {
   for (const path of PAGES) {
     test(`${path} has no axe violations in the ${theme} theme`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem('pp-theme', t), theme)
+      if (theme === 'dark') await page.setViewportSize({ width: 390, height: 844 })
       await page.goto(path)
       await page.waitForTimeout(300)
       const { violations } = await new AxeBuilder({ page })

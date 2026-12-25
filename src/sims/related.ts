@@ -351,4 +351,54 @@ export const related: Record<string, Relation[]> = {
     { slug: 'blackbody', why: 'Where the Sun\'s spectrum comes from.' },
     { slug: 'thin-films', why: 'Colour from interference, computed the same way.' },
   ],
+  'rolling': [
+    { slug: 'brachistochrone', why: 'Another race down a slope, where the shape of the track decides.' },
+    { slug: 'spinning', why: 'More about moments of inertia, and what spinning bodies do.' },
+    { slug: 'projectile', why: 'Motion under gravity alone, with nothing to spin up.' },
+  ],
+  'entropy': [
+    { slug: 'heat-engine', why: 'Putting heat that flows from hot to cold to work.' },
+    { slug: 'ising', why: 'Counting states and temperature again, in a magnet.' },
+    { slug: 'random-walks', why: 'The random hops behind the flow, one particle at a time.' },
+  ],
+  'spectra': [
+    { slug: 'hydrogen', why: 'The orbitals behind each energy level.' },
+    { slug: 'photoelectric', why: 'Light arriving in quanta of energy hf, the other way round.' },
+    { slug: 'blackbody', why: 'The smooth spectrum of a hot body, next to these sharp lines.' },
+  ],
+  'compton': [
+    { slug: 'photoelectric', why: 'The other experiment that proved light comes in particles.' },
+    { slug: 'relativity', why: 'The energy and momentum bookkeeping behind the shift.' },
+    { slug: 'rutherford', why: 'Scattering again, this time alpha particles off nuclei.' },
+  ],
+  'fermions-bosons': [
+    { slug: 'entropy', why: 'Counting arrangements again, for oscillators that can be told apart.' },
+    { slug: 'blackbody', why: 'Photons are bosons: Planck\'s law is Bose–Einstein with μ = 0.' },
+    { slug: 'bands', why: 'Electrons filling bands up to the Fermi level in a crystal.' },
+  ],
+  'stern-gerlach': [
+    { slug: 'spin', why: 'The same spins on the Bloch sphere, turned by pulses instead of measured.' },
+    { slug: 'bell', why: 'Two entangled spins measured at different angles.' },
+    { slug: 'polarisation', why: 'Polarisers in a row do the same with photons, at the full angle.' },
+  ],
+  'top': [
+    { slug: 'spinning', why: 'The same rigid-body physics with no gravity: flips instead of precession.' },
+    { slug: 'rolling', why: 'Rotation and moments of inertia on a slope.' },
+    { slug: 'coriolis', why: 'Another sideways swerve that comes from rotation.' },
+  ],
+  'transmission-line': [
+    { slug: 'rlc', why: 'The same circuits when the wires are short enough to ignore travel time.' },
+    { slug: 'em-waves', why: 'Electromagnetic waves in free space instead of along a cable.' },
+    { slug: 'wave', why: 'Waves on a string reflecting from fixed and free ends.' },
+  ],
+  'resistor-grid': [
+    { slug: 'electric-fields', why: 'The same Laplace equation for the voltage round charges.' },
+    { slug: 'percolation', why: 'Random cuts and the threshold where paths across vanish.' },
+    { slug: 'heat', why: 'Heat spreading obeys the same averaging rule.' },
+  ],
+  'buffon': [
+    { slug: 'mcmc', why: 'Monte Carlo again, sampling from a distribution with a random walk.' },
+    { slug: 'random-walks', why: 'Errors that shrink like 1/√n, and why.' },
+    { slug: 'pi-blocks', why: 'Another way to find π: count collisions of two blocks.' },
+  ],
 }

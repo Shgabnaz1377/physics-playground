@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach', 'top', 'transmission-line', 'resistor-grid', 'buffon']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -85,6 +85,9 @@ test('theme toggle switches and persists', async ({ page }) => {
 test('unknown routes show the not-found page', async ({ page }) => {
   await page.goto('/sim/does-not-exist')
   await expect(page.getByRole('heading', { name: 'Nothing here' })).toBeVisible()
+  await expect(page).toHaveTitle('Page not found · Physics Playground')
+  await page.goto('/no/such/page')
+  await expect(page).toHaveTitle('Page not found · Physics Playground')
 })
 
 test.describe('on a phone-sized screen', () => {
@@ -225,7 +228,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(10)
+  await expect(cards).toHaveCount(13)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -240,7 +243,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
   await expect(cards).toHaveCount(SIMS.length)
 
   await page.goto('/?area=Mechanics%20%26%20chaos')
-  await expect(cards).toHaveCount(16)
+  await expect(cards).toHaveCount(18)
 })
 
 test('electric fields: dragging a charge redraws, a click releases a test charge', async ({ page }) => {
@@ -1004,4 +1007,205 @@ test('sky: blue overhead at noon, the Sun reddened at sunset', async ({ page }) 
   await expect(readouts).toContainText(/blue \(450 nm\) getting through [0-9]%/)
   await page.goto('/sim/sky?elevation=60&law=grey')
   await expect(readouts).toContainText('zenith colour x, y 0.313')
+})
+
+test('edge settings show words, not NaN or Infinity', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  const cases: [string, string | RegExp][] = [
+    ['/sim/coriolis?aim=90', 'the ball leaves the carousel at once'],
+    ['/sim/thin-films?mode=rings&angle=60', 'totally reflected inside the glass'],
+    ['/sim/lorenz?sigma=1', 'C± stay stable for every ρ'],
+  ]
+  for (const [url, text] of cases) {
+    await page.goto(url)
+    await expect(readouts).toContainText(text)
+    await expect(readouts).not.toContainText(/NaN|Infinity/)
+  }
+  await page.goto('/sim/double-pendulum?theta1=180&theta2=180&mass=5&length=2&g=25&dt=0.05&delta=-2&speed=3')
+  await expect(page.getByRole('alert')).toContainText('The integration became unstable')
+  await expect(readouts).not.toContainText(/NaN|Infinity/)
+})
+
+test('lagrange: the potential behind the orbits follows the theme', async ({ page }) => {
+  await page.goto('/sim/lagrange?start=trojans')
+  const corner = () =>
+    page.locator('.stage canvas').first().evaluate((c) => {
+      const d = (c as unknown as { getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } }).getContext('2d').getImageData(4, 4, 1, 1).data
+      return d[0]! + d[1]! + d[2]!
+    })
+  await page.waitForTimeout(300)
+  const before = await corner()
+  await page.getByRole('button', { name: /Switch to (light|dark) theme/ }).click()
+  await expect.poll(corner).not.toBe(before)
+  expect(Math.abs((await corner()) - before)).toBeGreaterThan(200)
+})
+
+test('the keyboard can point, click and drag on the picture', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/lagrange?start=trojans')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await expect(readouts).toContainText('bodies in orbit 50')
+  const stage = page.getByRole('region', { name: 'Simulation view' })
+  await stage.focus()
+  await expect(page.locator('.kb-cursor')).toBeVisible()
+  // Move the pointer off the planet's path (Shift moves it further), then click there.
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Shift+ArrowUp')
+  await page.keyboard.press('Enter')
+  await expect(readouts).toContainText('bodies in orbit 51')
+
+  // Drag horizontally with G … G to turn the Lorenz attractor.
+  await page.goto('/sim/lorenz')
+  await page.getByRole('button', { name: 'Pause' }).click()
+  const picture = () => page.locator('canvas.main').evaluate((c) => (c as unknown as { toDataURL(): string }).toDataURL())
+  const before = await picture()
+  await stage.focus()
+  await page.keyboard.press('g')
+  for (let i = 0; i < 5; i++) await page.keyboard.press('Shift+ArrowRight')
+  await page.keyboard.press('g')
+  await expect.poll(picture).not.toBe(before)
+})
+
+test('rolling: the ball beats the hoop by √(1.4/2), and skidders arrive together', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/rolling?angle=20&mu=0.6&length=2')
+  await expect(readouts).toContainText('all roll without slipping')
+  const text = (await readouts.textContent()) ?? ''
+  const ball = Number(/solid ball ([\d.]+) s/.exec(text)![1])
+  const hoop = Number(/hoop ([\d.]+) s/.exec(text)![1])
+  expect(hoop / ball).toBeCloseTo(Math.sqrt(2 / 1.4), 2)
+  await page.goto('/sim/rolling?angle=40&mu=0.25')
+  await expect(readouts).toContainText('the solid cylinder, hollow ball and hoop skid')
+  await expect(readouts).toContainText('hoop 0.95 s (skids)')
+  await expect(readouts).toContainText('hollow ball 0.95 s (skids)')
+})
+
+test('entropy: heat flows to the cold solid and settles at the likeliest split', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/entropy?contact=false&rate=5000')
+  await expect(readouts).toContainText('the wall insulates')
+  await page.waitForTimeout(800)
+  await expect(readouts).toContainText('A 300 quanta')
+  await expect(readouts).toContainText('likeliest split 180 ±')
+  await page.goto('/sim/entropy?rate=5000')
+  await expect
+    .poll(async () => Number(/A (\d+) quanta/.exec((await readouts.textContent()) ?? '')![1]), { timeout: 15000 })
+    .toBeLessThan(215)
+  const text = (await readouts.textContent()) ?? ''
+  expect(text).toMatch(/entropy S\/k = ln ΩAΩB = [\d.]+ \(up/)
+})
+
+test('spectra: hydrogen\'s red line at 656 nm, and helium\'s levels four times deeper', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/spectra?atom=H&top=3&rate=20')
+  await expect(readouts).toContainText('3 possible lines, 1 visible')
+  await expect(readouts).toContainText(/jump \d → \d/)
+  await expect(readouts).toContainText('Balmer series limit 364.7 nm')
+  await expect(readouts).toContainText('visible lines seen: 656.5 nm', { timeout: 15000 })
+  await page.goto('/sim/spectra?atom=He')
+  await expect(readouts).toContainText('Balmer series limit 91.1 nm')
+})
+
+test('compton: caesium-137\'s edge at 477 keV, and soft X-rays scatter like Thomson', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/compton?energy=662&rate=600')
+  await expect(readouts).toContainText('Compton edge 477.7 keV')
+  await expect(readouts).toContainText('σ 0.256 b')
+  await expect(readouts).toContainText(/last: θ \d+°/)
+  await page.goto('/sim/compton?energy=5')
+  await expect(readouts).toContainText('0.981 × Thomson')
+  await expect(readouts).toContainText('(Klein–Nishina 49.5%)')
+})
+
+test('a setting changed just before following a link is still there on coming back', async ({ page }) => {
+  await page.goto('/sim/compton')
+  const energy = page.getByLabel('Photon energy (keV)')
+  await energy.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  // Follow a related-simulation link at once, before the address bar has caught up.
+  await page.locator('a[href^="/sim/photoelectric"]').first().click()
+  await expect(page).toHaveURL(/\/sim\/photoelectric/)
+  await page.goBack()
+  await expect(page).toHaveURL(/energy=664/)
+  await expect(page.getByLabel('Photon energy (keV)')).toHaveValue('664')
+})
+
+test('fermions-bosons: a cold Fermi sea fills one to a level, and bosons crowd the ground state', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/fermions-bosons?stats=fermions&N=20&T=0.6&speed=2000')
+  await expect(readouts).toContainText('μ 19.50')
+  await expect(readouts).toContainText('lowest level 1.00 (law 1.00)')
+  await page.goto('/sim/fermions-bosons?stats=bosons&N=30&T=2&speed=2000')
+  await expect(readouts).toContainText('(law 27.40)')
+  // Most of the 30 bosons sit in the lowest level, against about 1 in 3 for classical particles.
+  await expect.poll(async () => Number((await readouts.textContent())?.match(/lowest level (\d+\.\d+)/)?.[1]), { timeout: 10000 }).toBeGreaterThan(20)
+})
+
+test('stern-gerlach: z, x, z passes an eighth, and z then −z passes nothing', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/stern-gerlach?magnets=3&a1=0&a2=90&a3=0&rate=400')
+  await expect(readouts).toContainText('(theory 12.5%)')
+  await expect(readouts).toContainText('(cos² of half its turn: 50.0%)')
+  await expect.poll(async () => Number((await readouts.textContent())?.match(/atoms (\d+)/)?.[1]), { timeout: 10000 }).toBeGreaterThan(100)
+  await page.goto('/sim/stern-gerlach?magnets=2&a1=0&a2=180&rate=400')
+  await expect(readouts).toContainText('(theory 0.0%)')
+  await expect(page.getByLabel("Third magnet's axis")).toHaveCount(0)
+})
+
+test('top: a fast top precesses at about M g l / I₃ω and nods between its turning points', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/top?tilt=50&spin=150&push=0&speed=3')
+  await expect(readouts).toContainText('M g l / I₃ω 0.27 rad/s')
+  await expect(readouts).toContainText('nodding between 50.0°')
+  await expect(readouts).toContainText('fast enough to stand upright')
+  await expect(readouts).toContainText(/average 0\.2[5-9]/, { timeout: 10000 })
+  await page.goto('/sim/top?spin=15')
+  await expect(readouts).toContainText('too slow to stand upright (needs 17.9 rad/s)')
+})
+
+test('transmission-line: echoes by Γ, and a switched-on battery settles at the divider', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/transmission-line?source=pulse&load=open&Z2=50&Rs=50')
+  await expect(readouts).toContainText('Γ at the load 1.000')
+  await expect(readouts).toContainText('at the join 0')
+  await expect(readouts).toContainText('at the generator 0')
+  await page.goto('/sim/transmission-line?source=sine&load=resistor&RL=150&Z2=50')
+  await expect(readouts).toContainText('Γ at the load 0.500')
+  await expect(readouts).toContainText('VSWR on the second section 3.00')
+  await page.goto('/sim/transmission-line?source=step&Rs=10&load=resistor&RL=200&Z2=50&speed=8')
+  await expect(readouts).toContainText('settles to 0.952 V')
+  await expect(readouts).toContainText('load now 0.952 V', { timeout: 15000 })
+})
+
+test('resistor-grid: neighbours on a big grid are close to ½ Ω, and dragging B moves it', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/resistor-grid?n=41&ax=20&ay=20&bx=21&by=20')
+  await expect(readouts).toContainText('endless grid ½ Ω = 0.5000 Ω')
+  await expect(readouts).toContainText(/resistance A to B 0\.50\d\d Ω/)
+  await expect(readouts).toContainText(/through the resistor between them 0\.50\d A/)
+  // Drag B a long way off along the row.
+  const box = (await page.locator('canvas.main').boundingBox())!
+  const s = Math.min((box.width - 40) / 40, (box.height - 40) / 40)
+  const ox = box.x + (box.width - 40 * s) / 2
+  const oy = box.y + (box.height - 40 * s) / 2
+  await page.mouse.move(ox + 21 * s, oy + 20 * s)
+  await page.mouse.down()
+  await page.mouse.move(ox + 35 * s, oy + 20 * s, { steps: 5 })
+  await page.mouse.up()
+  await expect(page).toHaveURL(/bx=35/)
+  await expect(readouts).toContainText('B (35, 20)')
+  await page.goto('/sim/resistor-grid?n=21&cut=0.6&seed=2&ax=2&ay=10&bx=18&by=10')
+  await expect(readouts).toContainText('A and B are not connected')
+})
+
+test('buffon: thousands of needles put π within its error bar', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/buffon?length=1&rate=2000')
+  await expect(readouts).toContainText('(theory 63.7%)')
+  await expect.poll(async () => Number((await readouts.textContent())?.match(/needles (\d+)/)?.[1]), { timeout: 15000 }).toBeGreaterThan(5000)
+  const text = (await readouts.textContent()) ?? ''
+  const [, est, err] = text.match(/π ≈ ([\d.]+) ± ([\d.]+)/)!
+  expect(Math.abs(Number(est) - Math.PI)).toBeLessThan(5 * Number(err))
+  await page.goto('/sim/buffon?length=3')
+  await expect(readouts).toContainText('(theory 89.3%)')
 })

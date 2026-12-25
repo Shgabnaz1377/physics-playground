@@ -8,7 +8,7 @@ import { useUrlParams } from '@/composables/useUrlParams'
 import { useAnimationLoop } from '@/composables/useAnimationLoop'
 import { useCanvas2D } from '@/composables/useCanvas2D'
 import { useCanvasColors } from '@/composables/useTheme'
-import { airMass, chromaticity, cosAngle, depth, skyRadiance, transmitted } from '@/physics/sky'
+import { airMass, chromaticity, cosAngle, depth, phase, skyRadiance, transmitted } from '@/physics/sky'
 import { daylight, spectrumXYZ, xyzToSrgb } from '@/physics/thinfilm'
 import { wavelengthRGB } from '@/physics/diffraction'
 import { skySpecs } from './params'
@@ -44,11 +44,16 @@ function render() {
   const el = p.elevation
   const xyz: [number, number, number][] = []
   let max = 0
+  // The radiance is the phase function P(θ) times a spectrum that depends only on the
+  // elevation looked at, so each row needs one spectral integral, not one per pixel.
+  const p0 = phase(0)
   for (let j = 0; j < H; j++) {
     const e = 90 * (1 - (j + 0.5) / H)
+    const row = spectrumXYZ((l) => skyRadiance(l, e, el, 0, p.law, p.thickness))
     for (let i = 0; i < W; i++) {
       const a = -180 + (360 * (i + 0.5)) / W
-      const v = spectrumXYZ((l) => skyRadiance(l, e, el, cosAngle(e, a, el, 0), p.law, p.thickness))
+      const k = phase(cosAngle(e, a, el, 0)) / p0
+      const v: [number, number, number] = [row[0] * k, row[1] * k, row[2] * k]
       xyz.push(v)
       max = Math.max(max, v[1])
     }

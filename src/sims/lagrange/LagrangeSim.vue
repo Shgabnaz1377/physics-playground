@@ -25,8 +25,10 @@ const { ctx, size } = useCanvas2D(canvas, () => invalidate())
 const mu = computed(() => 10 ** p.logMu)
 const points = computed(() => lagrangePoints(mu.value))
 const TRAIL = 500
-/** Simulated time between trail points: long for the slow horseshoes, short for a crowd. */
-const trailDt = computed(() => ({ ring: 0.05, trojans: 0.15, horseshoe: 0.6, l1: 0.06 })[p.start])
+/** Simulated time between trail points: long for the slow horseshoes, short near L1. */
+const trailDt = computed(() => ({ ring: 0.2, trojans: 0.15, horseshoe: 0.6, l1: 0.06 })[p.start])
+/** Points of trail drawn per body: the ring has 180 bodies, so it keeps the same span of time with fewer, coarser points. */
+const trailLen = computed(() => (p.start === 'ring' ? 125 : TRAIL))
 
 interface Tracked {
   b: Body
@@ -128,6 +130,10 @@ function step(dt: number) {
   time.value += T
 }
 
+const trailLayer = document.createElement('canvas')
+let trailKey = ''
+let trailFrame = 0
+
 // The potential's landscape and its zero-velocity curves, drawn once per mass ratio and size.
 const bg = document.createElement('canvas')
 let bgKey = ''
@@ -215,21 +221,37 @@ function draw() {
   c.beginPath()
   c.arc(cx, cy, (1 - m) * s, 0, 2 * Math.PI)
   c.stroke()
-  // Trails, faded with age.
-  c.lineWidth = 1
-  c.strokeStyle = col.accent
-  for (const t of bodies) {
-    if (t.n < 2) continue
-    c.globalAlpha = bodies.length > 60 ? 0.12 : 0.6
-    c.beginPath()
-    for (let q = 0; q < t.n; q++) {
-      const k = 3 * ((t.head - t.n + q + TRAIL) % TRAIL)
-      const [X, Y] = P(t.trail[k]!, t.trail[k + 1]!, t.trail[k + 2]!)
-      if (q) c.lineTo(X, Y)
-      else c.moveTo(X, Y)
+  // Trails. A crowd of bodies (the ring) has tens of thousands of faint segments, too many to
+  // stroke every frame on a phone: draw them into a layer every sixth frame instead.
+  const crowd = bodies.length > 60
+  trailFrame++
+  const layerKey = `${w},${h},${size.dpr},${p.frame},${col.accent}`
+  if (!crowd || layerKey !== trailKey || trailFrame % 6 === 0 || !running.value) {
+    const tc = crowd ? trailLayer.getContext('2d')! : c
+    if (crowd) {
+      trailKey = layerKey
+      trailLayer.width = Math.round(w * size.dpr)
+      trailLayer.height = Math.round(h * size.dpr)
+      tc.setTransform(size.dpr, 0, 0, size.dpr, 0, 0)
     }
-    c.stroke()
+    tc.lineWidth = 1
+    tc.strokeStyle = col.accent
+    tc.globalAlpha = crowd ? 0.12 : 0.6
+    for (const t of bodies) {
+      const n = Math.min(t.n, trailLen.value)
+      if (n < 2) continue
+      tc.beginPath()
+      for (let q = 0; q < n; q++) {
+        const k = 3 * ((t.head - n + q + TRAIL) % TRAIL)
+        const [X, Y] = P(t.trail[k]!, t.trail[k + 1]!, t.trail[k + 2]!)
+        if (q) tc.lineTo(X, Y)
+        else tc.moveTo(X, Y)
+      }
+      tc.stroke()
+    }
+    tc.globalAlpha = 1
   }
+  if (crowd) c.drawImage(trailLayer, 0, 0, w, h)
   c.globalAlpha = 1
   c.fillStyle = col.fg
   for (const t of bodies) {
@@ -320,6 +342,7 @@ function fmtMu(x: number) {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Lagrange points and Trojan asteroids"
     lede="A planet circles a star, and small bodies move in their combined pull. Five points ride along with the planet; two of them hold swarms of Trojans. Click to drop a body."

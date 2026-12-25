@@ -193,6 +193,7 @@ const pct = (x: number, d = 0) => `${(100 * x).toFixed(d)}%`
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Epidemics: SIR on a grid"
     lede="A town of people on a grid, each meeting a few others a day. Infection spreads, people recover and become immune. Compare the outbreak with the textbook SIR curve, and find how many must be vaccinated to stop it."

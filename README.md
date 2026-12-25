@@ -83,6 +83,16 @@ All images and animations in this README were captured from the running app by
 | 63 | [Radioactive decay](#63-radioactive-decay-and-half-lives) | A grid of nuclei each decaying at random, with counted and predicted curves, and an optional A → B → C chain | Memoryless decay, half-lives and the exponential, √N fluctuations, Bateman's chain solution, the daughter's peak, secular equilibrium |
 | 64 | [Diffusion-limited aggregation](#64-diffusion-limited-aggregation) | Random walkers sticking to a growing lattice cluster, coloured by arrival, with a live fractal-dimension fit | Tip screening and branching instability, mass–radius scaling N ∝ r^D with D ≈ 1.71, the effect of a sticking probability |
 | 65 | [Why the sky is blue](#65-why-the-sky-is-blue-and-sunsets-are-red) | The whole sky computed by single Rayleigh scattering, colour by colour, with the Sun's colour and three spectra; play a sunset | Rayleigh's 1/λ⁴, air mass and the reddened Sun, the 1 + cos²θ phase function, why clouds are white |
+| 66 | [Rolling down a slope](#66-rolling-down-a-slope) | A solid ball, a cylinder, a hollow ball, a hoop and an ice block race down one slope, with the energy split into motion, spin and heat | a = g sin θ / (1 + k), the finishing order and the √(1 + k) law, energy kept while rolling, the skid threshold, heat lost in a skid |
+| 67 | [Why heat flows from hot to cold](#67-why-heat-flows-from-hot-to-cold) | Two Einstein solids pass quanta at random; the split of the energy against the counted distribution, with temperatures, entropy and an insulating wall | Ω = C(q + N − 1, q) against Pascal's rule, the likeliest split at equal temperatures, 1/T = dS/dq, random swaps settling into the counted distribution |
+| 68 | [Atomic spectra: the lines of hydrogen](#68-atomic-spectra-the-lines-of-hydrogen) | Excited atoms cascade down Bohr's energy levels and each jump adds a line to a growing spectrum, for hydrogen, deuterium and one-electron helium and lithium ions | Rydberg's formula with the recoil-corrected constant, the measured hydrogen lines, the 13.6 eV ground state, Z² scaling and the 0.18 nm deuterium shift |
+| 69 | [Compton scattering: light bouncing off electrons](#69-compton-scattering-light-bouncing-off-electrons) | Photons scatter off a free electron at Klein–Nishina angles; the counted pattern settles on the curve while the electron and photon energy spectra build up to the Compton edge | the wavelength shift λ_C(1 − cos θ), momentum conservation, the 477 keV edge of caesium-137, the Thomson limit, σ = 0.256 b at 662 keV, the sampled angles |
+| 70 | [Fermions and bosons: how identical particles share energy](#70-fermions-and-bosons-how-identical-particles-share-energy) | Particles hop between equally spaced levels by Metropolis moves; the averaged occupation settles onto the Fermi–Dirac, Bose–Einstein or Boltzmann law with its chemical potential | sampled occupations against the exact fixed-N answer, Pauli exclusion, energy bookkeeping, the fitted μ, the high-temperature agreement of all three laws |
+| 71 | [Stern–Gerlach: measuring a spin](#71-sterngerlach-measuring-a-spin) | Spin-½ atoms fly through up to three turned magnets; each passes spin-up along its axis and stops the rest, with live tallies against theory | the half-angle rule cos²(Δθ/2), collapse after each measurement, z–x–z bringing spin-down back, many small turns carrying the spin round, simulated proportions |
+| 72 | [The spinning top: precession and nutation](#72-the-spinning-top-precession-and-nutation) | A heavy symmetric top precesses and nods; the tip's path in 3D and from above, between the turning-point tilts, as cusps, waves or loops | energy conservation, the nodding range against the effective-potential turning points, cusps when released at rest, the gyroscope formula M g l / I₃ω, the sleeping-top condition |
+| 73 | [Transmission lines: echoes on a cable](#73-transmission-lines-echoes-on-a-cable) | Pulses, steps and sine waves on a two-section cable, drawn as forward and backward waves, reflecting at the generator, the join and the load | Γ = (R − Z)/(R + Z), a pulse keeping its shape and returning by Γ, the split at a join with power conserved, the settled resistor divider, the standing-wave ratio |
+| 74 | [A grid of resistors: Kirchhoff's laws in two dimensions](#74-a-grid-of-resistors-kirchhoffs-laws-in-two-dimensions) | One amp through a square grid of 1 Ω resistors, drawn as flowing current over a wash of voltage; drag the two contacts, cut resistors at random | small circuits by hand, the endless-grid values ½, 2/π and 2 − 4/π, current conservation at every node, power I²R, cutting only raising the resistance |
+| 75 | [Buffon's needle: measuring π by throwing needles](#75-buffons-needle-measuring-π-by-throwing-needles) | Needles dropped at random on a floor of lines, crossing ones highlighted, with the estimate of π against the number thrown and its ±2σ band | P = 2l/πd against the direct integral for short and long needles, the counting of crossings, the estimate inside its own error bar |
 
 ### 1. Wave interference
 
@@ -1029,6 +1039,158 @@ that is the same for every colour and the sky turns white; pile on more air and 
 
 ![The sky with the Sun four degrees up](docs/media/sky.png)
 
+### 66. Rolling down a slope
+
+<img src="docs/media/rolling.gif" alt="A ball, a cylinder, a hollow ball, a hoop and a block racing down a slope" width="320" align="right" />
+
+Five bodies released together down the same slope: a solid ball, a solid cylinder, a hollow ball, a
+hoop and a frictionless ice block. Mass and radius cancel, so only how the mass is spread out decides
+the race, and the times go as √(1 + k) with I = k m r². Bars show where the released energy goes:
+into moving along, into spinning, and, when the slope is too steep or slippery for friction to spin a
+body up, into heat in the skid. Bodies that skid all arrive together, whatever their shape.
+
+<br clear="right" />
+
+![Some bodies skidding on a 40° slope](docs/media/rolling.png)
+
+### 67. Why heat flows from hot to cold
+
+<img src="docs/media/entropy.gif" alt="Two grids of oscillators, one hot and one cold, sharing quanta until they match" width="320" align="right" />
+
+Two Einstein solids, each a grid of quantum oscillators holding whole quanta of energy. At every step
+an oscillator hands a quantum to another picked at random, as likely one way as back. Start with all
+the energy in one solid and it still flows into the other and stays shared, because the split with
+the most arrangements, Ω_A Ω_B, wins overwhelmingly. The plot follows the energy in A against the
+likeliest split and its spread, with the counted distribution beside it; readouts give both
+temperatures, the entropy S = k ln Ω and the chance of all the energy returning. Small solids
+fluctuate; an insulating wall stops the flow.
+
+<br clear="right" />
+
+![Energy shared between a hot and a cold solid](docs/media/entropy.png)
+
+### 68. Atomic spectra: the lines of hydrogen
+
+<img src="docs/media/spectra.gif" alt="An energy-level ladder with an electron dropping between levels, above a spectrum building up sharp coloured lines" width="320" align="right" />
+
+Atoms are kicked up to a random level and fall back down step by step, each jump giving off a photon
+whose wavelength follows from Rydberg's formula, 1/λ = R Z² (1/m² − 1/n²), with R corrected for the
+recoil of the nucleus. The spectrum fills in as it goes: the four visible Balmer lines of hydrogen,
+the ultraviolet Lyman series and the infrared Paschen and beyond, each crowding towards its series
+limit. Switch to deuterium for the 0.18 nm shift that revealed it, or to He⁺ and Li²⁺ for levels Z²
+times deeper. Each lower level is picked with equal odds, so line brightness is only a rough guide;
+the wavelengths are exact (vacuum).
+
+<br clear="right" />
+
+![Hydrogen's energy levels above its spectrum, with the four visible Balmer lines](docs/media/spectra.png)
+
+### 69. Compton scattering: light bouncing off electrons
+
+<img src="docs/media/compton.gif" alt="Photons flying off a central electron in all directions around an egg-shaped curve, with recoiling electrons" width="320" align="right" />
+
+Photons of a chosen energy hit a free electron at rest and bounce off at random angles drawn from
+the Klein–Nishina formula. Conserving energy and momentum fixes what each one keeps,
+E' = E / (1 + (E/mₑc²)(1 − cos θ)), so its wavelength grows by λ_C(1 − cos θ). The scene traces
+dσ/dΩ around the electron and the counted photons settle onto it; below, the energy spectrum of the
+recoil electrons climbs to the Compton edge seen in every gamma-ray detector. Soft X-rays scatter
+the classical Thomson way, as much back as forwards; MeV gamma rays mostly glance forwards.
+
+<br clear="right" />
+
+![Photons scattering off an electron at 662 keV, with the electron spectrum and its Compton edge](docs/media/compton.png)
+
+### 70. Fermions and bosons: how identical particles share energy
+
+<img src="docs/media/fermions-bosons.gif" alt="Particles on a ladder of energy levels hopping up and down, beside bars of the average occupation and a Fermi–Dirac curve" width="320" align="right" />
+
+A fixed number of particles share 24 equally spaced energy levels and swap heat at random by
+Metropolis moves over occupation patterns. Fermions are limited to one per level, bosons are not,
+and classical particles count every way of assigning them. The averaged occupation of each level
+settles onto the Fermi–Dirac, Bose–Einstein or Boltzmann law, drawn with its chemical potential μ:
+cold fermions fill a sharp Fermi sea, cold bosons crowd the lowest level, and hot sparse gases of all
+three agree. N is fixed, so with few particles the averages differ a little from the grand-canonical
+curves; the tests compare them with the exact fixed-N answer.
+
+<br clear="right" />
+
+![Fermions filling a Fermi sea, with the averaged occupation against the Fermi–Dirac law](docs/media/fermions-bosons.png)
+
+### 71. Stern–Gerlach: measuring a spin
+
+<img src="docs/media/stern-gerlach.gif" alt="A beam of atoms through three magnets, each sending some atoms down a side beam to a stopper" width="320" align="right" />
+
+Atoms from an unpolarised oven pass up to three Stern–Gerlach magnets, each turned by its own
+angle. A magnet passes the atoms it finds spin-up along its axis and turns the rest aside to a
+stopper; tallies at each stopper and at the end compare with cos²(Δθ/2) chained along the row.
+z then z stops nothing at the second magnet, z then x then z brings spin-down atoms back, and z then
+−z passes none until a magnet in between is turned halfway. Every atom is counted the same time after
+leaving the oven, so atoms still in flight do not bias the far tallies.
+
+<br clear="right" />
+
+![Atoms through magnets at 0°, 90° and 0°, with tallies near a half, a quarter and two eighths](docs/media/stern-gerlach.png)
+
+### 72. The spinning top: precession and nutation
+
+<img src="docs/media/top.gif" alt="A tilted spinning top whose tip traces loops round a circle, shown in 3D and from above" width="320" align="right" />
+
+A heavy symmetric top on a fixed point, with Euler's angles and the two conserved angular momenta
+p_φ and p₃ reducing the motion to one equation for the tilt, integrated with Runge–Kutta. The axis
+precesses, close to the gyroscope formula M g l / I₃ω for a fast top, and nods between the two tilts
+where the energy meets the effective potential, drawn dashed in the view from above. Released at rest
+the tip draws cusps, pushed along it draws waves, pushed backwards loops. Readouts give the tilt, the
+precession rate now and on average, and whether the spin is fast enough to sleep upright.
+
+<br clear="right" />
+
+![A top released at rest, its tip drawing cusps between two tilts](docs/media/top.png)
+
+### 73. Transmission lines: echoes on a cable
+
+<img src="docs/media/transmission-line.gif" alt="A pulse running along a two-section cable and reflecting from the join and the open end" width="320" align="right" />
+
+A lossless cable in two sections, 50 Ω and a chosen impedance, fed by a generator with its own
+resistance and ended by a resistor, an open end or a short. The line is stepped exactly as a forward
+and a backward wave moving one cell per step, scattering at every change of impedance by
+Γ = (R − Z)/(R + Z). Pulses come back upright from an open end and inverted from a short; a matched
+load swallows them. A sine wave builds a standing wave in the ratio VSWR, and a switched-on battery
+climbs in stairs to the plain resistor divider.
+
+<br clear="right" />
+
+![A sine wave on a mismatched cable: forward and backward waves and the standing-wave envelope](docs/media/transmission-line.png)
+
+### 74. A grid of resistors: Kirchhoff's laws in two dimensions
+
+<img src="docs/media/resistor-grid.gif" alt="Current flowing as moving dashes through a square grid of resistors between two contacts" width="320" align="right" />
+
+A square grid of identical 1 Ω resistors, with one amp fed in at A and taken out at B. Kirchhoff's
+current law turns into the discrete Laplace equation for the node voltages, solved by conjugate
+gradients; the voltage at A is the resistance. Current is drawn as dashes flowing from high voltage to
+low, faster and thicker where there is more, over a wash of the voltage. Drag A and B to compare with
+the endless-grid answers (½ Ω between neighbours, 2/π across a square, 2 − 4/π two apart) and cut
+resistors at random to watch the current crowd into the remaining paths until A and B disconnect.
+
+<br clear="right" />
+
+![Current through a grid with a quarter of its resistors removed](docs/media/resistor-grid.png)
+
+### 75. Buffon's needle: measuring π by throwing needles
+
+<img src="docs/media/buffon.gif" alt="Needles landing on a floor of parallel lines, those across a line highlighted" width="320" align="right" />
+
+Needles of a chosen length fall at random on a floor of parallel lines. For a needle no longer than
+the gap the chance of crossing is 2l/πd, and for any length the average number of lines crossed is
+2l/πd, so counting crossings measures π. Below the floor, the estimate is plotted against the number
+of needles on a log scale with its ±2 standard-error band, shrinking like 1/√n: the slow, sure
+convergence of every Monte Carlo method. Each needle is painted once into one of two layers, so even
+two thousand needles a second stay smooth.
+
+<br clear="right" />
+
+![Needles on a floor of lines and the estimate of π converging](docs/media/buffon.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1054,7 +1216,8 @@ that is the same for every colour and the sky turns white; pile on more air and 
   while visible.
 - **Keyboard and screen-reader friendly**: native range/select/checkbox controls with labels and value
   text, visible focus rings, a skip link, and `prefers-reduced-motion` support (simulations start paused
-  and thumbnails show a still).
+  and thumbnails show a still). Pictures that respond to the mouse also take the keyboard: focus the
+  picture, move a pointer with the arrow keys, press Enter to click and G to pick up and put down.
 - **Small downloads**: every equation is rendered to HTML by KaTeX at build time, so the 260 kB KaTeX
   library is never sent to the browser. A simulation page loads about 55 kB of gzipped JavaScript.
 - **Light and dark themes** (OS default, persisted toggle). Canvases read their palette from CSS
@@ -1129,6 +1292,16 @@ src/
     decay.ts          memoryless decay of nuclei, Bateman chains, secular equilibrium
     dla.ts            lattice diffusion-limited aggregation, mass–radius dimension
     sky.ts            Rayleigh optical depth, air mass, single-scattering sky radiance
+    rolling.ts        rolling and skidding down a slope: accelerations, the skid threshold, energy split
+    einstein.ts       Einstein solids: counting arrangements, the split distribution, random swaps
+    spectra.ts        hydrogen-like levels, Rydberg wavelengths, series limits, random cascades
+    compton.ts        Compton shift, Klein–Nishina cross-sections, electron recoil, angle sampling
+    quantumstats.ts   fermions, bosons and classical particles on a ladder: Metropolis, exact occupations, μ
+    sterngerlach.ts   spin-½ states along an axis, measurement and collapse, chained exit fractions
+    top.ts            heavy symmetric top: Euler angles, conserved momenta, turning points, gyroscope rate
+    tline.ts          lossless transmission line as travelling waves: reflections at ends and joins, VSWR
+    resistors.ts      resistor grids: Kirchhoff's laws by conjugate gradients, endless-grid values
+    buffon.ts         Buffon's needle: crossing probabilities, dropping needles, the estimate of π
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1173,7 +1346,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **428 unit tests** in 73 files (`tests/`), covering the numerical cores and the shared libraries.
+- **554 unit tests** in 84 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1384,7 +1557,21 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
   - sky: blue scatters about six times more than red; air mass 1, 2 and about 38; the noon sky is
     bluer than white and the setting Sun redder; grey scattering gives exactly white; forward and
     back scattering are twice the sideways.
-- **341 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+  - rolling: a = g sin θ / (1 + k) for every roller; ball, cylinder, hollow ball, hoop in that order
+    with times as √(1 + k); rolling keeps the energy and a hoop splits it evenly; the skid threshold,
+    and a skid's lost energy is exactly the heat.
+  - entropy: Ω(N, q) against Pascal's rule; the likeliest split shares the energy in proportion to
+    size at equal temperatures; 1/T = dS/dq; random swaps settle into the counted distribution, and
+    heat flows only when the solids touch.
+- **Atomic spectra** (`spectra.test.ts`): the measured hydrogen lines (H-α 656.47 nm, Lyman-α 121.57 nm, Balmer limit 364.7 nm), photon energies equal to level differences, Z² scaling, the deuterium shift, and cascades that only step down.
+- **Compton scattering** (`compton.test.ts`): the wavelength shift at every energy, momentum conservation with the recoiling electron, the 477 keV Compton edge of caesium-137, the Thomson limit and σ = 0.256 b at 662 keV against the integral of dσ/dΩ, and angles sampled with the Klein–Nishina odds.
+- **Fermions and bosons** (`quantumstats.test.ts`): the ground states, N and energy kept by every move, no doubled-up fermions, sampled occupations against the exact canonical recursion for all three kinds, bosonic crowding, and the fitted chemical potential.
+- **Stern–Gerlach** (`sterngerlach.test.ts`): the half-angle rule, collapse after a measurement, the z–x–z sequence, the many-small-turns limit against its closed form, and simulated atoms in the predicted proportions.
+- **Spinning top** (`top.test.ts`): energy kept through precession and nutation, the nodding range against the turning points for three releases, cusps with no backward motion when released at rest, the gyroscope formula for a fast top, and the sleeping-top condition.
+- **Transmission lines** (`tline.test.ts`): Γ for open, short, matched and resistive ends, a pulse returning by Γ and absorbed by a matched source, the split at a join with power conserved, a step settling to the resistor divider in voltage and current, and the standing-wave ratio of a sine.
+- **Resistor grid** (`resistors.test.ts`): series and parallel by hand on a 2 × 2 grid, the endless-grid values on an 81 × 81 grid, current conservation at every node and power I²R on a randomly cut grid, resistance rising as resistors are cut, and an isolated contact.
+- **Buffon's needle** (`buffon.test.ts`): 2/π for a needle as long as the gap, the formula against the direct integral for short and long needles, crossings counted correctly, and the estimate of π within four of its standard errors.
+- **395 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

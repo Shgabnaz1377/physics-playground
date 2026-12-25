@@ -321,6 +321,7 @@ const initLabels: Record<Init, string> = {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="k-means clustering"
     lede="Give it a number k and a cloud of points, and k-means finds k groups by repeating two steps: give each point to its nearest centre, then move each centre to the middle of its points. It always settles, but not always on the best answer."

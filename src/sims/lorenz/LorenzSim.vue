@@ -187,6 +187,7 @@ const regime = computed(() => {
   const q = params()
   if (q.rho < 1) return 'ρ < 1: everything decays to the origin'
   const hopf = q.sigma > q.beta + 1 ? hopfRho(q) : Infinity
+  if (!Number.isFinite(hopf)) return 'σ ≤ β + 1: C± stay stable for every ρ, so the cloud ends up at a fixed point'
   if (q.rho < hopf) return `ρ < ${hopf.toFixed(2)}: C± are stable, so the cloud ends up at a fixed point (after a possibly long chaotic transient)`
   return `ρ > ${hopf.toFixed(2)}: C± are unstable, so the motion stays chaotic`
 })
@@ -195,6 +196,7 @@ const regime = computed(() => {
 <template>
   <SimLayout
     v-model:running="running"
+    keyboard-pointer
     :experiments="experiments"
     title="Lorenz attractor"
     :lede="`Lorenz's three-variable model of convection. A cloud of ${p.cloud} points starts in a ball ${(10 ** p.logR).toExponential(0)} across and is smeared over the whole butterfly within seconds. Drag to turn it.`"

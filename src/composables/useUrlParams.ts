@@ -1,5 +1,5 @@
-import { onBeforeUnmount, reactive, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { onBeforeUnmount, onMounted, reactive, watch } from 'vue'
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
 import {
   defaults,
   parseParams,
@@ -19,17 +19,45 @@ export function useUrlParams<S extends ParamSpecs>(specs: S) {
   const values = reactive(parseParams(specs, route.query)) as ParamValues<S>
   let timer: ReturnType<typeof setTimeout> | undefined
 
+  const query = () => {
+    // Keep query keys that are not simulation parameters (such as embed=1).
+    const extra = Object.fromEntries(Object.entries(route.query).filter(([k]) => !(k in specs)))
+    return { ...extra, ...serializeParams(specs, values) }
+  }
+
   watch(
     () => ({ ...values }),
     () => {
       clearTimeout(timer)
       timer = setTimeout(() => {
-        // Keep query keys that are not simulation parameters (such as embed=1).
-        const extra = Object.fromEntries(Object.entries(route.query).filter(([k]) => !(k in specs)))
-        router.replace({ query: { ...extra, ...serializeParams(specs, values) } }).catch(() => undefined)
+        timer = undefined
+        router.replace({ query: query() }).catch(() => undefined)
       }, 150)
     },
   )
+
+  /**
+   * Write a pending change into the current history entry straight away, without a navigation:
+   * used when the page is being left, so coming Back to it brings the last setting.
+   */
+  function flush() {
+    if (timer === undefined) return
+    clearTimeout(timer)
+    timer = undefined
+    // On Back or Forward the browser has already moved to the other entry, so writing now would
+    // put this page's settings on the wrong one. The router numbers its entries; only write to ours.
+    if (window.history.state?.position !== entry) return
+    // Through the router's own history, so it records the new address too: a push saves the
+    // current entry again before moving on, and would otherwise put the old address back.
+    router.options.history.replace(router.resolve({ path: route.path, query: query(), hash: route.hash }).fullPath)
+  }
+  let entry: unknown
+  // Leaving for another page, or for another simulation (the same route with a new slug).
+  onBeforeRouteLeave(flush)
+  onBeforeRouteUpdate(flush)
+  onMounted(() => {
+    entry = window.history.state?.position
+  })
 
   // Follow navigations that change the query without remounting the page: browser back/forward
   // and the "Try this" experiment links. Our own router.replace calls round-trip to the same
