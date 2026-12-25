@@ -31,7 +31,7 @@ const BINS = 64
 const MAX_DOTS = 260
 
 const { values: p, resetParams } = useUrlParams(blackbodySpecs)
-const running = ref(true)
+const running = ref(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const colors = useCanvasColors(() => invalidate())
 const { ctx, size } = useCanvas2D(canvas, () => invalidate())

@@ -166,7 +166,7 @@ function draw() {
   c.textAlign = 'center'
   const ticks = p.stats === 'fermions' ? [0, 0.5, 1] : [0, xmax / 2.24, xmax / 1.12].map((v) => Number(v.toPrecision(2)))
   for (const t of ticks) c.fillText(`${t}`, X(t), bottom + 14)
-  c.fillText('particles per level, ⟨n⟩', (px0 + px1) / 2, bottom + 26)
+  c.fillText('particles per level, ⟨n⟩', (px0 + px1) / 2, bottom + 24)
   c.fillStyle = col.fg
   c.textAlign = 'left'
   c.font = '600 12px system-ui, sans-serif'

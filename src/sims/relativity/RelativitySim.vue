@@ -341,6 +341,8 @@ function draw() {
   c.fillText('t′ (years)', axisX + 4, 4)
   c.textAlign = 'right'
   c.fillText('x′ (light-years)', w - 6, oy + 4)
+  // Boxes taken by labels, which the clock readings below keep clear of.
+  const markBoxes: [number, number, number, number][] = [[w - 6 - c.measureText('x′ (light-years)').width, oy + 2, w, oy + 18]]
   c.textAlign = 'left'
 
   // Worldlines and signals.
@@ -365,6 +367,7 @@ function draw() {
     c.fillStyle = col.fg
     c.textBaseline = 'middle'
     c.fillText(m.label, X + 8, Y)
+    markBoxes.push([X + 8, Y - 8, X + 8 + c.measureText(m.label).width, Y + 8])
   }
 
   // Events picked by the reader, with the interval between the last two.
@@ -412,7 +415,13 @@ function draw() {
       // worldlines or the labelled events in the middle.
       c.textAlign = idx === 0 ? 'left' : 'right'
       c.font = '600 12px system-ui, sans-serif'
-      c.fillText(`${k.label} ${properTimeAt(k.path, e[0]).toFixed(1)} y`, idx === 0 ? 6 : w - 6, Y - 3)
+      const text = `${k.label} ${properTimeAt(k.path, e[0]).toFixed(1)} y`
+      const tw = c.measureText(text).width
+      const x0 = idx === 0 ? 6 : w - 6 - tw
+      const hits = (y: number) => markBoxes.some(([l, t, r, b]) => x0 < r && x0 + tw > l && y - 13 < b && y > t)
+      // Just above the line, or the nearest free line when an event's label is in the way.
+      const ty = [Y - 3, Y + 17, Y - 19, Y + 33, Y - 35].find((y) => !hits(y)) ?? Y - 3
+      c.fillText(text, idx === 0 ? 6 : w - 6, ty)
       c.font = '12px system-ui, sans-serif'
       c.textAlign = 'left'
     })
