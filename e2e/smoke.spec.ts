@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach', 'top', 'transmission-line']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach', 'top', 'transmission-line', 'resistor-grid']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -1175,4 +1175,25 @@ test('transmission-line: echoes by Γ, and a switched-on battery settles at the 
   await page.goto('/sim/transmission-line?source=step&Rs=10&load=resistor&RL=200&Z2=50&speed=8')
   await expect(readouts).toContainText('settles to 0.952 V')
   await expect(readouts).toContainText('load now 0.952 V', { timeout: 15000 })
+})
+
+test('resistor-grid: neighbours on a big grid are close to ½ Ω, and dragging B moves it', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/resistor-grid?n=41&ax=20&ay=20&bx=21&by=20')
+  await expect(readouts).toContainText('endless grid ½ Ω = 0.5000 Ω')
+  await expect(readouts).toContainText(/resistance A to B 0\.50\d\d Ω/)
+  await expect(readouts).toContainText(/through the resistor between them 0\.50\d A/)
+  // Drag B a long way off along the row.
+  const box = (await page.locator('canvas.main').boundingBox())!
+  const s = Math.min((box.width - 40) / 40, (box.height - 40) / 40)
+  const ox = box.x + (box.width - 40 * s) / 2
+  const oy = box.y + (box.height - 40 * s) / 2
+  await page.mouse.move(ox + 21 * s, oy + 20 * s)
+  await page.mouse.down()
+  await page.mouse.move(ox + 35 * s, oy + 20 * s, { steps: 5 })
+  await page.mouse.up()
+  await expect(page).toHaveURL(/bx=35/)
+  await expect(readouts).toContainText('B (35, 20)')
+  await page.goto('/sim/resistor-grid?n=21&cut=0.6&seed=2&ax=2&ay=10&bx=18&by=10')
+  await expect(readouts).toContainText('A and B are not connected')
 })

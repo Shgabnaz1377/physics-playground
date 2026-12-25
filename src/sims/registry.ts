@@ -308,6 +308,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./tline/TLineSim.vue'),
     thumb: () => import('./tline/thumb'),
   },
+  'resistor-grid': {
+    load: () => import('./resistors/ResistorSim.vue'),
+    thumb: () => import('./resistors/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

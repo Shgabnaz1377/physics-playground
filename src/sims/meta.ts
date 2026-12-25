@@ -527,6 +527,13 @@ export const simMeta: SimMeta[] = [
     topics: ['impedance', 'reflection', 'standing waves'],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'resistor-grid',
+    title: "A grid of resistors: Kirchhoff's laws in two dimensions",
+    tagline: 'Push one amp through a square grid of 1 Ω resistors and watch it spread: ½ Ω between neighbours, 2/π across a square, and what happens when resistors are cut.',
+    topics: ['Kirchhoff', 'Laplace equation', 'percolation'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

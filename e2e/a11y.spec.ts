@@ -69,6 +69,7 @@ const PAGES = [
   '/sim/stern-gerlach',
   '/sim/top',
   '/sim/transmission-line',
+  '/sim/resistor-grid',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

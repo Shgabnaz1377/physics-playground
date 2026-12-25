@@ -391,4 +391,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'em-waves', why: 'Electromagnetic waves in free space instead of along a cable.' },
     { slug: 'wave', why: 'Waves on a string reflecting from fixed and free ends.' },
   ],
+  'resistor-grid': [
+    { slug: 'electric-fields', why: 'The same Laplace equation for the voltage round charges.' },
+    { slug: 'percolation', why: 'Random cuts and the threshold where paths across vanish.' },
+    { slug: 'heat', why: 'Heat spreading obeys the same averaging rule.' },
+  ],
 }
