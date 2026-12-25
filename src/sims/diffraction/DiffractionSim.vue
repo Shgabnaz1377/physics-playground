@@ -327,7 +327,7 @@ const scaleLabels = { eye: 'As the eye sees it', log: 'Logarithmic (faint detail
         with zeros at <TexMath expr="\sin\theta = m\lambda/a" />. Two slits a distance
         <TexMath expr="d" /> apart multiply it by <TexMath expr="\cos^2(\pi d \sin\theta/\lambda)" />,
         and <TexMath expr="N" /> slits by
-        <TexMath expr="\left[\sin(N\pi d\sin\theta/\lambda) / N\sin(\pi d\sin\theta/\lambda)\right]^2" />,
+        <TexMath expr="\left[\frac{\sin(N\pi d\sin\theta/\lambda)}{N\sin(\pi d\sin\theta/\lambda)}\right]^2" />,
         whose orders at <TexMath expr="\sin\theta = m\lambda/d" /> sharpen as <TexMath expr="N" /> grows. A
         round hole of diameter <TexMath expr="D" /> gives the Airy pattern
         <TexMath expr="[2J_1(x)/x]^2" /> with <TexMath expr="x = \pi D \sin\theta/\lambda" />, whose first
