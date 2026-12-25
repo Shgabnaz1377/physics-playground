@@ -212,7 +212,8 @@ function fit(sc: Scene, w: number, h: number) {
     xl = Math.min(xl, x)
     xh = Math.max(xh, x)
   }
-  const s = Math.min((h - 40) / (th - tl + 1e-9), (w - 80) / (xh - xl + 1e-9), 90)
+  // Room above and below for the axis titles and the labels of events at the edges.
+  const s = Math.min((h - 64) / (th - tl + 1e-9), (w - 80) / (xh - xl + 1e-9), 90)
   const target = { cx: (xl + xh) / 2, cy: (tl + th) / 2, s }
   // Ease the view so that a change of frame glides rather than jumps.
   const k = 0.2
