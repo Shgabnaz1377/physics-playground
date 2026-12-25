@@ -115,7 +115,11 @@ function draw() {
   c.setLineDash([4, 4])
   // Labels sit above their line; one too close to the label before it goes below its line instead.
   let lastLabel = -Infinity
-  const refs = props.refLines.map((r) => ({ ...r, sy: Y(tf(r.y)) })).sort((a, b) => a.sy - b.sy)
+  const refs = props.refLines
+    .map((r) => ({ ...r, sy: Y(tf(r.y)) }))
+    // A line outside a fixed y range is left out rather than drawn over the axes or off the canvas.
+    .filter((r) => r.sy >= padT - 1 && r.sy <= h - padB + 1)
+    .sort((a, b) => a.sy - b.sy)
   for (const r of refs) {
     const y = r.sy
     c.strokeStyle = col.muted

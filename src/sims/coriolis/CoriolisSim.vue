@@ -182,7 +182,8 @@ function drawFoucault(c: CanvasRenderingContext2D, w: number, h: number) {
   const col = colors.value
   const cx = w / 2
   const cy = h / 2 + 6
-  const s = Math.min(w, h) * 0.4
+  // Narrow enough on a phone for the hour labels and the E outside the circle.
+  const s = Math.min(w * 0.34, h * 0.4)
   c.fillStyle = col.dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.035)'
   c.strokeStyle = col.muted
   c.lineWidth = 1.5

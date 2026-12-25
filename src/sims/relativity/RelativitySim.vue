@@ -407,11 +407,13 @@ function draw() {
       c.beginPath()
       c.arc(X, Yc, 6, 0, 2 * Math.PI)
       c.fill()
-      c.fillStyle = col.fg
       c.textBaseline = 'bottom'
-      // First clock labelled on the left, the second on the right, so that the labels never collide.
-      c.textAlign = idx === 0 ? 'right' : 'left'
-      c.fillText(`${k.label} ${properTimeAt(k.path, e[0]).toFixed(1)} y`, X + (idx === 0 ? -9 : 9), Yc - 4)
+      // Readings at the two ends of the "now" line, in each clock's colour, so they never sit on the
+      // worldlines or the labelled events in the middle.
+      c.textAlign = idx === 0 ? 'left' : 'right'
+      c.font = '600 12px system-ui, sans-serif'
+      c.fillText(`${k.label} ${properTimeAt(k.path, e[0]).toFixed(1)} y`, idx === 0 ? 6 : w - 6, Y - 3)
+      c.font = '12px system-ui, sans-serif'
       c.textAlign = 'left'
     })
   }

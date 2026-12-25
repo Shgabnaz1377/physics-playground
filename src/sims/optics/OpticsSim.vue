@@ -327,8 +327,11 @@ function draw() {
     c.stroke()
     c.setLineDash([])
     c.fillStyle = col.series[2]
-    c.textAlign = 'left'
-    c.fillText(`critical angle ${(cr / DEG).toFixed(1)}°`, X(d * Math.tan(cr)) + 6, Y(0) + 6)
+    // To the right of the cone's edge, or to the left of it when that would run off the canvas.
+    const label = `critical angle ${(cr / DEG).toFixed(1)}°`
+    const right = X(d * Math.tan(cr)) + 6 + c.measureText(label).width <= size.width - 4
+    c.textAlign = right ? 'left' : 'right'
+    c.fillText(label, right ? X(d * Math.tan(cr)) + 6 : X(d * Math.tan(cr)) - 6, Y(0) + 6)
   }
   // Scale bar.
   c.fillStyle = col.muted

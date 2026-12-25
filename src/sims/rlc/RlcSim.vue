@@ -213,18 +213,22 @@ function drawPhasors(c: CanvasRenderingContext2D, ox: number, oy: number, w0: nu
   // Labels last, nudged apart where arrow tips meet.
   c.font = '12px system-ui, sans-serif'
   c.textAlign = 'center'
-  labels.forEach((l, i) => {
-    for (let k = 0; k < i; k++) {
-      const o = labels[k]!
-      if (Math.abs(o.x - l.x) < 44 && Math.abs(o.y - l.y) < 14) l.y = o.y + (l.y >= o.y ? 14 : -14)
-    }
+  // The title is placed first; each label then takes the nearest free line above or below its arrow tip.
+  const titleY = oy + 14
+  const placed: { x: number; y: number; hw: number }[] = [{ x: cx, y: titleY, hw: 70 }]
+  for (const l of labels) {
+    const hw = c.measureText(l.text).width / 2 + 3
+    const free = (y: number) =>
+      y >= titleY + 12 && y <= oy + h - 2 && !placed.some((q) => Math.abs(q.x - l.x) < q.hw + hw && Math.abs(q.y - y) < 14)
+    l.y += [0, 14, -14, 28, -28, 42, -42, 56, -56].find((dy) => free(l.y + dy)) ?? 0
+    placed.push({ x: l.x, y: l.y, hw })
     c.fillStyle = l.colour
     c.fillText(l.text, l.x, l.y)
-  })
+  }
   c.fillStyle = col.fg
   c.font = '600 12px system-ui, sans-serif'
   c.textAlign = 'center'
-  c.fillText('phasors (steady state)', cx, oy + 14)
+  c.fillText('phasors (steady state)', cx, titleY)
 }
 
 function drawTraces(c: CanvasRenderingContext2D, ox: number, oy: number, w0: number, h: number) {

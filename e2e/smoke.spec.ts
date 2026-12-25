@@ -172,6 +172,8 @@ test('a Try this link loads its configuration, and Back restores the previous on
 })
 
 test('every simulation offers at least three experiments', async ({ page }) => {
+  // One page load per simulation: give the loop room as the collection grows.
+  test.setTimeout(120_000)
   for (const slug of SIMS) {
     await page.goto(`/sim/${slug}`)
     const items = page.getByRole('region', { name: 'Try this' }).getByRole('link')
