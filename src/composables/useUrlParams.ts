@@ -57,6 +57,12 @@ export function useUrlParams<S extends ParamSpecs>(specs: S) {
   onBeforeRouteUpdate(flush)
   onMounted(() => {
     entry = window.history.state?.position
+    // A hand-edited link with a value that could not be used (out of range, not a number, an unknown
+    // choice) shows the value actually in use, so Copy link never shares the bad one.
+    const given = Object.fromEntries(Object.entries(route.query).filter(([k]) => k in specs))
+    const used = serializeParams(specs, values)
+    const bad = Object.keys(given).some((k) => String(given[k]) !== String(used[k] ?? ''))
+    if (bad) router.replace({ query: query(), hash: route.hash }).catch(() => undefined)
   })
 
   // Follow navigations that change the query without remounting the page: browser back/forward

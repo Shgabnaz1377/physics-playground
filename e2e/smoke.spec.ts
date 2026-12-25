@@ -1282,3 +1282,9 @@ test('a simulation sleeps while its picture is scrolled out of view', async ({ p
   const before = await sweeps.innerText()
   await expect.poll(() => sweeps.innerText()).not.toBe(before)
 })
+
+test('a hand-edited link with an unusable value is corrected in the address bar', async ({ page }) => {
+  await page.goto('/sim/ising?T=abc&size=64')
+  await expect(page.getByLabel('Temperature T')).toHaveValue('2.27')
+  await expect(page).toHaveURL(/\/sim\/ising\?size=64$/)
+})

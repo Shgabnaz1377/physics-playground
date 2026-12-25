@@ -1574,7 +1574,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 - **Transmission lines** (`tline.test.ts`): Γ for open, short, matched and resistive ends, a pulse returning by Γ and absorbed by a matched source, the split at a join with power conserved, a step settling to the resistor divider in voltage and current, and the standing-wave ratio of a sine.
 - **Resistor grid** (`resistors.test.ts`): series and parallel by hand on a 2 × 2 grid, the endless-grid values on an 81 × 81 grid, current conservation at every node and power I²R on a randomly cut grid, resistance rising as resistors are cut, and an isolated contact.
 - **Buffon's needle** (`buffon.test.ts`): 2/π for a needle as long as the gap, the formula against the direct integral for short and long needles, crossings counted correctly, and the estimate of π within four of its standard errors.
-- **398 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **399 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
