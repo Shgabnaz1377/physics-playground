@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import RangeControl from '@/components/RangeControl.vue'
 import ChoiceControl from '@/components/ChoiceControl.vue'
@@ -10,7 +10,7 @@ import { useAnimationLoop } from '@/composables/useAnimationLoop'
 import { useCanvas2D } from '@/composables/useCanvas2D'
 import { useCanvasColors } from '@/composables/useTheme'
 import { gaussian, mulberry32 } from '@/lib/random'
-import { assign, bestOf, initPlusPlus, initRandom, makeData, update, type Dataset } from '@/physics/kmeans'
+import { assign, initPlusPlus, initRandom, lloyd, makeData, update, type Dataset } from '@/physics/kmeans'
 import { kmeansSpecs, type Init } from './params'
 import { experiments } from './experiments'
 
@@ -42,9 +42,26 @@ const history = ref<number[]>([])
 const tally = ref({ starts: 0, best: 0 })
 const bestInertia = ref(NaN)
 
+// The best of 20 k-means++ runs, the same as bestOf(pts, k, 20, 7): the first run at once, the rest in
+// slices of about 12 ms, since all 20 together froze the page for a second on a slow phone.
+let bestTimer: ReturnType<typeof setTimeout> | undefined
 function computeBest() {
-  bestInertia.value = bestOf(pts, p.k, 20, 7).inertia
+  clearTimeout(bestTimer)
+  const rnd = mulberry32(7)
+  const data = pts
+  const k = p.k
+  let best = lloyd(data, initPlusPlus(data, k, rnd)).inertia
+  let done = 1
+  bestInertia.value = best
+  const slice = () => {
+    const t0 = performance.now()
+    for (; done < 20 && performance.now() - t0 < 12; done++) best = Math.min(best, lloyd(data, initPlusPlus(data, k, rnd)).inertia)
+    bestInertia.value = best
+    if (done < 20) bestTimer = setTimeout(slice, 0)
+  }
+  bestTimer = setTimeout(slice, 0)
 }
+onBeforeUnmount(() => clearTimeout(bestTimer))
 
 function freshStart() {
   centres = p.init === 'plusplus' ? initPlusPlus(pts, p.k, rnd) : initRandom(pts, p.k, rnd)
