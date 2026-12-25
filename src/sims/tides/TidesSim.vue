@@ -132,6 +132,7 @@ function drawEarth() {
     c.arc(mx, my, 11, 0, 2 * Math.PI)
     c.fill()
     c.fillStyle = col.muted
+    c.globalAlpha = useMoon ? 1 : 0.85
     c.fillText('Moon', mx, my - 16)
     c.globalAlpha = 1
   }
@@ -148,6 +149,8 @@ function drawEarth() {
   c.fill()
   // Gold for the disc; the label in a darker gold on the light theme, where pale gold is hard to read.
   if (!col.dark) c.fillStyle = '#9a6a00'
+  // A body left out of the tides is drawn faint, but its name stays readable.
+  c.globalAlpha = useSun ? 1 : 0.85
   c.fillText('Sun', sx, sy + 22)
   c.globalAlpha = 1
   c.fillStyle = col.muted
