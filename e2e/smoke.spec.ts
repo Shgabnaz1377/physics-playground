@@ -1231,34 +1231,23 @@ test('buffon: thousands of needles put π within its error bar', async ({ page }
 })
 
 test('a simulation stops asking for frames once you leave it', async ({ page }) => {
-  await page.addInitScript(() => {
-    const w = window as unknown as { frames_: number }
-    w.frames_ = 0
-    const raf = window.requestAnimationFrame.bind(window)
-    window.requestAnimationFrame = (cb) => {
-      w.frames_++
-      return raf(cb)
-    }
+  // Page scripts as strings: this file is type-checked without the DOM library.
+  await page.addInitScript({
+    content: `window.frames_ = 0
+      const raf = window.requestAnimationFrame.bind(window)
+      window.requestAnimationFrame = (cb) => { window.frames_++; return raf(cb) }`,
   })
   const go = (url: string) =>
-    page.evaluate((u) => {
-      history.pushState({}, '', u)
-      dispatchEvent(new PopStateEvent('popstate'))
-    }, url)
+    page.evaluate(`history.pushState({}, '', ${JSON.stringify(url)}); dispatchEvent(new PopStateEvent('popstate'))`)
   const perSecond = () =>
-    page.evaluate(
-      () =>
-        new Promise<number>((resolve) => {
-          const w = window as unknown as { frames_: number }
-          const start = w.frames_
-          setTimeout(() => resolve(w.frames_ - start), 1000)
-        }),
+    page.evaluate<number>(
+      `new Promise((resolve) => { const start = window.frames_; setTimeout(() => resolve(window.frames_ - start), 1000) })`,
     )
   await page.goto('/')
   await expect(page.locator('a[href="/sim/mandelbrot"]').first()).toBeVisible()
   await page.waitForTimeout(500)
   const gallery = await perSecond()
-  // The Mandelbrot set renders progressively, a slice per frame; leave it half drawn, by way of another simulation.
+  // The Mandelbrot view draws every frame while it runs; leave it, by way of another simulation.
   await go('/sim/mandelbrot')
   await expect(page.locator('canvas.main')).toBeVisible()
   await page.waitForTimeout(300)
