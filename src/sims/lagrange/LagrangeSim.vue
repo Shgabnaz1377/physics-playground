@@ -140,12 +140,14 @@ let bgKey = ''
 let view = { s: 1, cx: 0, cy: 0 }
 
 function background(w: number, h: number) {
-  const key = `${p.logMu},${w},${h}`
+  // At the screen's own resolution, so that each frame copies it pixel for pixel instead of scaling it.
+  const dpr = size.dpr
+  const key = `${p.logMu},${w},${h},${dpr},${colors.value.dark}`
   if (key === bgKey) return
   bgKey = key
-  const k = 1
-  const W = Math.ceil(w / k)
-  const H = Math.ceil(h / k)
+  const k = 1 / dpr
+  const W = Math.round(w * dpr)
+  const H = Math.round(h * dpr)
   bg.width = W
   bg.height = H
   const g = bg.getContext('2d')!
@@ -211,8 +213,10 @@ function draw() {
     c.fillRect(0, 0, w, h)
   } else {
     background(w, h)
-    c.imageSmoothingEnabled = true
-    c.drawImage(bg, 0, 0, w, h)
+    c.save()
+    c.setTransform(1, 0, 0, 1, 0, 0)
+    c.drawImage(bg, 0, 0)
+    c.restore()
   }
   const m = mu.value
   // The planet's orbit.

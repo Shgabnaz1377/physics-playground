@@ -148,6 +148,10 @@ function renderRegions(
   const g = vor.getContext('2d')!
   const img = g.createImageData(cols, rows)
   const tint = dark ? TINT_DARK : TINT_LIGHT
+  // Plain numbers for the inner loop: no reactive reads per pixel.
+  const k = p.k
+  const ccx = Float64Array.from({ length: k }, (_, j) => cx(j))
+  const ccy = Float64Array.from({ length: k }, (_, j) => cy(j))
   for (let yy = 0; yy < rows; yy++)
     for (let xx = 0; xx < cols; xx++) {
       const wx = ((xx + 0.5) / cols) * w
@@ -156,8 +160,8 @@ function renderRegions(
       const y = -(wy - h / 2) / s
       let best = 0
       let bd = Infinity
-      for (let j = 0; j < p.k; j++) {
-        const d = (x - cx(j)) ** 2 + (y - cy(j)) ** 2
+      for (let j = 0; j < k; j++) {
+        const d = (x - ccx[j]!) ** 2 + (y - ccy[j]!) ** 2
         if (d < bd) {
           bd = d
           best = j
@@ -200,9 +204,14 @@ function draw() {
   const l = col.dark ? 62 : 42
   const n = pts.length / 2
   const r = n > 1500 ? 1.2 : 1.8
-  for (let i = 0; i < n; i++) {
-    c.fillStyle = hue(labels[i]!, l)
-    c.fillRect(X(pts[2 * i]!) - r, Y(pts[2 * i + 1]!) - r, 2 * r, 2 * r)
+  // One path and one colour per cluster, rather than a colour string per point.
+  let groups = p.k
+  for (let i = 0; i < n; i++) groups = Math.max(groups, labels[i]! + 1)
+  for (let j = 0; j < groups; j++) {
+    c.beginPath()
+    for (let i = 0; i < n; i++) if (labels[i] === j) c.rect(X(pts[2 * i]!) - r, Y(pts[2 * i + 1]!) - r, 2 * r, 2 * r)
+    c.fillStyle = hue(j, l)
+    c.fill()
   }
   // Centre trails and markers.
   for (let j = 0; j < p.k; j++) {
