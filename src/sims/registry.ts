@@ -304,6 +304,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./top/TopSim.vue'),
     thumb: () => import('./top/thumb'),
   },
+  'transmission-line': {
+    load: () => import('./tline/TLineSim.vue'),
+    thumb: () => import('./tline/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

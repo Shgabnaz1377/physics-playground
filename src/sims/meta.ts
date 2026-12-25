@@ -520,6 +520,13 @@ export const simMeta: SimMeta[] = [
     topics: ['gyroscope', 'precession', 'angular momentum'],
     area: 'Mechanics & chaos',
   },
+  {
+    slug: 'transmission-line',
+    title: 'Transmission lines: echoes on a cable',
+    tagline: 'Pulses, steps and sine waves on a cable reflect from every change of impedance: Γ = (R − Z)/(R + Z), standing waves and the echoes of a switched-on battery.',
+    topics: ['impedance', 'reflection', 'standing waves'],
+    area: 'Electricity & magnetism',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

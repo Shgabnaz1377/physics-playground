@@ -386,4 +386,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'rolling', why: 'Rotation and moments of inertia on a slope.' },
     { slug: 'coriolis', why: 'Another sideways swerve that comes from rotation.' },
   ],
+  'transmission-line': [
+    { slug: 'rlc', why: 'The same circuits when the wires are short enough to ignore travel time.' },
+    { slug: 'em-waves', why: 'Electromagnetic waves in free space instead of along a cable.' },
+    { slug: 'wave', why: 'Waves on a string reflecting from fixed and free ends.' },
+  ],
 }

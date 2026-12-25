@@ -68,6 +68,7 @@ const PAGES = [
   '/sim/fermions-bosons',
   '/sim/stern-gerlach',
   '/sim/top',
+  '/sim/transmission-line',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

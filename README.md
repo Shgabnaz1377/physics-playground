@@ -90,6 +90,7 @@ All images and animations in this README were captured from the running app by
 | 70 | [Fermions and bosons: how identical particles share energy](#70-fermions-and-bosons-how-identical-particles-share-energy) | Particles hop between equally spaced levels by Metropolis moves; the averaged occupation settles onto the Fermi–Dirac, Bose–Einstein or Boltzmann law with its chemical potential | sampled occupations against the exact fixed-N answer, Pauli exclusion, energy bookkeeping, the fitted μ, the high-temperature agreement of all three laws |
 | 71 | [Stern–Gerlach: measuring a spin](#71-sterngerlach-measuring-a-spin) | Spin-½ atoms fly through up to three turned magnets; each passes spin-up along its axis and stops the rest, with live tallies against theory | the half-angle rule cos²(Δθ/2), collapse after each measurement, z–x–z bringing spin-down back, many small turns carrying the spin round, simulated proportions |
 | 72 | [The spinning top: precession and nutation](#72-the-spinning-top-precession-and-nutation) | A heavy symmetric top precesses and nods; the tip's path in 3D and from above, between the turning-point tilts, as cusps, waves or loops | energy conservation, the nodding range against the effective-potential turning points, cusps when released at rest, the gyroscope formula M g l / I₃ω, the sleeping-top condition |
+| 73 | [Transmission lines: echoes on a cable](#73-transmission-lines-echoes-on-a-cable) | Pulses, steps and sine waves on a two-section cable, drawn as forward and backward waves, reflecting at the generator, the join and the load | Γ = (R − Z)/(R + Z), a pulse keeping its shape and returning by Γ, the split at a join with power conserved, the settled resistor divider, the standing-wave ratio |
 
 ### 1. Wave interference
 
@@ -1143,6 +1144,21 @@ precession rate now and on average, and whether the spin is fast enough to sleep
 
 ![A top released at rest, its tip drawing cusps between two tilts](docs/media/top.png)
 
+### 73. Transmission lines: echoes on a cable
+
+<img src="docs/media/transmission-line.gif" alt="A pulse running along a two-section cable and reflecting from the join and the open end" width="320" align="right" />
+
+A lossless cable in two sections, 50 Ω and a chosen impedance, fed by a generator with its own
+resistance and ended by a resistor, an open end or a short. The line is stepped exactly as a forward
+and a backward wave moving one cell per step, scattering at every change of impedance by
+Γ = (R − Z)/(R + Z). Pulses come back upright from an open end and inverted from a short; a matched
+load swallows them. A sine wave builds a standing wave in the ratio VSWR, and a switched-on battery
+climbs in stairs to the plain resistor divider.
+
+<br clear="right" />
+
+![A sine wave on a mismatched cable: forward and backward waves and the standing-wave envelope](docs/media/transmission-line.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1251,6 +1267,7 @@ src/
     quantumstats.ts   fermions, bosons and classical particles on a ladder: Metropolis, exact occupations, μ
     sterngerlach.ts   spin-½ states along an axis, measurement and collapse, chained exit fractions
     top.ts            heavy symmetric top: Euler angles, conserved momenta, turning points, gyroscope rate
+    tline.ts          lossless transmission line as travelling waves: reflections at ends and joins, VSWR
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1295,7 +1312,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **538 unit tests** in 81 files (`tests/`), covering the numerical cores and the shared libraries.
+- **544 unit tests** in 82 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1517,7 +1534,8 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 - **Fermions and bosons** (`quantumstats.test.ts`): the ground states, N and energy kept by every move, no doubled-up fermions, sampled occupations against the exact canonical recursion for all three kinds, bosonic crowding, and the fitted chemical potential.
 - **Stern–Gerlach** (`sterngerlach.test.ts`): the half-angle rule, collapse after a measurement, the z–x–z sequence, the many-small-turns limit against its closed form, and simulated atoms in the predicted proportions.
 - **Spinning top** (`top.test.ts`): energy kept through precession and nutation, the nodding range against the turning points for three releases, cusps with no backward motion when released at rest, the gyroscope formula for a fast top, and the sleeping-top condition.
-- **380 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **Transmission lines** (`tline.test.ts`): Γ for open, short, matched and resistive ends, a pulse returning by Γ and absorbed by a matched source, the split at a join with power conserved, a step settling to the resistor divider in voltage and current, and the standing-wave ratio of a sine.
+- **385 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

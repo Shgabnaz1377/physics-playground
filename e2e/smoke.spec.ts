@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach', 'top']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach', 'top', 'transmission-line']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -1161,4 +1161,18 @@ test('top: a fast top precesses at about M g l / I₃ω and nods between its tur
   await expect(readouts).toContainText(/average 0\.2[5-9]/, { timeout: 10000 })
   await page.goto('/sim/top?spin=15')
   await expect(readouts).toContainText('too slow to stand upright (needs 17.9 rad/s)')
+})
+
+test('transmission-line: echoes by Γ, and a switched-on battery settles at the divider', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/transmission-line?source=pulse&load=open&Z2=50&Rs=50')
+  await expect(readouts).toContainText('Γ at the load 1.000')
+  await expect(readouts).toContainText('at the join 0')
+  await expect(readouts).toContainText('at the generator 0')
+  await page.goto('/sim/transmission-line?source=sine&load=resistor&RL=150&Z2=50')
+  await expect(readouts).toContainText('Γ at the load 0.500')
+  await expect(readouts).toContainText('VSWR on the second section 3.00')
+  await page.goto('/sim/transmission-line?source=step&Rs=10&load=resistor&RL=200&Z2=50&speed=8')
+  await expect(readouts).toContainText('settles to 0.952 V')
+  await expect(readouts).toContainText('load now 0.952 V', { timeout: 15000 })
 })
