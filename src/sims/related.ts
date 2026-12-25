@@ -376,4 +376,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'blackbody', why: 'Photons are bosons: Planck\'s law is Bose–Einstein with μ = 0.' },
     { slug: 'bands', why: 'Electrons filling bands up to the Fermi level in a crystal.' },
   ],
+  'stern-gerlach': [
+    { slug: 'spin', why: 'The same spins on the Bloch sphere, turned by pulses instead of measured.' },
+    { slug: 'bell', why: 'Two entangled spins measured at different angles.' },
+    { slug: 'polarisation', why: 'Polarisers in a row do the same with photons, at the full angle.' },
+  ],
 }

@@ -506,6 +506,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Fermi–Dirac', 'Bose–Einstein', 'Pauli exclusion'],
     area: 'Statistical physics',
   },
+  {
+    slug: 'stern-gerlach',
+    title: 'Stern–Gerlach: measuring a spin',
+    tagline: 'Atoms through a row of turned magnets: each answers only up or down, cos² of half the angle decides, and a new question erases the last answer.',
+    topics: ['spin', 'quantum measurement', 'probability'],
+    area: 'Quantum',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

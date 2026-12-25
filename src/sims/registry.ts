@@ -296,6 +296,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./quantumstats/QuantumStatsSim.vue'),
     thumb: () => import('./quantumstats/thumb'),
   },
+  'stern-gerlach': {
+    load: () => import('./sterngerlach/SternGerlachSim.vue'),
+    thumb: () => import('./sterngerlach/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

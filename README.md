@@ -88,6 +88,7 @@ All images and animations in this README were captured from the running app by
 | 68 | [Atomic spectra: the lines of hydrogen](#68-atomic-spectra-the-lines-of-hydrogen) | Excited atoms cascade down Bohr's energy levels and each jump adds a line to a growing spectrum, for hydrogen, deuterium and one-electron helium and lithium ions | Rydberg's formula with the recoil-corrected constant, the measured hydrogen lines, the 13.6 eV ground state, Z² scaling and the 0.18 nm deuterium shift |
 | 69 | [Compton scattering: light bouncing off electrons](#69-compton-scattering-light-bouncing-off-electrons) | Photons scatter off a free electron at Klein–Nishina angles; the counted pattern settles on the curve while the electron and photon energy spectra build up to the Compton edge | the wavelength shift λ_C(1 − cos θ), momentum conservation, the 477 keV edge of caesium-137, the Thomson limit, σ = 0.256 b at 662 keV, the sampled angles |
 | 70 | [Fermions and bosons: how identical particles share energy](#70-fermions-and-bosons-how-identical-particles-share-energy) | Particles hop between equally spaced levels by Metropolis moves; the averaged occupation settles onto the Fermi–Dirac, Bose–Einstein or Boltzmann law with its chemical potential | sampled occupations against the exact fixed-N answer, Pauli exclusion, energy bookkeeping, the fitted μ, the high-temperature agreement of all three laws |
+| 71 | [Stern–Gerlach: measuring a spin](#71-sterngerlach-measuring-a-spin) | Spin-½ atoms fly through up to three turned magnets; each passes spin-up along its axis and stops the rest, with live tallies against theory | the half-angle rule cos²(Δθ/2), collapse after each measurement, z–x–z bringing spin-down back, many small turns carrying the spin round, simulated proportions |
 
 ### 1. Wave interference
 
@@ -1111,6 +1112,21 @@ curves; the tests compare them with the exact fixed-N answer.
 
 ![Fermions filling a Fermi sea, with the averaged occupation against the Fermi–Dirac law](docs/media/fermions-bosons.png)
 
+### 71. Stern–Gerlach: measuring a spin
+
+<img src="docs/media/stern-gerlach.gif" alt="A beam of atoms through three magnets, each sending some atoms down a side beam to a stopper" width="320" align="right" />
+
+Atoms from an unpolarised oven pass up to three Stern–Gerlach magnets, each turned by its own
+angle. A magnet passes the atoms it finds spin-up along its axis and turns the rest aside to a
+stopper; tallies at each stopper and at the end compare with cos²(Δθ/2) chained along the row.
+z then z stops nothing at the second magnet, z then x then z brings spin-down atoms back, and z then
+−z passes none until a magnet in between is turned halfway. Every atom is counted the same time after
+leaving the oven, so atoms still in flight do not bias the far tallies.
+
+<br clear="right" />
+
+![Atoms through magnets at 0°, 90° and 0°, with tallies near a half, a quarter and two eighths](docs/media/stern-gerlach.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1217,6 +1233,7 @@ src/
     spectra.ts        hydrogen-like levels, Rydberg wavelengths, series limits, random cascades
     compton.ts        Compton shift, Klein–Nishina cross-sections, electron recoil, angle sampling
     quantumstats.ts   fermions, bosons and classical particles on a ladder: Metropolis, exact occupations, μ
+    sterngerlach.ts   spin-½ states along an axis, measurement and collapse, chained exit fractions
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1261,7 +1278,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **526 unit tests** in 79 files (`tests/`), covering the numerical cores and the shared libraries.
+- **532 unit tests** in 80 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1481,7 +1498,8 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 - **Atomic spectra** (`spectra.test.ts`): the measured hydrogen lines (H-α 656.47 nm, Lyman-α 121.57 nm, Balmer limit 364.7 nm), photon energies equal to level differences, Z² scaling, the deuterium shift, and cascades that only step down.
 - **Compton scattering** (`compton.test.ts`): the wavelength shift at every energy, momentum conservation with the recoiling electron, the 477 keV Compton edge of caesium-137, the Thomson limit and σ = 0.256 b at 662 keV against the integral of dσ/dΩ, and angles sampled with the Klein–Nishina odds.
 - **Fermions and bosons** (`quantumstats.test.ts`): the ground states, N and energy kept by every move, no doubled-up fermions, sampled occupations against the exact canonical recursion for all three kinds, bosonic crowding, and the fitted chemical potential.
-- **370 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **Stern–Gerlach** (`sterngerlach.test.ts`): the half-angle rule, collapse after a measurement, the z–x–z sequence, the many-small-turns limit against its closed form, and simulated atoms in the predicted proportions.
+- **375 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -228,7 +228,7 @@ test('gallery filters by subject and search, and keeps the filter in the URL', a
 
   await page.getByRole('button', { name: /^Quantum/ }).click()
   await expect(page).toHaveURL(/area=Quantum/)
-  await expect(cards).toHaveCount(12)
+  await expect(cards).toHaveCount(13)
   await expect(cards.first()).toContainText('tunnelling')
 
   await page.getByRole('button', { name: /^All/ }).click()
@@ -1139,4 +1139,15 @@ test('fermions-bosons: a cold Fermi sea fills one to a level, and bosons crowd t
   await expect(readouts).toContainText('(law 27.40)')
   // Most of the 30 bosons sit in the lowest level, against about 1 in 3 for classical particles.
   await expect.poll(async () => Number((await readouts.textContent())?.match(/lowest level (\d+\.\d+)/)?.[1]), { timeout: 10000 }).toBeGreaterThan(20)
+})
+
+test('stern-gerlach: z, x, z passes an eighth, and z then −z passes nothing', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/stern-gerlach?magnets=3&a1=0&a2=90&a3=0&rate=400')
+  await expect(readouts).toContainText('(theory 12.5%)')
+  await expect(readouts).toContainText('(cos² of half its turn: 50.0%)')
+  await expect.poll(async () => Number((await readouts.textContent())?.match(/atoms (\d+)/)?.[1]), { timeout: 10000 }).toBeGreaterThan(100)
+  await page.goto('/sim/stern-gerlach?magnets=2&a1=0&a2=180&rate=400')
+  await expect(readouts).toContainText('(theory 0.0%)')
+  await expect(page.getByLabel("Third magnet's axis")).toHaveCount(0)
 })
