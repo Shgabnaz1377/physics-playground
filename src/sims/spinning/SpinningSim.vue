@@ -168,9 +168,10 @@ function draw() {
   // ---- The angular momentum seen from the body: it moves on a sphere (|L| fixed) along the
   // energy ellipsoid. These paths are polhodes.
   const S = L.sph
-  const R = Math.min(S.w, S.h) * 0.36
+  // Below the title, with room for the axis numbers.
+  const R = Math.min(S.w, S.h - 28) * 0.36
   const sx = S.x + S.w / 2
-  const sy = S.y + S.h / 2 + 8
+  const sy = S.y + S.h / 2 + 10
   c.strokeStyle = col.grid
   c.lineWidth = 1
   c.beginPath()

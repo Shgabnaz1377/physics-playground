@@ -113,15 +113,20 @@ function draw() {
   }
 
   c.setLineDash([4, 4])
-  for (const r of props.refLines) {
-    const y = Y(tf(r.y))
+  // Labels sit above their line; one too close to the label before it goes below its line instead.
+  let lastLabel = -Infinity
+  const refs = props.refLines.map((r) => ({ ...r, sy: Y(tf(r.y)) })).sort((a, b) => a.sy - b.sy)
+  for (const r of refs) {
+    const y = r.sy
     c.strokeStyle = col.muted
     c.beginPath()
     c.moveTo(padL, y)
     c.lineTo(w - padR, y)
     c.stroke()
     c.textAlign = 'right'
-    c.fillText(r.label, w - padR - 2, y - 8)
+    const ly = Math.abs(y - 8 - lastLabel) < 13 ? y + 8 : y - 8
+    c.fillText(r.label, w - padR - 2, ly)
+    lastLabel = ly
   }
   c.setLineDash([])
 

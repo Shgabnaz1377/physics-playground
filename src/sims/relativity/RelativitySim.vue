@@ -171,6 +171,7 @@ const picks = ref<Event[]>(p.scene === 'free' ? [[1, -1.5], [2, 1.5]] : [])
 let shown = p.frame
 let now = 0
 let view = { cx: 0, cy: 5, s: 30 }
+let fitted = false
 
 function step(dt: number) {
   shown += (p.frame - shown) * Math.min(1, dt * 6)
@@ -215,8 +216,9 @@ function fit(sc: Scene, w: number, h: number) {
   // Room above and below for the axis titles and the labels of events at the edges.
   const s = Math.min((h - 64) / (th - tl + 1e-9), (w - 80) / (xh - xl + 1e-9), 90)
   const target = { cx: (xl + xh) / 2, cy: (tl + th) / 2, s }
-  // Ease the view so that a change of frame glides rather than jumps.
-  const k = 0.2
+  // Ease the view so that a change of frame glides rather than jumps; the first view is placed at once.
+  const k = fitted ? 0.2 : 1
+  fitted = true
   view = {
     cx: view.cx + (target.cx - view.cx) * k,
     cy: view.cy + (target.cy - view.cy) * k,
