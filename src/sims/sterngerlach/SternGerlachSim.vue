@@ -183,7 +183,8 @@ function tally(c: CanvasRenderingContext2D, x: number, y: number, k: number, nar
   c.fillStyle = colors.value.fg
   c.font = '600 12px system-ui, sans-serif'
   c.textAlign = 'center'
-  c.fillText(`${share.toFixed(1)}%`, x, y)
+  // Nothing is counted until the first atoms have flown the whole beam line.
+  c.fillText(total.value ? `${share.toFixed(1)}%` : '…', x, y)
   c.fillStyle = colors.value.muted
   c.font = '11px system-ui, sans-serif'
   c.fillText(narrow ? `${(100 * theory.value[k]!).toFixed(1)}` : `theory ${(100 * theory.value[k]!).toFixed(1)}%`, x, y + 14)
@@ -225,8 +226,8 @@ const reachLast = computed(() => {
 
     <template #readouts>
       <span>atoms <b>{{ total }}</b></span>
-      <span>through all <b>{{ throughShare.toFixed(1) }}%</b> (theory {{ (100 * theory[count]!).toFixed(1) }}%)</span>
-      <span v-if="count > 1">last magnet passes <b>{{ reachLast.toFixed(1) }}%</b> of what reaches it (cos² of half its turn: {{ (100 * Math.cos(((anglesDeg[count - 1]! - anglesDeg[count - 2]!) * Math.PI) / 360) ** 2).toFixed(1) }}%)</span>
+      <span>through all <b>{{ total ? `${throughShare.toFixed(1)}%` : '…' }}</b> (theory {{ (100 * theory[count]!).toFixed(1) }}%)</span>
+      <span v-if="count > 1">last magnet passes <b>{{ total ? `${reachLast.toFixed(1)}%` : '…' }}</b> of what reaches it (cos² of half its turn: {{ (100 * Math.cos(((anglesDeg[count - 1]! - anglesDeg[count - 2]!) * Math.PI) / 360) ** 2).toFixed(1) }}%)</span>
     </template>
 
     <template #controls>
