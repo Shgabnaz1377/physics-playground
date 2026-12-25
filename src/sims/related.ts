@@ -381,4 +381,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'bell', why: 'Two entangled spins measured at different angles.' },
     { slug: 'polarisation', why: 'Polarisers in a row do the same with photons, at the full angle.' },
   ],
+  'top': [
+    { slug: 'spinning', why: 'The same rigid-body physics with no gravity: flips instead of precession.' },
+    { slug: 'rolling', why: 'Rotation and moments of inertia on a slope.' },
+    { slug: 'coriolis', why: 'Another sideways swerve that comes from rotation.' },
+  ],
 }

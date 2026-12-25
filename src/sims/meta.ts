@@ -513,6 +513,13 @@ export const simMeta: SimMeta[] = [
     topics: ['spin', 'quantum measurement', 'probability'],
     area: 'Quantum',
   },
+  {
+    slug: 'top',
+    title: 'The spinning top: precession and nutation',
+    tagline: 'A heavy top leans without falling: the axis precesses at M g l / I₃ω and nods between two tilts, tracing cusps, waves or loops.',
+    topics: ['gyroscope', 'precession', 'angular momentum'],
+    area: 'Mechanics & chaos',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

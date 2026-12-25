@@ -89,6 +89,7 @@ All images and animations in this README were captured from the running app by
 | 69 | [Compton scattering: light bouncing off electrons](#69-compton-scattering-light-bouncing-off-electrons) | Photons scatter off a free electron at Klein–Nishina angles; the counted pattern settles on the curve while the electron and photon energy spectra build up to the Compton edge | the wavelength shift λ_C(1 − cos θ), momentum conservation, the 477 keV edge of caesium-137, the Thomson limit, σ = 0.256 b at 662 keV, the sampled angles |
 | 70 | [Fermions and bosons: how identical particles share energy](#70-fermions-and-bosons-how-identical-particles-share-energy) | Particles hop between equally spaced levels by Metropolis moves; the averaged occupation settles onto the Fermi–Dirac, Bose–Einstein or Boltzmann law with its chemical potential | sampled occupations against the exact fixed-N answer, Pauli exclusion, energy bookkeeping, the fitted μ, the high-temperature agreement of all three laws |
 | 71 | [Stern–Gerlach: measuring a spin](#71-sterngerlach-measuring-a-spin) | Spin-½ atoms fly through up to three turned magnets; each passes spin-up along its axis and stops the rest, with live tallies against theory | the half-angle rule cos²(Δθ/2), collapse after each measurement, z–x–z bringing spin-down back, many small turns carrying the spin round, simulated proportions |
+| 72 | [The spinning top: precession and nutation](#72-the-spinning-top-precession-and-nutation) | A heavy symmetric top precesses and nods; the tip's path in 3D and from above, between the turning-point tilts, as cusps, waves or loops | energy conservation, the nodding range against the effective-potential turning points, cusps when released at rest, the gyroscope formula M g l / I₃ω, the sleeping-top condition |
 
 ### 1. Wave interference
 
@@ -1127,6 +1128,21 @@ leaving the oven, so atoms still in flight do not bias the far tallies.
 
 ![Atoms through magnets at 0°, 90° and 0°, with tallies near a half, a quarter and two eighths](docs/media/stern-gerlach.png)
 
+### 72. The spinning top: precession and nutation
+
+<img src="docs/media/top.gif" alt="A tilted spinning top whose tip traces loops round a circle, shown in 3D and from above" width="320" align="right" />
+
+A heavy symmetric top on a fixed point, with Euler's angles and the two conserved angular momenta
+p_φ and p₃ reducing the motion to one equation for the tilt, integrated with Runge–Kutta. The axis
+precesses, close to the gyroscope formula M g l / I₃ω for a fast top, and nods between the two tilts
+where the energy meets the effective potential, drawn dashed in the view from above. Released at rest
+the tip draws cusps, pushed along it draws waves, pushed backwards loops. Readouts give the tilt, the
+precession rate now and on average, and whether the spin is fast enough to sleep upright.
+
+<br clear="right" />
+
+![A top released at rest, its tip drawing cusps between two tilts](docs/media/top.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1234,6 +1250,7 @@ src/
     compton.ts        Compton shift, Klein–Nishina cross-sections, electron recoil, angle sampling
     quantumstats.ts   fermions, bosons and classical particles on a ladder: Metropolis, exact occupations, μ
     sterngerlach.ts   spin-½ states along an axis, measurement and collapse, chained exit fractions
+    top.ts            heavy symmetric top: Euler angles, conserved momenta, turning points, gyroscope rate
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1278,7 +1295,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **532 unit tests** in 80 files (`tests/`), covering the numerical cores and the shared libraries.
+- **538 unit tests** in 81 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1499,7 +1516,8 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 - **Compton scattering** (`compton.test.ts`): the wavelength shift at every energy, momentum conservation with the recoiling electron, the 477 keV Compton edge of caesium-137, the Thomson limit and σ = 0.256 b at 662 keV against the integral of dσ/dΩ, and angles sampled with the Klein–Nishina odds.
 - **Fermions and bosons** (`quantumstats.test.ts`): the ground states, N and energy kept by every move, no doubled-up fermions, sampled occupations against the exact canonical recursion for all three kinds, bosonic crowding, and the fitted chemical potential.
 - **Stern–Gerlach** (`sterngerlach.test.ts`): the half-angle rule, collapse after a measurement, the z–x–z sequence, the many-small-turns limit against its closed form, and simulated atoms in the predicted proportions.
-- **375 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **Spinning top** (`top.test.ts`): energy kept through precession and nutation, the nodding range against the turning points for three releases, cusps with no backward motion when released at rest, the gyroscope formula for a fast top, and the sleeping-top condition.
+- **380 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

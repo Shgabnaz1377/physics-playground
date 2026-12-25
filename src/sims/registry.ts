@@ -300,6 +300,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./sterngerlach/SternGerlachSim.vue'),
     thumb: () => import('./sterngerlach/thumb'),
   },
+  'top': {
+    load: () => import('./top/TopSim.vue'),
+    thumb: () => import('./top/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */
