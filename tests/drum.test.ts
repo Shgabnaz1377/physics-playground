@@ -86,3 +86,11 @@ describe('tabulated drum basis', () => {
     for (let k = 0; k < fast.length; k++) expect(fast[k]).toBeCloseTo(slow[k]!, 4)
   })
 })
+
+describe('besselJFast', () => {
+  it('agrees with the integral form', async () => {
+    const { besselJ, besselJFast } = await import('../src/physics/drum')
+    for (const m of [0, 1, 2, 5, 6])
+      for (const x of [0, 0.01, 0.7, 2.4048, 5, 11.3, 22.5, 30]) expect(besselJFast(m, x)).toBeCloseTo(besselJ(m, x), 9)
+  })
+})

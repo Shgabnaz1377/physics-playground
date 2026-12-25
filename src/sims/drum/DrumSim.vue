@@ -41,6 +41,7 @@ for (let j = 0; j < S; j++)
     pth[j * S + i] = Math.atan2(y, x)
   }
 const tab = basis.tabulate(pr, pth)
+const field = new Float32Array(S * S)
 const image = document.createElement('canvas')
 image.width = S
 image.height = S
@@ -105,14 +106,17 @@ function draw() {
   const N = S * S
   const active: number[] = []
   for (let k = 0; k < K; k++) if (Math.abs(coef[k]!) > 1e-4) active.push(k)
-  const field = new Float32Array(N)
+  // Mode by mode over the whole image: the table is mode-major, so this reads it in order.
+  field.fill(0)
+  for (const k of active) {
+    const a = coef[k]!
+    const off = k * N
+    for (let q = 0; q < N; q++) field[q] += a * tab[off + q]!
+  }
   let peak = 0
   for (let q = 0; q < N; q++) {
-    if (pr[q]! > 1) continue
-    let u = 0
-    for (const k of active) u += coef[k]! * tab[k * N + q]!
-    field[q] = u
-    peak = Math.max(peak, Math.abs(u))
+    const u = Math.abs(field[q]!)
+    if (u > peak) peak = u
   }
   // Colour range follows the motion: it jumps up to new peaks and relaxes slowly,
   // so a dying ring stays visible without the colours flickering every swing.
