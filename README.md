@@ -1211,6 +1211,7 @@ two thousand needles a second stay smooth.
   fetched network-first, so a new deploy shows up as soon as you are back online.
 - **Play, pause, reset, copy link, save image, full screen** on every page, with `Space`, `R` and `F` shortcuts
   that are ignored while you are typing in a control. Full screen keeps the parameter panel, for projectors.
+  Save image keeps every picture on the page together (a scene with its spectrum or plots), laid out as on screen.
 - **60 fps**: grid fields are written straight into `ImageData` through packed RGBA lookup tables, the
   animation loop only steps while running, paused pages cost nothing, and gallery thumbnails only animate
   while visible.
@@ -1571,7 +1572,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 - **Transmission lines** (`tline.test.ts`): Γ for open, short, matched and resistive ends, a pulse returning by Γ and absorbed by a matched source, the split at a join with power conserved, a step settling to the resistor divider in voltage and current, and the standing-wave ratio of a sine.
 - **Resistor grid** (`resistors.test.ts`): series and parallel by hand on a 2 × 2 grid, the endless-grid values on an 81 × 81 grid, current conservation at every node and power I²R on a randomly cut grid, resistance rising as resistors are cut, and an isolated contact.
 - **Buffon's needle** (`buffon.test.ts`): 2/π for a needle as long as the gap, the formula against the direct integral for short and long needles, crossings counted correctly, and the estimate of π within four of its standard errors.
-- **395 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **396 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

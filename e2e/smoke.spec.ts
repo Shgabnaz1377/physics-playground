@@ -144,6 +144,24 @@ test('Save image downloads a PNG of the simulation', async ({ page }) => {
   expect(file.suggestedFilename()).toBe('ising.png')
 })
 
+test('Save image keeps every picture of a simulation, laid out as on screen', async ({ page }) => {
+  await page.goto('/sim/spectra')
+  const main = (await page.locator('canvas.main').boundingBox())!
+  const strip = (await page.locator('canvas.strip').boundingBox())!
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Save image' }).click()
+  const file = await download
+  expect(file.suggestedFilename()).toBe('spectra.png')
+  const path = await file.path()
+  const { readFileSync } = await import('node:fs')
+  const png = readFileSync(path)
+  // Width and height from the PNG header.
+  const w = png.readUInt32BE(16)
+  const h = png.readUInt32BE(20)
+  const expected = (strip.y + strip.height - main.y) / main.width
+  expect(h / w).toBeCloseTo(expected, 2)
+})
+
 test('a Try this link loads its configuration, and Back restores the previous one', async ({ page }) => {
   await page.goto('/sim/ising')
   await page.getByRole('link', { name: 'Above Tc: disorder' }).click()
