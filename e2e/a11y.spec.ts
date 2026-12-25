@@ -70,6 +70,7 @@ const PAGES = [
   '/sim/top',
   '/sim/transmission-line',
   '/sim/resistor-grid',
+  '/sim/buffon',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

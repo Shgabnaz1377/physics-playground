@@ -396,4 +396,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'percolation', why: 'Random cuts and the threshold where paths across vanish.' },
     { slug: 'heat', why: 'Heat spreading obeys the same averaging rule.' },
   ],
+  'buffon': [
+    { slug: 'mcmc', why: 'Monte Carlo again, sampling from a distribution with a random walk.' },
+    { slug: 'random-walks', why: 'Errors that shrink like 1/√n, and why.' },
+    { slug: 'pi-blocks', why: 'Another way to find π: count collisions of two blocks.' },
+  ],
 }

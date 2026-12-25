@@ -534,6 +534,13 @@ export const simMeta: SimMeta[] = [
     topics: ['Kirchhoff', 'Laplace equation', 'percolation'],
     area: 'Electricity & magnetism',
   },
+  {
+    slug: 'buffon',
+    title: "Buffon's needle: measuring π by throwing needles",
+    tagline: 'Drop needles on a floor of lines: the share that cross is 2l/πd, so they measure π, with the slow 1/√n convergence of every Monte Carlo method.',
+    topics: ['Monte Carlo', 'geometric probability', 'π'],
+    area: 'Maths & ML',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

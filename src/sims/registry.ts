@@ -312,6 +312,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./resistors/ResistorSim.vue'),
     thumb: () => import('./resistors/thumb'),
   },
+  'buffon': {
+    load: () => import('./buffon/BuffonSim.vue'),
+    thumb: () => import('./buffon/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

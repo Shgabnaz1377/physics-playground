@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach', 'top', 'transmission-line', 'resistor-grid']
+const SIMS = ['wave', 'double-pendulum', 'ising', 'heat', 'lennard-jones', 'optimizers', 'fourier', 'quantum-tunnelling', 'orbits', 'lorenz', 'coupled-oscillators', 'random-walks', 'quantum-states', 'resonance', 'logistic-map', 'electric-fields', 'magnetic-fields', 'doppler', 'hydrogen', 'fluid-flow', 'relativity', 'synchronisation', 'percolation', 'diffraction', 'blackbody', 'optics', 'spinning', 'heat-engine', 'induction', 'em-waves', 'spin', 'neural-network', 'black-hole', 'sandpile', 'traffic', 'bands', 'mcmc', 'currents', 'drum', 'bell', 'projectile', 'kmeans', 'turing', 'epidemic', 'brachistochrone', 'polarisation', 'rainbow', 'mandelbrot', 'coriolis', 'vdw', 'thin-films', 'magnetic-pendulum', 'kapitza', 'rlc', 'chladni', 'rutherford', 'lagrange', 'pendulum-wave', 'photoelectric', 'pi-blocks', 'driven-pendulum', 'tides', 'decay', 'dla', 'sky', 'rolling', 'entropy', 'spectra', 'compton', 'fermions-bosons', 'stern-gerlach', 'top', 'transmission-line', 'resistor-grid', 'buffon']
 
 /** Collect console errors/warnings and uncaught exceptions for the lifetime of the page. */
 function watchConsole(page: Page): string[] {
@@ -1196,4 +1196,16 @@ test('resistor-grid: neighbours on a big grid are close to ½ Ω, and dragging B
   await expect(readouts).toContainText('B (35, 20)')
   await page.goto('/sim/resistor-grid?n=21&cut=0.6&seed=2&ax=2&ay=10&bx=18&by=10')
   await expect(readouts).toContainText('A and B are not connected')
+})
+
+test('buffon: thousands of needles put π within its error bar', async ({ page }) => {
+  const readouts = page.locator('.readouts')
+  await page.goto('/sim/buffon?length=1&rate=2000')
+  await expect(readouts).toContainText('(theory 63.7%)')
+  await expect.poll(async () => Number((await readouts.textContent())?.match(/needles (\d+)/)?.[1]), { timeout: 15000 }).toBeGreaterThan(5000)
+  const text = (await readouts.textContent()) ?? ''
+  const [, est, err] = text.match(/π ≈ ([\d.]+) ± ([\d.]+)/)!
+  expect(Math.abs(Number(est) - Math.PI)).toBeLessThan(5 * Number(err))
+  await page.goto('/sim/buffon?length=3')
+  await expect(readouts).toContainText('(theory 89.3%)')
 })
