@@ -136,7 +136,8 @@ function draw() {
   const n = Math.floor(now * src.f)
   for (let k = n; k >= 0; k--) {
     const te = k / src.f
-    const r = now - te
+    // floor(now·f)/f can land a rounding error after now: never a negative radius.
+    const r = Math.max(0, now - te)
     if (r > maxR) break
     c.globalAlpha = Math.max(0.25, 1 - r / (2 * HALF_X))
     c.beginPath()
