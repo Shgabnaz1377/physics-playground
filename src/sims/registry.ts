@@ -292,6 +292,10 @@ const loaders: Record<string, Pick<SimEntry, 'load' | 'thumb'>> = {
     load: () => import('./compton/ComptonSim.vue'),
     thumb: () => import('./compton/thumb'),
   },
+  'fermions-bosons': {
+    load: () => import('./quantumstats/QuantumStatsSim.vue'),
+    thumb: () => import('./quantumstats/thumb'),
+  },
 }
 
 /** Every simulation in the gallery, in display order. */

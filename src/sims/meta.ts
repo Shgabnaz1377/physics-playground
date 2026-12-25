@@ -499,6 +499,13 @@ export const simMeta: SimMeta[] = [
     topics: ['photons', 'relativity', 'scattering'],
     area: 'Quantum',
   },
+  {
+    slug: 'fermions-bosons',
+    title: 'Fermions and bosons: how identical particles share energy',
+    tagline: 'Particles hop between energy levels at random: fermions fill a Fermi sea, bosons pile into the ground state, classical particles slide down Boltzmann\'s slope.',
+    topics: ['Fermi–Dirac', 'Bose–Einstein', 'Pauli exclusion'],
+    area: 'Statistical physics',
+  },
 ]
 
 export const SITE_URL = 'https://physics-playground-shabnaz.vercel.app'

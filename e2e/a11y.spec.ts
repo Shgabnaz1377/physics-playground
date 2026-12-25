@@ -65,6 +65,7 @@ const PAGES = [
   '/sim/entropy',
   '/sim/spectra',
   '/sim/compton',
+  '/sim/fermions-bosons',
   '/sim/quantum-tunnelling?embed=1',
 ]
 

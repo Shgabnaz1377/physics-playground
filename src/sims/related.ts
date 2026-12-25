@@ -371,4 +371,9 @@ export const related: Record<string, Relation[]> = {
     { slug: 'relativity', why: 'The energy and momentum bookkeeping behind the shift.' },
     { slug: 'rutherford', why: 'Scattering again, this time alpha particles off nuclei.' },
   ],
+  'fermions-bosons': [
+    { slug: 'entropy', why: 'Counting arrangements again, for oscillators that can be told apart.' },
+    { slug: 'blackbody', why: 'Photons are bosons: Planck\'s law is Bose–Einstein with μ = 0.' },
+    { slug: 'bands', why: 'Electrons filling bands up to the Fermi level in a crystal.' },
+  ],
 }

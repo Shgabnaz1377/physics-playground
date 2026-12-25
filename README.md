@@ -87,6 +87,7 @@ All images and animations in this README were captured from the running app by
 | 67 | [Why heat flows from hot to cold](#67-why-heat-flows-from-hot-to-cold) | Two Einstein solids pass quanta at random; the split of the energy against the counted distribution, with temperatures, entropy and an insulating wall | Ω = C(q + N − 1, q) against Pascal's rule, the likeliest split at equal temperatures, 1/T = dS/dq, random swaps settling into the counted distribution |
 | 68 | [Atomic spectra: the lines of hydrogen](#68-atomic-spectra-the-lines-of-hydrogen) | Excited atoms cascade down Bohr's energy levels and each jump adds a line to a growing spectrum, for hydrogen, deuterium and one-electron helium and lithium ions | Rydberg's formula with the recoil-corrected constant, the measured hydrogen lines, the 13.6 eV ground state, Z² scaling and the 0.18 nm deuterium shift |
 | 69 | [Compton scattering: light bouncing off electrons](#69-compton-scattering-light-bouncing-off-electrons) | Photons scatter off a free electron at Klein–Nishina angles; the counted pattern settles on the curve while the electron and photon energy spectra build up to the Compton edge | the wavelength shift λ_C(1 − cos θ), momentum conservation, the 477 keV edge of caesium-137, the Thomson limit, σ = 0.256 b at 662 keV, the sampled angles |
+| 70 | [Fermions and bosons: how identical particles share energy](#70-fermions-and-bosons-how-identical-particles-share-energy) | Particles hop between equally spaced levels by Metropolis moves; the averaged occupation settles onto the Fermi–Dirac, Bose–Einstein or Boltzmann law with its chemical potential | sampled occupations against the exact fixed-N answer, Pauli exclusion, energy bookkeeping, the fitted μ, the high-temperature agreement of all three laws |
 
 ### 1. Wave interference
 
@@ -1094,6 +1095,22 @@ the classical Thomson way, as much back as forwards; MeV gamma rays mostly glanc
 
 ![Photons scattering off an electron at 662 keV, with the electron spectrum and its Compton edge](docs/media/compton.png)
 
+### 70. Fermions and bosons: how identical particles share energy
+
+<img src="docs/media/fermions-bosons.gif" alt="Particles on a ladder of energy levels hopping up and down, beside bars of the average occupation and a Fermi–Dirac curve" width="320" align="right" />
+
+A fixed number of particles share 24 equally spaced energy levels and swap heat at random by
+Metropolis moves over occupation patterns. Fermions are limited to one per level, bosons are not,
+and classical particles count every way of assigning them. The averaged occupation of each level
+settles onto the Fermi–Dirac, Bose–Einstein or Boltzmann law, drawn with its chemical potential μ:
+cold fermions fill a sharp Fermi sea, cold bosons crowd the lowest level, and hot sparse gases of all
+three agree. N is fixed, so with few particles the averages differ a little from the grand-canonical
+curves; the tests compare them with the exact fixed-N answer.
+
+<br clear="right" />
+
+![Fermions filling a Fermi sea, with the averaged occupation against the Fermi–Dirac law](docs/media/fermions-bosons.png)
+
 ## Features
 
 - **Shareable state.** Each simulation declares typed parameter specs (number with range and step,
@@ -1199,6 +1216,7 @@ src/
     einstein.ts       Einstein solids: counting arrangements, the split distribution, random swaps
     spectra.ts        hydrogen-like levels, Rydberg wavelengths, series limits, random cascades
     compton.ts        Compton shift, Klein–Nishina cross-sections, electron recoil, angle sampling
+    quantumstats.ts   fermions, bosons and classical particles on a ladder: Metropolis, exact occupations, μ
     rotating.ts       rotating frames: Coriolis and centrifugal terms, carousel throws, Foucault
     sandpile.ts       the abelian sandpile: toppling, avalanches, the identity and power-law fits
     thinfilm.ts       thin-film interference (Airy and Fresnel), CIE colour matching, soap film drainage
@@ -1243,7 +1261,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
 
 ## Testing
 
-- **520 unit tests** in 78 files (`tests/`), covering the numerical cores and the shared libraries.
+- **526 unit tests** in 79 files (`tests/`), covering the numerical cores and the shared libraries.
   Some highlights:
   - wave: stable at C = 0.70 and blows up at C = 0.75; the discrete leapfrog energy is conserved to
     1e-9; an eigenmode's frequency matches the analytic discrete dispersion relation to 1e-9.
@@ -1462,7 +1480,8 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     heat flows only when the solids touch.
 - **Atomic spectra** (`spectra.test.ts`): the measured hydrogen lines (H-α 656.47 nm, Lyman-α 121.57 nm, Balmer limit 364.7 nm), photon energies equal to level differences, Z² scaling, the deuterium shift, and cascades that only step down.
 - **Compton scattering** (`compton.test.ts`): the wavelength shift at every energy, momentum conservation with the recoiling electron, the 477 keV Compton edge of caesium-137, the Thomson limit and σ = 0.256 b at 662 keV against the integral of dσ/dΩ, and angles sampled with the Klein–Nishina odds.
-- **365 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **Fermions and bosons** (`quantumstats.test.ts`): the ground states, N and energy kept by every move, no doubled-up fermions, sampled occupations against the exact canonical recursion for all three kinds, bosonic crowding, and the fitted chemical potential.
+- **370 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery
