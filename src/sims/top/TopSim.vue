@@ -30,11 +30,13 @@ const { ctx, size } = useCanvas2D(canvas, () => invalidate())
 
 /** A toy top: 0.2 N m of gravitational torque at 90°, I₁ about the pivot, I₃ about its axis. */
 const par: TopParams = { I1: 0.01, I3: 0.005, mgl: 0.2 }
-const TRAIL = 1500
+const TRAIL = 1000
 const state = shallowRef<TopState>(createTop(par, (p.tilt * Math.PI) / 180, p.spin, p.push))
 let rk = makeIntegrator(par, state.value)
 let trail = new Float32Array(TRAIL * 3)
 let trailN = 0
+/** Samples recorded since the restart; sample k sits at k % TRAIL in the ring. */
+let recorded = 0
 let trailHead = 0
 let lastSample = 0
 const tick = ref(0)
@@ -47,6 +49,8 @@ function restart() {
   rk = makeIntegrator(par, s)
   trail = new Float32Array(TRAIL * 3)
   trailN = 0
+  recorded = 0
+  layerKey = ''
   trailHead = 0
   lastSample = 0
   E0 = energy(par, s)
@@ -69,21 +73,52 @@ function record() {
   trail[trailHead * 3 + 2] = z
   trailHead = (trailHead + 1) % TRAIL
   trailN = Math.min(TRAIL, trailN + 1)
+  recorded++
 }
 
 function step(dt: number) {
   const s = state.value
   const span = Math.min(dt, 0.05) * p.speed
   // Sample the trail finely enough to keep the cusps sharp.
-  const sub = Math.max(1, Math.ceil(span / 0.004))
+  const sub = Math.max(1, Math.ceil(span / 0.006))
   for (let i = 0; i < sub; i++) {
     advance(s, rk, span / sub)
-    if (s.t - lastSample >= 0.004) {
+    if (s.t - lastSample >= 0.006) {
       lastSample = s.t
       record()
     }
   }
   tick.value++
+}
+
+let layer: HTMLCanvasElement | null = null
+let layerKey = ''
+let layerUpTo = 0
+
+/** Stroke samples [from, to) of the tip's path, in the 3D view and in the view from above. */
+function strokeTrails(
+  c: CanvasRenderingContext2D,
+  from: number,
+  to: number,
+  colour: string,
+  proj: (x: number, y: number, z: number) => [number, number],
+  qx: number,
+  qy: number,
+  Q: number,
+) {
+  if (to - from < 2) return
+  c.strokeStyle = colour
+  c.lineWidth = 1.5
+  for (const view of [0, 1]) {
+    c.beginPath()
+    for (let k = from; k < to; k++) {
+      const j = (k % TRAIL) * 3
+      const [X, Y] = view === 0 ? proj(trail[j]!, trail[j + 1]!, trail[j + 2]!) : [qx + Q * trail[j]!, qy - Q * trail[j + 1]!]
+      if (k > from) c.lineTo(X, Y)
+      else c.moveTo(X, Y)
+    }
+    c.stroke()
+  }
 }
 
 /** View from a little above, turned so the precession is seen at an angle. */
@@ -122,17 +157,37 @@ function draw() {
     else c.moveTo(X, Y)
   }
   c.stroke()
-  // Trail of the tip.
-  c.strokeStyle = col.accent
-  c.lineWidth = 1.5
-  c.beginPath()
-  for (let i = 0; i < trailN; i++) {
-    const j = ((trailHead - trailN + i + TRAIL) % TRAIL) * 3
-    const [X, Y] = project(trail[j]!, trail[j + 1]!, trail[j + 2]!, cx, cy, S)
-    if (i) c.lineTo(X, Y)
-    else c.moveTo(X, Y)
+  // Seen from above: the tip's path between the two tilts it nods between.
+  const pw = narrow ? w : w - leftW
+  const ph0 = narrow ? viewH : 0
+  const phH = narrow ? h - viewH : h
+  const qx = (narrow ? 0 : leftW) + pw / 2
+  const qy = ph0 + phH / 2 + 8
+  const Q = Math.min(pw, phH) * 0.42
+  c.strokeStyle = col.muted
+  c.setLineDash([4, 4])
+  c.lineWidth = 1
+  for (const b of bounds.value) {
+    c.beginPath()
+    c.arc(qx, qy, Q * Math.sin(b), 0, 2 * Math.PI)
+    c.stroke()
   }
-  c.stroke()
+  c.setLineDash([])
+  // The two traces of the tip are long paths and costly to stroke, so most of them comes from a
+  // layer redrawn every few frames; only the newest stretch is stroked live.
+  const key = `${w},${h},${size.dpr},${col.accent},${narrow}`
+  if (key !== layerKey || recorded - layerUpTo > 30 || !running.value) {
+    layerKey = key
+    layerUpTo = recorded
+    const L = (layer ??= document.createElement('canvas'))
+    L.width = Math.round(w * size.dpr)
+    L.height = Math.round(h * size.dpr)
+    const lc = L.getContext('2d')!
+    lc.setTransform(size.dpr, 0, 0, size.dpr, 0, 0)
+    strokeTrails(lc, recorded - trailN, recorded, col.accent, (x, y, z) => project(x, y, z, cx, cy, S), qx, qy, Q)
+  }
+  if (layer) c.drawImage(layer, 0, 0, w, h)
+  strokeTrails(c, Math.max(layerUpTo - 1, recorded - trailN), recorded, col.accent, (x, y, z) => project(x, y, z, cx, cy, S), qx, qy, Q)
   // The top: an axis and a disc three quarters of the way up.
   const [nx, ny, nz] = tip(s)
   const th = s.y[0]!
@@ -179,33 +234,6 @@ function draw() {
   c.textAlign = 'left'
   c.fillText('the top, and the path of its tip', 10, 16)
 
-  // Seen from above: the tip's path between the two tilts it nods between.
-  const pw = narrow ? w : w - leftW
-  const ph0 = narrow ? viewH : 0
-  const phH = narrow ? h - viewH : h
-  const qx = (narrow ? 0 : leftW) + pw / 2
-  const qy = ph0 + phH / 2 + 8
-  const Q = Math.min(pw, phH) * 0.42
-  c.strokeStyle = col.muted
-  c.setLineDash([4, 4])
-  c.lineWidth = 1
-  for (const b of bounds.value) {
-    c.beginPath()
-    c.arc(qx, qy, Q * Math.sin(b), 0, 2 * Math.PI)
-    c.stroke()
-  }
-  c.setLineDash([])
-  c.strokeStyle = col.accent
-  c.lineWidth = 1.5
-  c.beginPath()
-  for (let i = 0; i < trailN; i++) {
-    const j = ((trailHead - trailN + i + TRAIL) % TRAIL) * 3
-    const X = qx + Q * trail[j]!
-    const Y = qy - Q * trail[j + 1]!
-    if (i) c.lineTo(X, Y)
-    else c.moveTo(X, Y)
-  }
-  c.stroke()
   c.fillStyle = col.fg
   c.beginPath()
   c.arc(qx + Q * nx, qy - Q * ny, 3.5, 0, 2 * Math.PI)
@@ -308,7 +336,7 @@ const critical = Math.sqrt(4 * par.I1 * par.mgl) / par.I3
 }
 @media (max-width: 600px) {
   .stage {
-    height: 620px;
+    height: 560px;
   }
 }
 </style>
