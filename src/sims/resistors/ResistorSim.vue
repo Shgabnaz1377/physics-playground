@@ -37,30 +37,40 @@ function geometry(w: number, h: number) {
 }
 
 const LEVELS = 8
-function draw() {
-  const c = ctx.value
-  if (!c || size.width < 10) return
-  const w = size.width
-  const h = size.height
+let layer: HTMLCanvasElement | null = null
+let layerKey = ''
+let flow: Path2D[] = []
+let solVersion = 0
+watch(sol, () => solVersion++)
+
+/**
+ * The parts that only change with the solution: the background, the wash of voltage and the
+ * resistors, drawn once into a layer, and the paths of the current, grouped by strength.
+ */
+function buildScene(w: number, h: number, s: number, ox: number, oy: number) {
   const col = colors.value
-  c.fillStyle = col.bg
-  c.fillRect(0, 0, w, h)
+  layer ??= document.createElement('canvas')
+  layer.width = Math.round(w * size.dpr)
+  layer.height = Math.round(h * size.dpr)
+  const lc = layer.getContext('2d')!
+  lc.setTransform(size.dpr, 0, 0, size.dpr, 0, 0)
+  lc.fillStyle = col.bg
+  lc.fillRect(0, 0, w, h)
   const n = p.n
   const g = grid.value
   const { V, R } = sol.value
-  const { s, ox, oy } = geometry(w, h)
   const top = Number.isFinite(R) ? R : 1
   // Node voltages as a wash of colour: warm near A, cool near B, grey where cut off.
   for (let y = 0; y < n; y++)
     for (let x = 0; x < n; x++) {
       const v = V[y * n + x]!
-      if (Number.isNaN(v)) c.fillStyle = col.dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'
+      if (Number.isNaN(v)) lc.fillStyle = col.dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'
       else {
         // Diverging: red towards A's voltage, blue towards B's, plain halfway.
         const f = Math.max(0, Math.min(1, v / top)) * 2 - 1
-        c.fillStyle = f >= 0 ? `rgba(224, 80, 60, ${0.45 * f})` : `rgba(60, 120, 224, ${-0.45 * f})`
+        lc.fillStyle = f >= 0 ? `rgba(224, 80, 60, ${0.45 * f})` : `rgba(60, 120, 224, ${-0.45 * f})`
       }
-      c.fillRect(ox + (x - 0.5) * s, oy + (y - 0.5) * s, s, s)
+      lc.fillRect(ox + (x - 0.5) * s, oy + (y - 0.5) * s, s, s)
     }
   // The resistors, then the current through them as dashes flowing from high voltage to low.
   // The largest current through any one resistor, for the scale of the dashes.
@@ -72,7 +82,7 @@ function draw() {
       if (y < n - 1 && g.v[y * n + x]) Imax = Math.max(Imax, Math.abs(V[i]! - V[i + n]!) || 0)
     }
   const base = new Path2D()
-  const flow: Path2D[] = Array.from({ length: LEVELS }, () => new Path2D())
+  flow = Array.from({ length: LEVELS }, () => new Path2D())
   const bond = (i: number, j: number, x1: number, y1: number, x2: number, y2: number) => {
     base.moveTo(ox + x1 * s, oy + y1 * s)
     base.lineTo(ox + x2 * s, oy + y2 * s)
@@ -95,11 +105,26 @@ function draw() {
       if (x < n - 1 && g.h[y * (n - 1) + x]) bond(i, i + 1, x, y, x + 1, y)
       if (y < n - 1 && g.v[y * n + x]) bond(i, i + n, x, y, x, y + 1)
     }
-  c.strokeStyle = col.muted
-  c.globalAlpha = 0.5
-  c.lineWidth = 1
-  c.stroke(base)
-  c.globalAlpha = 1
+  lc.strokeStyle = col.muted
+  lc.globalAlpha = 0.5
+  lc.lineWidth = 1
+  lc.stroke(base)
+  lc.globalAlpha = 1
+}
+
+function draw() {
+  const c = ctx.value
+  if (!c || size.width < 10) return
+  const w = size.width
+  const h = size.height
+  const col = colors.value
+  const { s, ox, oy } = geometry(w, h)
+  const key = `${solVersion},${w},${h},${size.dpr},${col.bg},${col.muted},${col.dark}`
+  if (key !== layerKey) {
+    layerKey = key
+    buildScene(w, h, s, ox, oy)
+  }
+  c.drawImage(layer!, 0, 0, w, h)
   c.strokeStyle = col.accent
   const dash = Math.max(3, s * 0.35)
   flow.forEach((path, k) => {
