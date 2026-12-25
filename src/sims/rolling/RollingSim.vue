@@ -151,8 +151,12 @@ function drawRamp() {
     }
     if (t.value >= rc.T) {
       c.fillStyle = col.fg
-      c.textAlign = 'left'
-      c.fillText(`${rc.T.toFixed(2)} s`, ax + Lpx * ux + lift * nx + r + 4, ay + Lpx * uy + lift * ny + 4)
+      // Beside the body at the finish, or inside it when that would run off the canvas.
+      const label = `${rc.T.toFixed(2)} s`
+      const fx = ax + Lpx * ux + lift * nx
+      const room = fx + r + 4 + c.measureText(label).width <= w - 2
+      c.textAlign = room ? 'left' : 'right'
+      c.fillText(label, room ? fx + r + 4 : fx - r - 4, ay + Lpx * uy + lift * ny + 4)
     }
   })
   // Finish line, and the slope's angle.

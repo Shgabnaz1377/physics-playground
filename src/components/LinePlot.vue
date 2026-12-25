@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { drawLegend, layoutLegend } from '@/lib/legend'
 import { ref, watch } from 'vue'
 import { useCanvas2D } from '@/composables/useCanvas2D'
 import { useCanvasColors } from '@/composables/useTheme'
@@ -82,29 +83,14 @@ function draw() {
   const padL = 46
   const padR = 8
   c.font = '11px ui-sans-serif, system-ui, sans-serif'
-  // Lay out the title and legend, wrapping the legend onto more lines when it does not fit.
-  const legend: { x: number; y: number }[] = []
-  const titleLines: string[] = []
-  for (const word of props.title.split(' ')) {
-    const last = titleLines[titleLines.length - 1]
-    if (last !== undefined && c.measureText(`${last} ${word}`).width <= w - padL - padR) {
-      titleLines[titleLines.length - 1] = `${last} ${word}`
-    } else titleLines.push(word)
-  }
-  {
-    let y = 10 + 14 * (titleLines.length - 1)
-    let x = padL + c.measureText(titleLines[titleLines.length - 1] ?? '').width + 14
-    for (const s of props.series) {
-      const wi = 14 + c.measureText(s.label).width
-      if (x + wi > w - padR && x > padL) {
-        x = padL
-        y += 14
-      }
-      legend.push({ x, y })
-      x += wi + 12
-    }
-  }
-  const padT = 22 + Math.max(14 * (titleLines.length - 1), legend.length ? legend[legend.length - 1]!.y - 10 : 0)
+  const legend = layoutLegend(
+    c,
+    props.title,
+    props.series.map((s) => ({ label: s.label, color: col.series[s.color % 4]! })),
+    padL,
+    w - padR,
+  )
+  const padT = 22 + legend.extra
   const padB = 8
   const pw = w - padL - padR
   const ph = h - padT - padB
@@ -163,16 +149,7 @@ function draw() {
     c.stroke()
   }
 
-  c.textAlign = 'left'
-  c.fillStyle = col.fg
-  titleLines.forEach((line, i) => c.fillText(line, padL, 10 + 14 * i))
-  props.series.forEach((s, i) => {
-    const { x, y } = legend[i]!
-    c.fillStyle = col.series[s.color % 4]!
-    c.fillRect(x, y - 3, 10, 3)
-    c.fillStyle = col.muted
-    c.fillText(s.label, x + 14, y)
-  })
+  drawLegend(c, legend, padL, col.fg, col.muted)
 }
 
 watch(
