@@ -97,8 +97,8 @@ function saveImage() {
     const right = Math.max(...rects.map((r) => r.right))
     const bottom = Math.max(...rects.map((r) => r.bottom))
     const main = rects[all.indexOf(src)]!
-    // Keep the main canvas at its own resolution, and at least the screen's.
-    const k = Math.max(window.devicePixelRatio || 1, src.width / Math.max(1, main.width))
+    // Keep the main canvas at its own resolution, at least the screen's, and at least 1200 px wide.
+    const k = Math.max(window.devicePixelRatio || 1, src.width / Math.max(1, main.width), 1200 / (right - left))
     out = document.createElement('canvas')
     out.width = Math.round((right - left) * k)
     out.height = Math.round((bottom - top) * k)
