@@ -1,4 +1,4 @@
-import { onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
+import { getCurrentInstance, onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue'
 
 export interface LoopCallbacks {
   /** Advance the simulation by dt seconds of wall time (only while running). */
@@ -19,8 +19,16 @@ export function useAnimationLoop(running: Ref<boolean>, cb: LoopCallbacks) {
   let frames = 0
   let fpsWindowStart = 0
 
+  // While the picture is scrolled right out of view (reading the text below it on a phone, or an
+  // embed further down a page) the loop sleeps; the simulation carries on when it comes back.
+  let onScreen = true
+
   function frame(now: number) {
     raf = 0
+    if (!onScreen) {
+      last = 0
+      return
+    }
     if (running.value) {
       // Clamp dt so a backgrounded tab does not produce one enormous step.
       const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60
@@ -61,13 +69,34 @@ export function useAnimationLoop(running: Ref<boolean>, cb: LoopCallbacks) {
     schedule()
   })
 
+  const instance = getCurrentInstance()
+  let observer: IntersectionObserver | undefined
   onMounted(() => {
     fpsWindowStart = performance.now()
     invalidate()
+    const root = instance?.proxy?.$el as Element | undefined
+    const stage = root?.querySelector?.('.stage') ?? (root instanceof Element ? root : null)
+    if (stage && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          const was = onScreen
+          onScreen = !!entry?.isIntersecting
+          if (onScreen && !was) {
+            frames = 0
+            fpsWindowStart = performance.now()
+            dirty = true
+            schedule()
+          }
+        },
+        { rootMargin: '64px' },
+      )
+      observer.observe(stage)
+    }
   })
 
   onBeforeUnmount(() => {
     alive = false
+    observer?.disconnect()
     if (raf) cancelAnimationFrame(raf)
     raf = 0
   })

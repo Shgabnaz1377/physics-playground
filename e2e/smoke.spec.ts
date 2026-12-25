@@ -1258,3 +1258,27 @@ test('a simulation stops asking for frames once you leave it', async ({ page }) 
   await page.waitForTimeout(500)
   expect(await perSecond()).toBeLessThan(gallery + 20)
 })
+
+test('a simulation sleeps while its picture is scrolled out of view', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 })
+  await page.addInitScript({
+    content: `window.frames_ = 0
+      const raf = window.requestAnimationFrame.bind(window)
+      window.requestAnimationFrame = (cb) => { window.frames_++; return raf(cb) }`,
+  })
+  const perSecond = () =>
+    page.evaluate<number>(
+      `new Promise((resolve) => { const start = window.frames_; setTimeout(() => resolve(window.frames_ - start), 1000) })`,
+    )
+  await page.goto('/sim/ising')
+  await expect(page.locator('canvas.main')).toBeVisible()
+  const sweeps = page.locator('.readouts').first()
+  expect(await perSecond()).toBeGreaterThan(20)
+  await page.evaluate('window.scrollTo(0, document.body.scrollHeight)')
+  await page.waitForTimeout(300)
+  expect(await perSecond()).toBeLessThan(5)
+  // It carries on when it comes back.
+  await page.evaluate('window.scrollTo(0, 0)')
+  const before = await sweeps.innerText()
+  await expect.poll(() => sweeps.innerText()).not.toBe(before)
+})
