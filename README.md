@@ -1462,7 +1462,7 @@ npm run capture      # rewrites docs/media/*.png|gif from the running app
     heat flows only when the solids touch.
 - **Atomic spectra** (`spectra.test.ts`): the measured hydrogen lines (H-α 656.47 nm, Lyman-α 121.57 nm, Balmer limit 364.7 nm), photon energies equal to level differences, Z² scaling, the deuterium shift, and cascades that only step down.
 - **Compton scattering** (`compton.test.ts`): the wavelength shift at every energy, momentum conservation with the recoiling electron, the 477 keV Compton edge of caesium-137, the Thomson limit and σ = 0.256 b at 662 keV against the integral of dσ/dΩ, and angles sampled with the Klein–Nishina odds.
-- **364 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
+- **365 end-to-end tests** (`e2e/`): every page renders, animates, logs **nothing** to the browser
   console, passes axe-core WCAG 2.1 AA checks in both themes, and does not scroll sideways on a 390 px
   phone screen. Keyboard shortcuts, URL round-trips,
   clamping of bad URLs, "Try this" links and Back, the theme toggle, per-page meta tags, the gallery

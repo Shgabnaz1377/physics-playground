@@ -1115,3 +1115,17 @@ test('compton: caesium-137\'s edge at 477 keV, and soft X-rays scatter like Thom
   await expect(readouts).toContainText('0.981 × Thomson')
   await expect(readouts).toContainText('(Klein–Nishina 49.5%)')
 })
+
+test('a setting changed just before following a link is still there on coming back', async ({ page }) => {
+  await page.goto('/sim/compton')
+  const energy = page.getByLabel('Photon energy (keV)')
+  await energy.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  // Follow a related-simulation link at once, before the address bar has caught up.
+  await page.locator('a[href^="/sim/photoelectric"]').first().click()
+  await expect(page).toHaveURL(/\/sim\/photoelectric/)
+  await page.goBack()
+  await expect(page).toHaveURL(/energy=664/)
+  await expect(page.getByLabel('Photon energy (keV)')).toHaveValue('664')
+})
