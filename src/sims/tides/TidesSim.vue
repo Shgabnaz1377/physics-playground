@@ -146,6 +146,8 @@ function drawEarth() {
   c.beginPath()
   c.arc(sx, sy, 7, 0, 2 * Math.PI)
   c.fill()
+  // Gold for the disc; the label in a darker gold on the light theme, where pale gold is hard to read.
+  if (!col.dark) c.fillStyle = '#9a6a00'
   c.fillText('Sun', sx, sy + 22)
   c.globalAlpha = 1
   c.fillStyle = col.muted
