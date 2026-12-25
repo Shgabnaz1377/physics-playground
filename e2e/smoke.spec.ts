@@ -1229,3 +1229,43 @@ test('buffon: thousands of needles put π within its error bar', async ({ page }
   await page.goto('/sim/buffon?length=3')
   await expect(readouts).toContainText('(theory 89.3%)')
 })
+
+test('a simulation stops asking for frames once you leave it', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { frames_: number }
+    w.frames_ = 0
+    const raf = window.requestAnimationFrame.bind(window)
+    window.requestAnimationFrame = (cb) => {
+      w.frames_++
+      return raf(cb)
+    }
+  })
+  const go = (url: string) =>
+    page.evaluate((u) => {
+      history.pushState({}, '', u)
+      dispatchEvent(new PopStateEvent('popstate'))
+    }, url)
+  const perSecond = () =>
+    page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          const w = window as unknown as { frames_: number }
+          const start = w.frames_
+          setTimeout(() => resolve(w.frames_ - start), 1000)
+        }),
+    )
+  await page.goto('/')
+  await expect(page.locator('a[href="/sim/mandelbrot"]').first()).toBeVisible()
+  await page.waitForTimeout(500)
+  const gallery = await perSecond()
+  // The Mandelbrot set renders progressively, a slice per frame; leave it half drawn, by way of another simulation.
+  await go('/sim/mandelbrot')
+  await expect(page.locator('canvas.main')).toBeVisible()
+  await page.waitForTimeout(300)
+  await go('/sim/ising')
+  await expect(page.getByLabel('Temperature T')).toBeVisible()
+  await go('/')
+  await expect(page.locator('a[href="/sim/mandelbrot"]').first()).toBeVisible()
+  await page.waitForTimeout(500)
+  expect(await perSecond()).toBeLessThan(gallery + 20)
+})

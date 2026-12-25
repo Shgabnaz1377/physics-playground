@@ -41,8 +41,11 @@ export function useAnimationLoop(running: Ref<boolean>, cb: LoopCallbacks) {
     dirty = false
   }
 
+  let alive = true
   function schedule() {
-    if (!raf) raf = requestAnimationFrame(frame)
+    // After unmount nothing may start the loop again: a late invalidate() (from a timer, an idle
+    // callback or a simulation's own requestAnimationFrame) would otherwise keep a hidden page drawing.
+    if (!raf && alive) raf = requestAnimationFrame(frame)
   }
 
   /** Request a redraw on the next frame, e.g. after a parameter change while paused. */
@@ -64,6 +67,7 @@ export function useAnimationLoop(running: Ref<boolean>, cb: LoopCallbacks) {
   })
 
   onBeforeUnmount(() => {
+    alive = false
     if (raf) cancelAnimationFrame(raf)
     raf = 0
   })
