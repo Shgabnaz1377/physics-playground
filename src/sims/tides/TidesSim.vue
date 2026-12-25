@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { fillTextCentredInside } from '@/lib/canvasText'
 import { computed, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import RangeControl from '@/components/RangeControl.vue'
@@ -185,7 +186,7 @@ function drawPlot() {
   c.textAlign = 'center'
   for (let d = Math.ceil(t0 / 24); d * 24 <= t1; d++) {
     if (d < 0) continue
-    if (d % 2 === 0) c.fillText(`day ${d}`, X(d * 24), h - 6)
+    if (d % 2 === 0) fillTextCentredInside(c, `day ${d}`, X(d * 24), h - 6, w)
     c.beginPath()
     c.moveTo(X(d * 24), h - mb)
     c.lineTo(X(d * 24), h - mb + 4)

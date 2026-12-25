@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { fillTextCentredInside } from '@/lib/canvasText'
 import { computed, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import RangeControl from '@/components/RangeControl.vue'
@@ -190,7 +191,7 @@ function drawHist() {
     c.fillText(k === 0 ? '1' : `10${'⁰¹²³⁴⁵⁶⁷⁸⁹'[k]}`, ml - 6, y + 4)
   }
   c.textAlign = 'center'
-  for (let t = 0; t <= 180; t += 30) c.fillText(`${t}°`, X(t), h - mb + 16)
+  for (let t = 0; t <= 180; t += 30) fillTextCentredInside(c, `${t}°`, X(t), h - mb + 16, w)
   // Counts.
   c.fillStyle = col.accent
   c.globalAlpha = 0.75

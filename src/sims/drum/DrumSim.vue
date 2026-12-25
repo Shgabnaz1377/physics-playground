@@ -205,7 +205,9 @@ function draw() {
   c.fillStyle = col.muted
   c.textAlign = 'left'
   c.textBaseline = 'bottom'
-  c.fillText(w < 700 ? 'mode loudness vs frequency ÷ fundamental' : 'mode loudness vs frequency ÷ fundamental (dotted: a string’s harmonics)', sx0, sy0 - 4)
+  const long = 'mode loudness vs frequency ÷ fundamental (dotted: a string’s harmonics)'
+  const short = 'mode loudness vs frequency ÷ fundamental'
+  c.fillText(sx0 + c.measureText(long).width <= w - 4 ? long : sx0 + c.measureText(short).width <= w - 4 ? short : 'loudness vs frequency', sx0, sy0 - 4)
 }
 
 /**

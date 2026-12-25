@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { fillTextCentredInside } from '@/lib/canvasText'
 import { computed, ref, watch } from 'vue'
 import SimLayout from '@/components/SimLayout.vue'
 import RangeControl from '@/components/RangeControl.vue'
@@ -224,7 +225,9 @@ function drawPlot() {
   g.textAlign = 'right'
   for (const v of [2.5, 3, Math.PI, 3.5]) g.fillText(v === Math.PI ? 'π' : v.toFixed(1), ml - 6, Y(v) + 4)
   g.textAlign = 'center'
-  for (let e = 0; 10 ** e <= nMax; e++) g.fillText(e < 4 ? `${10 ** e}` : `10${'⁰¹²³⁴⁵⁶⁷⁸⁹'[e]}`, X(10 ** e), bottom + 15)
+  for (let e = 0; 10 ** e <= nMax; e++) {
+    fillTextCentredInside(g, e < 4 ? `${10 ** e}` : `10${'⁰¹²³⁴⁵⁶⁷⁸⁹'[e]}`, X(10 ** e), bottom + 15, w)
+  }
   g.fillStyle = col.fg
   g.textAlign = 'left'
   g.fillText(w < 500 ? 'estimate of π against needles' : 'estimate of π against needles dropped (log scale); shaded: ±2 standard errors', ml, 13)

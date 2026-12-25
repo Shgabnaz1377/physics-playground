@@ -23,3 +23,20 @@ describe('layoutLegend', () => {
     expect(l.extra).toBeGreaterThan(0)
   })
 })
+
+describe('fillTextCentredInside', () => {
+  it('moves edge labels inside the canvas and leaves the rest centred on their tick', async () => {
+    const { fillTextCentredInside } = await import('../src/lib/canvasText')
+    const drawn: number[] = []
+    const ctx = {
+      textAlign: 'left',
+      measureText: (t: string) => ({ width: 6 * t.length }),
+      fillText: (_t: string, x: number) => drawn.push(x),
+    } as unknown as CanvasRenderingContext2D
+    fillTextCentredInside(ctx, '180°', 299, 0, 300)
+    fillTextCentredInside(ctx, 'day 0', 1, 0, 300)
+    fillTextCentredInside(ctx, '90°', 150, 0, 300)
+    expect(drawn).toEqual([300 - 12 - 2, 15 + 2, 150])
+    expect(ctx.textAlign).toBe('left')
+  })
+})
