@@ -1288,3 +1288,16 @@ test('a hand-edited link with an unusable value is corrected in the address bar'
   await expect(page.getByLabel('Temperature T')).toHaveValue('2.27')
   await expect(page).toHaveURL(/\/sim\/ising\?size=64$/)
 })
+
+test.describe('with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' })
+  test('every simulation starts paused', async ({ page }) => {
+    // One page load per simulation.
+    test.setTimeout(120_000)
+    for (const slug of SIMS) {
+      await page.goto(`/sim/${slug}`)
+      await expect(page.locator('canvas.main'), slug).toBeVisible()
+      await expect(page.getByRole('button', { name: /^Play/ }).first(), slug).toBeVisible()
+    }
+  })
+})
