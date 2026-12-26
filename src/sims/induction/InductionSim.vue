@@ -27,7 +27,7 @@ const SIGMA = { copper: 5.96e7, aluminium: 3.5e7, plastic: 0 }
 const DT = 2e-4
 
 const { values: p, resetParams } = useUrlParams(inductionSpecs)
-const running = ref(true)
+const running = ref(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const colors = useCanvasColors(() => invalidate())
 const { ctx, size } = useCanvas2D(canvas, () => invalidate())

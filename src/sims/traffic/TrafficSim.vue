@@ -174,7 +174,8 @@ function draw() {
     c.fillStyle = col.muted
     c.textAlign = 'left'
     c.textBaseline = 'bottom'
-    c.fillText('position along the road → (time runs down: newest at the top)', sx, sy - 4)
+    const long = 'position along the road → (time runs down: newest at the top)'
+    c.fillText(c.measureText(long).width <= sw ? long : 'road → (newest at the top)', sx, sy - 4)
   }
 }
 

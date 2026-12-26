@@ -18,7 +18,7 @@ const HOT = '#e0533b'
 const COLD = '#3b82e0'
 
 const { values: p, resetParams } = useUrlParams(engineSpecs)
-const running = ref(true)
+const running = ref(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const colors = useCanvasColors(() => invalidate())
 const { ctx, size } = useCanvas2D(canvas, () => invalidate())

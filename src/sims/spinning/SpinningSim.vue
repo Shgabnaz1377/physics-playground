@@ -21,7 +21,7 @@ const AXIS = { smallest: 0, intermediate: 1, largest: 2 } as const
 const AXIS_NAMES = ['1 (smallest I)', '2 (intermediate)', '3 (largest I)']
 
 const { values: p, resetParams } = useUrlParams(spinningSpecs)
-const running = ref(true)
+const running = ref(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const colors = useCanvasColors(() => invalidate())
 const { ctx, size } = useCanvas2D(canvas, () => invalidate())

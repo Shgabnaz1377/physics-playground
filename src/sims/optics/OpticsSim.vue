@@ -30,7 +30,7 @@ import { opticsSpecs } from './params'
 import { experiments } from './experiments'
 
 const { values: p, resetParams } = useUrlParams(opticsSpecs)
-const running = ref(true)
+const running = ref(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const colors = useCanvasColors(() => invalidate())
 const { theme } = useTheme()

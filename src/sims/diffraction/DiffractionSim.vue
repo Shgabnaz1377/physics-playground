@@ -15,7 +15,7 @@ import { experiments } from './experiments'
 
 const { values: p, resetParams } = useUrlParams(diffractionSpecs)
 // The pattern is static unless the wavelength sweep is on.
-const running = ref(true)
+const running = ref(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 let sweepDir = 1
 const canvas = ref<HTMLCanvasElement | null>(null)
 const colors = useCanvasColors(() => invalidate())

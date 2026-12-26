@@ -110,7 +110,8 @@ function drawSky() {
     [-180, 'away from the Sun'],
     [180, 'away from the Sun'],
   ]
-  if (w > 600) marks.push([-90, '90° from the Sun'], [90, '90° from the Sun'])
+  // The quarter marks only where they clear the end labels.
+  if (w > 760) marks.push([-90, '90° from the Sun'], [90, '90° from the Sun'])
   for (const [a, label] of marks) {
     const x = ((a + 180) / 360) * w
     c.textAlign = a === -180 ? 'left' : a === 180 ? 'right' : 'center'

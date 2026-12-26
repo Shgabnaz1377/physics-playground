@@ -240,7 +240,9 @@ function draw() {
   c.fill()
   c.font = '600 12px system-ui, sans-serif'
   c.textAlign = 'left'
-  c.fillText('from above; dashed: the tilts it nods between', (narrow ? 0 : leftW) + 10, ph0 + 16)
+  const caption = 'from above; dashed: the tilts it nods between'
+  const room = w - (narrow ? 0 : leftW) - 20
+  c.fillText(c.measureText(caption).width <= room ? caption : 'from above', (narrow ? 0 : leftW) + 10, ph0 + 16)
 }
 
 const { fps, invalidate } = useAnimationLoop(running, { step, draw })
